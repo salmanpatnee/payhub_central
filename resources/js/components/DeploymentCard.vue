@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { ArrowRight, TriangleAlert } from '@lucide/vue';
 import { computed } from 'vue';
+import CustomerSplit from '@/components/CustomerSplit.vue';
 import RelativeTime from '@/components/RelativeTime.vue';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -166,6 +167,11 @@ const notes = computed(() =>
                     </p>
                 </div>
             </dl>
+
+            <CustomerSplit
+                v-if="stats.customers"
+                :customers="stats.customers"
+            />
 
             <p
                 v-if="rows.length === 0"

@@ -1,6 +1,9 @@
 // Whole cents by lowercase currency code.
 export type Money = Record<string, number>;
 
+// Customers by first payment: new (first ever payment in the period) and existing.
+export type Customers = { new: number; existing: number };
+
 export type PeriodKey = 'today' | 'thisMonth' | 'last30Days';
 
 export type PeriodStats = {
@@ -13,6 +16,8 @@ export type PeriodStats = {
     };
     // Payments paid in the period (by paid date).
     paidCount: number;
+    // Customers who paid in the period. Null when the deployment does not send it.
+    customers: Customers | null;
     // Paid money per currency.
     completed: Money;
     // Money on pending links created in the period.
@@ -53,6 +58,7 @@ export type WindowDetail = {
     };
     // Payments paid in the window, all currencies together.
     paidCount: number;
+    customers: Customers | null;
     completed: Money;
     pending: Money;
 };

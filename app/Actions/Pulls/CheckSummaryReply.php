@@ -65,6 +65,10 @@ class CheckSummaryReply
         $links = $window['links'] ?? null;
         $money = $window['money'] ?? null;
 
+        if (! $this->customersPass($window['customers'] ?? null)) {
+            return false;
+        }
+
         return is_array($links) && $this->linksPass($links)
             && is_array($money) && $this->moneyPasses($money);
     }
@@ -109,6 +113,20 @@ class CheckSummaryReply
         }
 
         return true;
+    }
+
+    /**
+     * The customer split is optional, but when it is sent both counts must be whole numbers.
+     */
+    private function customersPass(mixed $customers): bool
+    {
+        if ($customers === null) {
+            return true;
+        }
+
+        return is_array($customers)
+            && $this->isCount($customers['new'] ?? null)
+            && $this->isCount($customers['existing'] ?? null);
     }
 
     private function isCount(mixed $value): bool

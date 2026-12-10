@@ -8,6 +8,7 @@ import {
 } from '@inertiajs/vue3';
 import { ChevronDown, CircleCheck, ExternalLink } from '@lucide/vue';
 import { computed, ref, watchEffect } from 'vue';
+import CustomerSplit from '@/components/CustomerSplit.vue';
 import RelativeTime from '@/components/RelativeTime.vue';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -304,6 +305,10 @@ const compareLabel =
                             </span>
                         </li>
                     </ul>
+                    <CustomerSplit
+                        v-if="current.customers"
+                        :customers="current.customers"
+                    />
                     <p class="text-xs text-muted-foreground">
                         Counted by the date each payment was paid. This includes
                         links created earlier.

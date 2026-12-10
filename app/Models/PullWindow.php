@@ -26,10 +26,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $links_cancelled
  * @property int $links_expired
  * @property int $paid_count
+ * @property int|null $customers_new
+ * @property int|null $customers_existing
  */
 #[Fillable([
     'pull_id', 'name', 'starts_at', 'ends_at', 'links_total', 'links_pending', 'links_completed',
-    'links_failed', 'links_cancelled', 'links_expired', 'paid_count',
+    'links_failed', 'links_cancelled', 'links_expired', 'paid_count', 'customers_new', 'customers_existing',
 ])]
 #[WithoutTimestamps]
 class PullWindow extends Model
@@ -53,6 +55,8 @@ class PullWindow extends Model
             'links_cancelled' => 'integer',
             'links_expired' => 'integer',
             'paid_count' => 'integer',
+            'customers_new' => 'integer',
+            'customers_existing' => 'integer',
         ];
     }
 

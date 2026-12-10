@@ -115,6 +115,10 @@ class BuildDeploymentDetail
                 'expired' => $window->links_expired,
             ],
             'paidCount' => $window->paid_count,
+            // Null when the deployment did not send the split. Never shown as zero.
+            'customers' => $window->customers_new !== null && $window->customers_existing !== null
+                ? ['new' => $window->customers_new, 'existing' => $window->customers_existing]
+                : null,
             'completed' => (object) $money[AmountKind::Completed->value],
             'pending' => (object) $money[AmountKind::Pending->value],
         ];

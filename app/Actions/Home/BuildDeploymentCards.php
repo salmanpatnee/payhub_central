@@ -39,6 +39,7 @@ class BuildDeploymentCards
      *     periods: array<string, array{
      *         links: array{total: int, pending: int, completed: int, failed: int, expired: int},
      *         paidCount: int,
+     *         customers: array{new: int, existing: int}|null,
      *         completed: object,
      *         pending: object,
      *     }>|null,
@@ -88,6 +89,7 @@ class BuildDeploymentCards
      * @return array<string, array{
      *     links: array{total: int, pending: int, completed: int, failed: int, expired: int},
      *     paidCount: int,
+     *     customers: array{new: int, existing: int}|null,
      *     completed: object,
      *     pending: object,
      * }>
@@ -108,6 +110,7 @@ class BuildDeploymentCards
      * @return array{
      *     links: array{total: int, pending: int, completed: int, failed: int, expired: int},
      *     paidCount: int,
+     *     customers: array{new: int, existing: int}|null,
      *     completed: object,
      *     pending: object,
      * }
@@ -132,6 +135,10 @@ class BuildDeploymentCards
                 'expired' => $window->links_expired ?? 0,
             ],
             'paidCount' => $window->paid_count ?? 0,
+            // Null when the deployment did not send the split. Never shown as zero.
+            'customers' => $window?->customers_new !== null && $window->customers_existing !== null
+                ? ['new' => $window->customers_new, 'existing' => $window->customers_existing]
+                : null,
             'completed' => (object) $money[AmountKind::Completed->value],
             'pending' => (object) $money[AmountKind::Pending->value],
         ];

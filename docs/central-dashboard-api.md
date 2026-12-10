@@ -51,6 +51,7 @@ See the sample file for a full example.
 | `money.completed.<currency>` | Money actually paid in the window, in whole cents (1500 means 15.00). Includes links created earlier. |
 | `money.paid_count` | How many payments were paid in the window. |
 | `money.pending.<currency>` | Money on pending links created in the window, in whole cents. |
+| `customers.new`, `customers.existing` | Optional. Customers with a completed payment in the window. `new` means their first ever completed payment is in the window; `existing` means they paid before it. Counts only. When the whole `customers` object is missing, the dashboard hides the split and never shows zero. |
 
 Currency keys are lowercase: `usd`, `gbp`, `pkr`. All three are always present, with 0 when empty. A new currency key may appear in future; the dashboard must accept unknown currency keys.
 

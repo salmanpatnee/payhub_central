@@ -85,6 +85,8 @@ class SaveGoodPull
                 'links_cancelled' => $this->count($links, 'cancelled'),
                 'links_expired' => $this->count($links, 'expired'),
                 'paid_count' => $this->count($money, 'paid_count'),
+                'customers_new' => $this->optionalCount($data, 'customers', 'new'),
+                'customers_existing' => $this->optionalCount($data, 'customers', 'existing'),
             ]);
 
             foreach (AmountKind::cases() as $kind) {
@@ -147,6 +149,22 @@ class SaveGoodPull
         }
 
         return $value;
+    }
+
+    /**
+     * The optional customer split. Null when the deployment did not send it.
+     *
+     * @param  array<array-key, mixed>  $data
+     */
+    private function optionalCount(array $data, string $group, string $key): ?int
+    {
+        $customers = $data[$group] ?? null;
+
+        if (! is_array($customers)) {
+            return null;
+        }
+
+        return $this->count($customers, $key);
     }
 
     /**
