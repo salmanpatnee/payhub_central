@@ -25,19 +25,19 @@ import {
     vr as T,
 } from './wayfinder-BZPu7hPl.js';
 import {
-    a as ee,
-    i as te,
-    n as ne,
-    r as re,
-    t as ie,
+    a as E,
+    i as D,
+    n as ee,
+    r as te,
+    t as ne,
 } from './Teleport-fCOREVeW.js';
-import { p as E, s as D, t as O } from './useForwardExpose-B78G7oXS.js';
-import { n as k, t as A } from './useForwardPropsEmits-CqoMAl8h.js';
-import { s as j } from './shared-D-a4oNoz.js';
-import { D as M, E as N, H as P, O as F } from './app-DTu1UyN-.js';
-import { n as I, r as L } from './formatRelative-D-S37FvD.js';
-var [R, z] = e(`PopoverRoot`),
-    B = h({
+import { p as re, s as O, t as k } from './useForwardExpose-B78G7oXS.js';
+import { n as A, t as j } from './useForwardPropsEmits-CqoMAl8h.js';
+import { s as M } from './shared-D-a4oNoz.js';
+import { D as N, E as P, H as F, O as I } from './app-DH4vo-Gs.js';
+import { n as L, r as R } from './formatRelative-D-S37FvD.js';
+var [z, B] = e(`PopoverRoot`),
+    V = h({
         __name: `PopoverRoot`,
         props: {
             defaultOpen: { type: Boolean, required: !1, default: !1 },
@@ -49,12 +49,12 @@ var [R, z] = e(`PopoverRoot`),
             let n = e,
                 r = t,
                 { modal: i } = f(n),
-                a = D(n, `open`, r, {
+                a = O(n, `open`, r, {
                     defaultValue: n.defaultOpen,
                     passive: n.open === void 0,
                 });
             return (
-                z({
+                B({
                     contentId: ``,
                     triggerId: ``,
                     modal: i,
@@ -70,7 +70,7 @@ var [R, z] = e(`PopoverRoot`),
                 }),
                 (e, t) => (
                     p(),
-                    _(v(F), null, {
+                    _(v(I), null, {
                         default: o(() => [
                             w(e.$slots, `default`, {
                                 open: v(a),
@@ -83,7 +83,7 @@ var [R, z] = e(`PopoverRoot`),
             );
         },
     }),
-    V = h({
+    H = h({
         __name: `PopoverAnchor`,
         props: {
             reference: { type: null, required: !1 },
@@ -92,8 +92,8 @@ var [R, z] = e(`PopoverRoot`),
         },
         setup(e) {
             let t = e;
-            O();
-            let n = R();
+            k();
+            let n = z();
             return (
                 l(() => {
                     n.hasCustomAnchor.value = !0;
@@ -104,7 +104,7 @@ var [R, z] = e(`PopoverRoot`),
                 (e, n) => (
                     p(),
                     _(
-                        v(M),
+                        v(N),
                         T(c(t)),
                         { default: o(() => [w(e.$slots, `default`)]), _: 3 },
                         16,
@@ -113,7 +113,7 @@ var [R, z] = e(`PopoverRoot`),
             );
         },
     }),
-    H = h({
+    U = h({
         __name: `PopoverContentImpl`,
         props: {
             trapFocus: { type: Boolean, required: !1 },
@@ -152,15 +152,15 @@ var [R, z] = e(`PopoverRoot`),
         setup(e, { emit: t }) {
             let n = e,
                 r = t,
-                a = k(E(n, `trapFocus`, `disableOutsidePointerEvents`)),
-                { forwardRef: s } = O(),
-                c = R();
+                a = A(re(n, `trapFocus`, `disableOutsidePointerEvents`)),
+                { forwardRef: s } = k(),
+                c = z();
             return (
-                P(),
+                F(),
                 (t, n) => (
                     p(),
                     _(
-                        v(ne),
+                        v(ee),
                         {
                             'as-child': ``,
                             loop: ``,
@@ -173,7 +173,7 @@ var [R, z] = e(`PopoverRoot`),
                         {
                             default: o(() => [
                                 S(
-                                    v(re),
+                                    v(te),
                                     {
                                         'as-child': ``,
                                         'disable-outside-pointer-events':
@@ -192,7 +192,7 @@ var [R, z] = e(`PopoverRoot`),
                                     {
                                         default: o(() => [
                                             S(
-                                                v(N),
+                                                v(P),
                                                 i(v(a), {
                                                     id: v(c).contentId,
                                                     ref: v(s),
@@ -240,7 +240,7 @@ var [R, z] = e(`PopoverRoot`),
             );
         },
     }),
-    U = h({
+    ie = h({
         __name: `PopoverContentModal`,
         props: {
             memoDependencies: { type: Array, required: !1 },
@@ -278,17 +278,17 @@ var [R, z] = e(`PopoverRoot`),
         setup(e, { emit: t }) {
             let n = e,
                 a = t,
-                s = R(),
+                s = z(),
                 c = g(!1);
-            ee(!0);
-            let l = A(n, a),
-                { forwardRef: u, currentElement: d } = O();
+            E(!0);
+            let l = j(n, a),
+                { forwardRef: u, currentElement: d } = k();
             return (
-                te(d),
+                D(d),
                 (e, t) => (
                     p(),
                     _(
-                        H,
+                        U,
                         i(v(l), {
                             ref: v(u),
                             'trap-focus': v(s).open.value,
@@ -356,14 +356,14 @@ var [R, z] = e(`PopoverRoot`),
         setup(e, { emit: t }) {
             let n = e,
                 r = t,
-                a = R(),
+                a = z(),
                 s = g(!1),
                 c = g(!1),
-                l = A(n, r);
+                l = j(n, r);
             return (e, t) => (
                 p(),
                 _(
-                    H,
+                    U,
                     i(v(l), {
                         'trap-focus': !1,
                         'disable-outside-pointer-events': !1,
@@ -435,9 +435,9 @@ var [R, z] = e(`PopoverRoot`),
         setup(e, { emit: r }) {
             let a = e,
                 s = r,
-                c = R(),
-                l = A(a, s),
-                { forwardRef: u } = O();
+                c = z(),
+                l = j(a, s),
+                { forwardRef: u } = k();
             return (
                 (c.contentId ||= t(void 0, `reka-popover-content`)),
                 (t, r) => (
@@ -450,7 +450,7 @@ var [R, z] = e(`PopoverRoot`),
                                 v(c).modal.value
                                     ? (p(),
                                       _(
-                                          U,
+                                          ie,
                                           i({ key: 0 }, v(l), { ref: v(u) }),
                                           {
                                               default: o(() => [
@@ -495,7 +495,7 @@ var [R, z] = e(`PopoverRoot`),
             return (e, n) => (
                 p(),
                 _(
-                    v(ie),
+                    v(ne),
                     T(c(t)),
                     { default: o(() => [w(e.$slots, `default`)]), _: 3 },
                     16,
@@ -503,7 +503,36 @@ var [R, z] = e(`PopoverRoot`),
             );
         },
     }),
-    q = h({
+    q = { class: `flex flex-wrap items-center gap-2 text-xs font-medium` },
+    J = {
+        class: `inline-flex items-center gap-1 rounded-full bg-info-soft px-2 py-0.5 text-info`,
+    },
+    Y = { class: `font-bold tabular-nums` },
+    ae = {
+        class: `inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-muted-foreground`,
+    },
+    oe = { class: `font-bold tabular-nums` },
+    se = h({
+        __name: `CustomerSplit`,
+        props: { customers: {} },
+        setup(e) {
+            return (t, n) => (
+                p(),
+                x(`p`, q, [
+                    C(`span`, J, [
+                        C(`span`, Y, d(e.customers.new), 1),
+                        (n[0] ||= m(` new `, -1)),
+                    ]),
+                    C(`span`, ae, [
+                        C(`span`, oe, d(e.customers.existing), 1),
+                        (n[1] ||= m(` existing `, -1)),
+                    ]),
+                    (n[2] ||= C(`span`, { class: `sr-only` }, `customers`, -1)),
+                ])
+            );
+        },
+    }),
+    ce = h({
         __name: `Popover`,
         props: {
             defaultOpen: { type: Boolean },
@@ -512,11 +541,11 @@ var [R, z] = e(`PopoverRoot`),
         },
         emits: [`update:open`],
         setup(e, { emit: t }) {
-            let n = A(e, t);
+            let n = j(e, t);
             return (e, t) => (
                 p(),
                 _(
-                    v(B),
+                    v(V),
                     i({ 'data-slot': `popover` }, v(n)),
                     { default: o(() => [w(e.$slots, `default`)]), _: 3 },
                     16,
@@ -524,7 +553,7 @@ var [R, z] = e(`PopoverRoot`),
             );
         },
     }),
-    J = h({
+    le = h({
         __name: `PopoverAnchor`,
         props: { reference: {}, asChild: { type: Boolean }, as: {} },
         setup(e) {
@@ -532,7 +561,7 @@ var [R, z] = e(`PopoverRoot`),
             return (e, n) => (
                 p(),
                 _(
-                    v(V),
+                    v(H),
                     i({ 'data-slot': `popover-anchor` }, t),
                     { default: o(() => [w(e.$slots, `default`)]), _: 3 },
                     16,
@@ -540,7 +569,7 @@ var [R, z] = e(`PopoverRoot`),
             );
         },
     }),
-    Y = h({
+    X = h({
         inheritAttrs: !1,
         __name: `PopoverContent`,
         props: {
@@ -581,8 +610,8 @@ var [R, z] = e(`PopoverRoot`),
         setup(e, { emit: t }) {
             let n = e,
                 r = t,
-                a = j(n, `class`),
-                s = A(a, r);
+                a = M(n, `class`),
+                s = j(a, r);
             return (e, t) => (
                 p(),
                 _(v(K), null, {
@@ -612,38 +641,38 @@ var [R, z] = e(`PopoverRoot`),
             );
         },
     }),
-    ae = 3e4,
-    X = g(Date.now()),
-    Z = 0,
-    Q = null;
-function oe() {
+    ue = 3e4,
+    Z = g(Date.now()),
+    Q = 0,
+    $ = null;
+function de() {
     return (
         a(() => {
-            ((X.value = Date.now()),
-                (Z += 1),
-                Q === null &&
-                    (Q = setInterval(() => {
-                        X.value = Date.now();
-                    }, ae)));
+            ((Z.value = Date.now()),
+                (Q += 1),
+                $ === null &&
+                    ($ = setInterval(() => {
+                        Z.value = Date.now();
+                    }, ue)));
         }),
         u(() => {
-            (--Z, Z === 0 && Q !== null && (clearInterval(Q), (Q = null)));
+            (--Q, Q === 0 && $ !== null && (clearInterval($), ($ = null)));
         }),
-        X
+        Z
     );
 }
-var se = { key: 0, class: `text-muted-foreground` },
-    ce = [`datetime`],
-    le = { class: `sr-only` },
-    $ = h({
+var fe = { key: 0, class: `text-muted-foreground` },
+    pe = [`datetime`],
+    me = { class: `sr-only` },
+    he = h({
         __name: `RelativeTime`,
         props: { at: {}, timezone: {} },
         setup(e) {
             let t = e,
-                n = oe(),
+                n = de(),
                 i = g(!1),
-                a = y(() => L(t.at, n.value)),
-                s = y(() => (t.at ? I(t.at, t.timezone) : null));
+                a = y(() => R(t.at, n.value)),
+                s = y(() => (t.at ? L(t.at, t.timezone) : null));
             function c(e) {
                 e.pointerType === `mouse` && (i.value = !0);
             }
@@ -654,7 +683,7 @@ var se = { key: 0, class: `text-muted-foreground` },
                 e.at
                     ? (p(),
                       _(
-                          v(q),
+                          v(ce),
                           {
                               key: 1,
                               open: i.value,
@@ -663,7 +692,7 @@ var se = { key: 0, class: `text-muted-foreground` },
                           {
                               default: o(() => [
                                   S(
-                                      v(J),
+                                      v(le),
                                       { 'as-child': `` },
                                       {
                                           default: o(() => [
@@ -686,21 +715,21 @@ var se = { key: 0, class: `text-muted-foreground` },
                                                       m(d(a.value) + ` `, 1),
                                                       C(
                                                           `span`,
-                                                          le,
+                                                          me,
                                                           `, exact time ` +
                                                               d(s.value),
                                                           1,
                                                       ),
                                                   ],
                                                   40,
-                                                  ce,
+                                                  pe,
                                               ),
                                           ]),
                                           _: 1,
                                       },
                                   ),
                                   S(
-                                      v(Y),
+                                      v(X),
                                       {
                                           class: `w-auto px-3 py-2 text-xs tabular-nums`,
                                           onOpenAutoFocus: (n[3] ||=
@@ -719,14 +748,14 @@ var se = { key: 0, class: `text-muted-foreground` },
                           8,
                           [`open`],
                       ))
-                    : (p(), x(`span`, se, d(a.value), 1));
+                    : (p(), x(`span`, fe, d(a.value), 1));
         },
     });
-function ue(e, t) {
+function ge(e, t) {
     if (t <= 0) return `–`;
     let n = Math.floor((e * 1e3) / t + 0.5);
     return n >= 100
         ? `${Math.floor((e * 100) / t + 0.5)}%`
         : `${(n / 10).toFixed(1)}%`;
 }
-export { $ as n, ue as t };
+export { he as n, se as r, ge as t };

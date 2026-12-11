@@ -35,9 +35,9 @@ import {
 } from './wayfinder-BZPu7hPl.js';
 import { a as N, s as P, t as F } from './useForwardExpose-B78G7oXS.js';
 import { t as ne } from './useForwardPropsEmits-CqoMAl8h.js';
-import { n as I, t as L } from './formatPercent-DS8JK34D.js';
+import { n as I, r as re, t as L } from './formatPercent-BIgvNENE.js';
 import { t as R } from './createLucideIcon-B933959x.js';
-import { c as z, d as re, w as ie } from './app-DTu1UyN-.js';
+import { c as z, d as ie, w as ae } from './app-DH4vo-Gs.js';
 import { i as B } from './formatRelative-D-S37FvD.js';
 import {
     a as V,
@@ -49,9 +49,9 @@ import {
     t as q,
 } from './TableRow-IBlTE7rH.js';
 import { t as J } from './TableCaption-M4KzGuv1.js';
-import { n as ae, t as oe } from './deploymentStatus-DAZueO0e.js';
-var [Y, se] = e(`CollapsibleRoot`),
-    ce = b({
+import { n as oe, t as se } from './deploymentStatus-DAZueO0e.js';
+var [Y, ce] = e(`CollapsibleRoot`),
+    le = b({
         __name: `CollapsibleRoot`,
         props: {
             defaultOpen: { type: Boolean, required: !1, default: !1 },
@@ -70,7 +70,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                 }),
                 { disabled: a, unmountOnHide: s } = h(r);
             return (
-                se({
+                ce({
                     contentId: ``,
                     disabled: a,
                     open: i,
@@ -104,7 +104,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             );
         },
     }),
-    le = b({
+    ue = b({
         inheritAttrs: !1,
         __name: `CollapsibleContent`,
         props: {
@@ -232,7 +232,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             );
         },
     }),
-    ue = b({
+    de = b({
         __name: `CollapsibleTrigger`,
         props: {
             asChild: { type: Boolean, required: !1 },
@@ -274,12 +274,12 @@ var [Y, se] = e(`CollapsibleRoot`),
             );
         },
     }),
-    de = R({
+    fe = R({
         name: `chevron-down`,
         size: 24,
         node: [[`path`, { d: `m6 9 6 6 6-6`, key: `qrunsl` }]],
     }),
-    fe = R({
+    pe = R({
         name: `external-link`,
         size: 24,
         node: [
@@ -294,7 +294,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             ],
         ],
     }),
-    pe = b({
+    me = b({
         __name: `Collapsible`,
         props: {
             defaultOpen: { type: Boolean },
@@ -310,7 +310,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             return (e, t) => (
                 g(),
                 S(
-                    w(ce),
+                    w(le),
                     r({ 'data-slot': `collapsible` }, w(n)),
                     {
                         default: o((t) => [j(e.$slots, `default`, M(l(t)))]),
@@ -321,7 +321,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             );
         },
     }),
-    me = b({
+    he = b({
         __name: `CollapsibleContent`,
         props: {
             forceMount: { type: Boolean },
@@ -333,7 +333,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             return (e, n) => (
                 g(),
                 S(
-                    w(le),
+                    w(ue),
                     r({ 'data-slot': `collapsible-content` }, t),
                     { default: o(() => [j(e.$slots, `default`)]), _: 3 },
                     16,
@@ -341,7 +341,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             );
         },
     }),
-    he = b({
+    ge = b({
         __name: `CollapsibleTrigger`,
         props: { asChild: { type: Boolean }, as: {} },
         setup(e) {
@@ -349,7 +349,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             return (e, n) => (
                 g(),
                 S(
-                    w(ue),
+                    w(de),
                     r({ 'data-slot': `collapsible-trigger` }, t),
                     { default: o(() => [j(e.$slots, `default`)]), _: 3 },
                     16,
@@ -357,100 +357,100 @@ var [Y, se] = e(`CollapsibleRoot`),
             );
         },
     }),
-    ge = { class: `mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6` },
-    _e = { class: `space-y-2.5` },
-    ve = {
+    _e = { class: `mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6` },
+    ve = { class: `space-y-2.5` },
+    ye = {
         class: `flex flex-wrap items-center justify-between gap-x-4 gap-y-3`,
     },
-    ye = { class: `flex min-w-0 flex-wrap items-center gap-3` },
-    be = {
+    be = { class: `flex min-w-0 flex-wrap items-center gap-3` },
+    xe = {
         class: `text-3xl leading-tight font-bold tracking-tight break-words`,
     },
-    xe = {
+    Se = {
         key: 0,
         role: `group`,
         'aria-label': `Period`,
         class: `inline-flex w-full max-w-full gap-0.5 overflow-x-auto rounded-xl border border-border bg-card p-1 shadow-sm sm:w-auto`,
     },
-    Se = [`aria-pressed`, `onClick`],
-    Ce = {
+    Ce = [`aria-pressed`, `onClick`],
+    we = {
         class: `flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground`,
     },
-    we = [`href`, `aria-label`],
-    Te = {
+    Te = [`href`, `aria-label`],
+    Ee = {
         key: 0,
         class: `size-1 rounded-full bg-border`,
         'aria-hidden': `true`,
     },
-    Ee = {
+    De = {
         key: 0,
         class: `rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground`,
     },
-    De = { class: `grid gap-4 md:grid-cols-[1.5fr_1fr_1fr]` },
-    Oe = {
+    Oe = { class: `grid gap-4 md:grid-cols-[1.5fr_1fr_1fr]` },
+    ke = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `paid-title`,
     },
-    ke = { key: 0, class: `text-sm text-muted-foreground` },
-    Ae = { key: 1, class: `divide-y divide-border/50` },
-    je = {
+    Ae = { key: 0, class: `text-sm text-muted-foreground` },
+    je = { key: 1, class: `divide-y divide-border/50` },
+    Me = {
         class: `w-9 shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase`,
     },
-    Me = {
+    Ne = {
         class: `mr-auto text-2xl font-semibold tracking-tight tabular-nums`,
     },
-    Ne = { class: `text-xs text-muted-foreground tabular-nums` },
-    Pe = {
+    Pe = { class: `text-xs text-muted-foreground tabular-nums` },
+    Fe = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `links-title`,
     },
-    Fe = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
-    Ie = {
+    Ie = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
+    Le = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `attention-title`,
     },
-    Le = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
-    Re = { class: `flex flex-wrap gap-2` },
-    ze = { key: 1, class: `flex items-center gap-3` },
-    Be = {
+    Re = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
+    ze = { class: `flex flex-wrap gap-2` },
+    Be = { key: 1, class: `flex items-center gap-3` },
+    Ve = {
         class: `flex size-11 shrink-0 items-center justify-center rounded-full bg-success-soft ring-1 ring-success-border ring-inset`,
     },
-    Ve = { class: `grid gap-4 lg:grid-cols-[1fr_1.25fr]` },
-    He = {
+    He = { class: `grid gap-4 lg:grid-cols-[1fr_1.25fr]` },
+    Ue = {
         class: `space-y-4 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `outcomes-title`,
     },
-    Ue = {
+    We = {
         class: `flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-muted`,
         'aria-hidden': `true`,
     },
-    We = { class: `divide-y divide-border/50` },
-    Ge = { class: `text-sm` },
-    Ke = { class: `text-base font-semibold tabular-nums` },
-    qe = { class: `text-right text-xs text-muted-foreground tabular-nums` },
-    Je = {
+    Ge = { class: `divide-y divide-border/50` },
+    Ke = { class: `text-sm` },
+    qe = { class: `text-base font-semibold tabular-nums` },
+    Je = { class: `text-right text-xs text-muted-foreground tabular-nums` },
+    Ye = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `compare-title`,
     },
-    Ye = { class: `overflow-x-auto` },
-    Xe = { id: `pulls-title`, class: `m-0` },
-    Ze = {
+    Xe = { class: `overflow-x-auto` },
+    Ze = { id: `pulls-title`, class: `m-0` },
+    Qe = {
         type: `button`,
         class: `group flex w-full items-center justify-between gap-4 px-4 py-3 text-left outline-none hover:bg-muted/40 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset`,
     },
-    Qe = { class: `space-y-0.5` },
-    $e = { key: 0, class: `block text-sm font-normal text-muted-foreground` },
-    et = { class: `overflow-x-auto border-t border-border/60` },
-    tt = {
+    $e = { class: `space-y-0.5` },
+    et = { key: 0, class: `block text-sm font-normal text-muted-foreground` },
+    tt = { class: `overflow-x-auto border-t border-border/60` },
+    nt = {
         class: `inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-foreground`,
     },
-    nt = { key: 2, class: `text-xs text-muted-foreground` },
+    rt = { key: 2, class: `text-xs text-muted-foreground` },
     X = `text-[11px] font-semibold tracking-widest text-muted-foreground uppercase`,
     Z = `inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset`,
-    rt = `h-auto px-3 py-2 text-right`,
+    it = `h-auto px-3 py-2 text-right`,
     Q = `px-3 py-2 text-right text-sm tabular-nums`,
     $ = `px-3 py-2 text-sm font-normal tracking-normal text-muted-foreground normal-case`,
-    it = b({
+    at = b({
         __name: `Show`,
         props: { deployment: {}, pulls: {} },
         setup(e) {
@@ -478,9 +478,9 @@ var [Y, se] = e(`CollapsibleRoot`),
                     },
                 ],
                 s = x(`today`),
-                l = T(() => oe(t.deployment.state)),
+                l = T(() => se(t.deployment.state)),
                 u = T(() =>
-                    ae(
+                    oe(
                         t.deployment.state,
                         t.deployment.reason,
                         t.deployment.windows !== null,
@@ -531,7 +531,7 @@ var [Y, se] = e(`CollapsibleRoot`),
             (C(() => {
                 ee({
                     breadcrumbs: [
-                        { title: `Dashboard`, href: re() },
+                        { title: `Dashboard`, href: ie() },
                         { title: `Deployments`, href: z() },
                         { title: t.deployment.name, href: n.url },
                     ],
@@ -556,11 +556,11 @@ var [Y, se] = e(`CollapsibleRoot`),
                         O(w(m), { title: e.deployment.name }, null, 8, [
                             `title`,
                         ]),
-                        A(`div`, ge, [
-                            A(`header`, _e, [
-                                A(`div`, ve, [
-                                    A(`div`, ye, [
-                                        A(`h1`, be, p(e.deployment.name), 1),
+                        A(`div`, _e, [
+                            A(`header`, ve, [
+                                A(`div`, ye, [
+                                    A(`div`, be, [
+                                        A(`h1`, xe, p(e.deployment.name), 1),
                                         l.value
                                             ? (g(),
                                               S(
@@ -585,7 +585,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                     ]),
                                     e.deployment.windows && h.value
                                         ? (g(),
-                                          D(`div`, xe, [
+                                          D(`div`, Se, [
                                               (g(),
                                               D(
                                                   a,
@@ -606,7 +606,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                           },
                                                           p(e.label),
                                                           9,
-                                                          Se,
+                                                          Ce,
                                                       ),
                                                   ),
                                                   64,
@@ -614,7 +614,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                           ]))
                                         : f(``, !0),
                                 ]),
-                                A(`div`, Ce, [
+                                A(`div`, we, [
                                     e.deployment.domain
                                         ? (g(),
                                           D(
@@ -633,13 +633,13 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                           ` `,
                                                       1,
                                                   ),
-                                                  O(w(fe), {
+                                                  O(w(pe), {
                                                       class: `size-3.5 opacity-80 transition-transform group-hover/link:translate-x-px group-hover/link:-translate-y-px motion-reduce:transition-none`,
                                                       'aria-hidden': `true`,
                                                   }),
                                               ],
                                               8,
-                                              we,
+                                              Te,
                                           ))
                                         : f(``, !0),
                                     e.deployment.updatedAt
@@ -649,7 +649,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                               { key: 1 },
                                               [
                                                   e.deployment.domain
-                                                      ? (g(), D(`span`, Te))
+                                                      ? (g(), D(`span`, Ee))
                                                       : f(``, !0),
                                                   A(`p`, null, [
                                                       (n[0] ||= _(
@@ -698,14 +698,14 @@ var [Y, se] = e(`CollapsibleRoot`),
                                 )),
                             ]),
                             !e.deployment.windows || !h.value
-                                ? (g(), D(`p`, Ee, ` No data yet `))
+                                ? (g(), D(`p`, De, ` No data yet `))
                                 : (g(),
                                   D(
                                       a,
                                       { key: 1 },
                                       [
-                                          A(`div`, De, [
-                                              A(`section`, Oe, [
+                                          A(`div`, Oe, [
+                                              A(`section`, ke, [
                                                   A(
                                                       `h2`,
                                                       {
@@ -720,11 +720,11 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                       ? (g(),
                                                         D(
                                                             `p`,
-                                                            ke,
+                                                            Ae,
                                                             ` No payments `,
                                                         ))
                                                       : (g(),
-                                                        D(`ul`, Ae, [
+                                                        D(`ul`, je, [
                                                             (g(!0),
                                                             D(
                                                                 a,
@@ -742,7 +742,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                             [
                                                                                 A(
                                                                                     `span`,
-                                                                                    je,
+                                                                                    Me,
                                                                                     p(
                                                                                         e.code,
                                                                                     ),
@@ -750,7 +750,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                                 ),
                                                                                 A(
                                                                                     `span`,
-                                                                                    Me,
+                                                                                    Ne,
                                                                                     p(
                                                                                         e.paid,
                                                                                     ),
@@ -758,7 +758,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                                 ),
                                                                                 A(
                                                                                     `span`,
-                                                                                    Ne,
+                                                                                    Pe,
                                                                                     p(
                                                                                         e.pending >
                                                                                             0
@@ -774,6 +774,21 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                 128,
                                                             )),
                                                         ])),
+                                                  h.value.customers
+                                                      ? (g(),
+                                                        S(
+                                                            re,
+                                                            {
+                                                                key: 2,
+                                                                customers:
+                                                                    h.value
+                                                                        .customers,
+                                                            },
+                                                            null,
+                                                            8,
+                                                            [`customers`],
+                                                        ))
+                                                      : f(``, !0),
                                                   (n[1] ||= A(
                                                       `p`,
                                                       {
@@ -783,7 +798,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                       -1,
                                                   )),
                                               ]),
-                                              A(`section`, Pe, [
+                                              A(`section`, Fe, [
                                                   A(
                                                       `h2`,
                                                       {
@@ -794,7 +809,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                   ),
                                                   A(
                                                       `p`,
-                                                      Fe,
+                                                      Ie,
                                                       p(h.value.links.total),
                                                       1,
                                                   ),
@@ -846,7 +861,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                       -1,
                                                   )),
                                               ]),
-                                              A(`section`, Ie, [
+                                              A(`section`, Le, [
                                                   A(
                                                       `h2`,
                                                       {
@@ -863,11 +878,11 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                             [
                                                                 A(
                                                                     `p`,
-                                                                    Le,
+                                                                    Re,
                                                                     p(j.value),
                                                                     1,
                                                                 ),
-                                                                A(`p`, Re, [
+                                                                A(`p`, ze, [
                                                                     h.value
                                                                         .links
                                                                         .failed >
@@ -931,9 +946,9 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                             64,
                                                         ))
                                                       : (g(),
-                                                        D(`div`, ze, [
-                                                            A(`span`, Be, [
-                                                                O(w(ie), {
+                                                        D(`div`, Be, [
+                                                            A(`span`, Ve, [
+                                                                O(w(ae), {
                                                                     class: `size-6 text-success`,
                                                                     'aria-hidden': `true`,
                                                                 }),
@@ -970,8 +985,8 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                   )),
                                               ]),
                                           ]),
-                                          A(`div`, Ve, [
-                                              A(`section`, He, [
+                                          A(`div`, He, [
+                                              A(`section`, Ue, [
                                                   A(
                                                       `h2`,
                                                       {
@@ -980,7 +995,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                       },
                                                       `Link outcomes`,
                                                   ),
-                                                  A(`div`, Ue, [
+                                                  A(`div`, We, [
                                                       (g(),
                                                       D(
                                                           a,
@@ -1040,7 +1055,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                           64,
                                                       )),
                                                   ]),
-                                                  A(`ul`, We, [
+                                                  A(`ul`, Ge, [
                                                       (g(),
                                                       D(
                                                           a,
@@ -1069,7 +1084,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                       ),
                                                                       A(
                                                                           `span`,
-                                                                          Ge,
+                                                                          Ke,
                                                                           p(
                                                                               e.label,
                                                                           ),
@@ -1077,7 +1092,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                       ),
                                                                       A(
                                                                           `span`,
-                                                                          Ke,
+                                                                          qe,
                                                                           p(
                                                                               h
                                                                                   .value
@@ -1090,7 +1105,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                       ),
                                                                       A(
                                                                           `span`,
-                                                                          qe,
+                                                                          Je,
                                                                           p(
                                                                               w(
                                                                                   L,
@@ -1116,7 +1131,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                       )),
                                                   ]),
                                               ]),
-                                              A(`section`, Je, [
+                                              A(`section`, Ye, [
                                                   A(
                                                       `h2`,
                                                       {
@@ -1125,7 +1140,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                       },
                                                       `All periods`,
                                                   ),
-                                                  A(`div`, Ye, [
+                                                  A(`div`, Xe, [
                                                       O(w(W), null, {
                                                           default: o(() => [
                                                               O(
@@ -1207,7 +1222,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                                                                   scope: `col`,
                                                                                                                   class: d(
                                                                                                                       [
-                                                                                                                          rt,
+                                                                                                                          it,
                                                                                                                           s.value ===
                                                                                                                               e.key &&
                                                                                                                               `bg-primary/5 text-primary`,
@@ -1776,7 +1791,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                       64,
                                   )),
                             O(
-                                w(pe),
+                                w(me),
                                 {
                                     as: `section`,
                                     class: `overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm`,
@@ -1784,14 +1799,14 @@ var [Y, se] = e(`CollapsibleRoot`),
                                 },
                                 {
                                     default: o(() => [
-                                        A(`h2`, Xe, [
+                                        A(`h2`, Ze, [
                                             O(
-                                                w(he),
+                                                w(ge),
                                                 { 'as-child': `` },
                                                 {
                                                     default: o(() => [
-                                                        A(`button`, Ze, [
-                                                            A(`span`, Qe, [
+                                                        A(`button`, Qe, [
+                                                            A(`span`, $e, [
                                                                 A(
                                                                     `span`,
                                                                     {
@@ -1811,12 +1826,12 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                     ? (g(),
                                                                       D(
                                                                           `span`,
-                                                                          $e,
+                                                                          et,
                                                                           ` No pulls yet. `,
                                                                       ))
                                                                     : f(``, !0),
                                                             ]),
-                                                            O(w(de), {
+                                                            O(w(fe), {
                                                                 class: `size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180`,
                                                                 'aria-hidden': `true`,
                                                             }),
@@ -1829,11 +1844,11 @@ var [Y, se] = e(`CollapsibleRoot`),
                                         e.pulls.length > 0
                                             ? (g(),
                                               S(
-                                                  w(me),
+                                                  w(he),
                                                   { key: 0 },
                                                   {
                                                       default: o(() => [
-                                                          A(`div`, et, [
+                                                          A(`div`, tt, [
                                                               O(w(W), null, {
                                                                   default: o(
                                                                       () => [
@@ -2128,7 +2143,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                                                                                                                               () => [
                                                                                                                                                   A(
                                                                                                                                                       `span`,
-                                                                                                                                                      tt,
+                                                                                                                                                      nt,
                                                                                                                                                       p(
                                                                                                                                                           P[
                                                                                                                                                               t
@@ -2214,7 +2229,7 @@ var [Y, se] = e(`CollapsibleRoot`),
                                 ? (g(),
                                   D(
                                       `p`,
-                                      nt,
+                                      rt,
                                       ` A link made yesterday and paid today counts in yesterday's links and in today's money, so the completed links and the payments of a window can differ. `,
                                   ))
                                 : f(``, !0),
@@ -2225,4 +2240,4 @@ var [Y, se] = e(`CollapsibleRoot`),
             );
         },
     });
-export { it as default };
+export { at as default };

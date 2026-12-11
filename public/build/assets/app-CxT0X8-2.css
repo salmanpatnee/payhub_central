@@ -3965,9 +3965,6 @@
             );
         }
     }
-    .aria-pressed\:bg-card[aria-pressed='true'] {
-        background-color: var(--card);
-    }
     .aria-pressed\:bg-linear-to-br[aria-pressed='true'] {
         --tw-gradient-position: to bottom right;
     }
@@ -3996,9 +3993,6 @@
             var(--tw-gradient-from) var(--tw-gradient-from-position),
             var(--tw-gradient-to) var(--tw-gradient-to-position)
         );
-    }
-    .aria-pressed\:text-foreground[aria-pressed='true'] {
-        color: var(--foreground);
     }
     .aria-pressed\:text-white[aria-pressed='true'] {
         color: var(--color-white);
@@ -4567,9 +4561,6 @@
         }
         .sm\:text-left {
             text-align: left;
-        }
-        .sm\:text-right {
-            text-align: right;
         }
     }
     @media (width >= 48rem) {
