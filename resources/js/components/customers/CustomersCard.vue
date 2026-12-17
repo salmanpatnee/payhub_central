@@ -233,8 +233,10 @@ const staleBar =
                     >
                         <Table>
                             <TableCaption class="sr-only">
-                                Customers who paid in the chosen window. Times
-                                are in {{ timezone ?? 'UTC' }}.
+                                Customers who paid in the chosen window. Paid
+                                payments counts completed payments paid inside
+                                that window. Times are in
+                                {{ timezone ?? 'UTC' }}.
                             </TableCaption>
                             <TableHeader class="bg-muted/40">
                                 <TableRow class="hover:bg-transparent">
@@ -250,7 +252,7 @@ const staleBar =
                                     <TableHead
                                         scope="col"
                                         class="px-4 text-right"
-                                        >Payments</TableHead
+                                        >Paid payments</TableHead
                                     >
                                     <TableHead scope="col" class="px-4"
                                         >Paid</TableHead
