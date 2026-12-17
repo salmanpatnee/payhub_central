@@ -193,10 +193,6 @@ const box =
                             Nothing paid yet
                         </li>
                     </ul>
-                    <p class="mt-1.5 text-xs text-muted-foreground">
-                        Paid, all time. Times are in {{ tz ?? 'UTC' }}.
-                    </p>
-
                     <dl
                         class="mt-3 grid grid-cols-[auto_1fr_1fr] rounded-xl bg-muted text-sm tabular-nums"
                     >
@@ -356,10 +352,6 @@ const box =
                                 class="group/item relative grid grid-cols-[2.125rem_1fr] gap-3 pb-4"
                             >
                                 <span
-                                    class="absolute top-9 -bottom-0.5 left-4 w-0.5 bg-border group-last/item:hidden"
-                                    aria-hidden="true"
-                                />
-                                <span
                                     :class="[
                                         'relative z-[1] grid size-[2.125rem] place-items-center rounded-full ring-1 ring-inset',
                                         nodeClass(payment.status),
@@ -446,34 +438,50 @@ const box =
                                                     }}
                                                 </span>
                                             </div>
-                                            <p
-                                                class="text-sm text-muted-foreground tabular-nums"
+                                            <dl
+                                                class="mt-2 grid grid-cols-3 gap-3 text-sm tabular-nums"
                                             >
-                                                {{
-                                                    [
-                                                        payment.brand,
-                                                        payment.provider,
-                                                    ]
-                                                        .filter(Boolean)
-                                                        .join(' · ') || '—'
-                                                }}
-                                                · Created
-                                                {{
-                                                    formatDateTime(
-                                                        payment.createdAt,
-                                                        tz,
-                                                    )
-                                                }}
-                                                <template v-if="payment.paidAt">
-                                                    · Paid
-                                                    {{
-                                                        formatDateTime(
-                                                            payment.paidAt,
-                                                            tz,
-                                                        )
-                                                    }}
-                                                </template>
-                                            </p>
+                                                <div class="min-w-0">
+                                                    <dt :class="label">
+                                                        Merchant
+                                                    </dt>
+                                                    <dd
+                                                        class="mt-0.5 font-medium break-words"
+                                                    >
+                                                        {{
+                                                            payment.brand ?? '—'
+                                                        }}
+                                                    </dd>
+                                                </div>
+                                                <div>
+                                                    <dt :class="label">
+                                                        Created
+                                                    </dt>
+                                                    <dd
+                                                        class="mt-0.5 font-medium"
+                                                    >
+                                                        {{
+                                                            formatDateTime(
+                                                                payment.createdAt,
+                                                                tz,
+                                                            )
+                                                        }}
+                                                    </dd>
+                                                </div>
+                                                <div>
+                                                    <dt :class="label">Paid</dt>
+                                                    <dd
+                                                        class="mt-0.5 font-medium"
+                                                    >
+                                                        {{
+                                                            formatDateTime(
+                                                                payment.paidAt,
+                                                                tz,
+                                                            )
+                                                        }}
+                                                    </dd>
+                                                </div>
+                                            </dl>
                                             <p
                                                 v-if="whyText(payment)"
                                                 class="mt-2 flex items-baseline gap-2 rounded-lg bg-danger-soft px-2.5 py-2 text-sm text-danger"
