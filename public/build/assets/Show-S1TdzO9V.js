@@ -40,9 +40,9 @@ import {
 } from './wayfinder-CkT5m4Ms.js';
 import { a as re, s as ie, t as L } from './useForwardExpose-BRQ1xbkl.js';
 import { t as ae } from './useForwardPropsEmits-DkjsKK2s.js';
-import { n as oe, r as se, t as R } from './formatPercent-C3yhU-Dq.js';
+import { n as oe, r as se, t as R } from './formatPercent-VSEdrrC6.js';
 import { t as z } from './createLucideIcon-CkBIJ9Jv.js';
-import { t as ce } from './Input-Bc0XzFMC.js';
+import { t as ce } from './Input-CiqpqfHw.js';
 import {
     D as le,
     E as ue,
@@ -52,7 +52,7 @@ import {
     h as me,
     m as he,
     p as ge,
-} from './app-Cp9euKK5.js';
+} from './app-Blo1ikuM.js';
 import { a as B, n as V } from './formatRelative-D5ZqLc5-.js';
 import {
     a as H,
@@ -1650,22 +1650,23 @@ var Pt = { id: `customers-title`, class: `m-0` },
         props: { url: {} },
         setup(e, { expose: t }) {
             let n = Nt(e.url),
-                r = p(!1),
+                r = p(!0),
                 i = p(null),
                 a = j(() => n.data.value?.meta ?? null),
                 s = j(() => n.data.value?.timezone ?? null),
                 u = j(() =>
                     a.value ? $e(a.value.page, a.value.lastPage) : [],
                 ),
-                d = j(() => n.loading.value && !n.data.value);
-            function f(e) {
+                f = j(() => n.loading.value && !n.data.value);
+            function h(e) {
                 ((r.value = e), e && n.open());
             }
-            function h(e, t) {
+            function g(e, t) {
                 ((r.value = !0), n.apply(e, t));
             }
             return (
-                t({ show: h }),
+                t({ show: g }),
+                d(() => n.open()),
                 o(() => n.dispose()),
                 (t, o) => (
                     P(),
@@ -1676,7 +1677,7 @@ var Pt = { id: `customers-title`, class: `m-0` },
                             open: r.value,
                             class: `overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm`,
                             'aria-labelledby': `customers-title`,
-                            'onUpdate:open': f,
+                            'onUpdate:open': h,
                         },
                         {
                             default: c(() => [
@@ -1934,7 +1935,7 @@ var Pt = { id: `customers-title`, class: `m-0` },
                                                       1,
                                                   ))
                                                 : D(``, !0),
-                                            d.value
+                                            f.value
                                                 ? (P(),
                                                   N(`div`, Wt, [
                                                       (o[7] ||= w(
