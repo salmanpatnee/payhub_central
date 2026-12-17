@@ -141,6 +141,8 @@ function dotClass(status: string): string {
 
 const muted = (status: string) =>
     status === 'pending' || status === 'cancelled';
+const label =
+    'text-[11px] font-semibold tracking-widest text-muted-foreground uppercase';
 const box =
     'rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground';
 </script>
@@ -195,33 +197,30 @@ const box =
                         Paid, all time. Times are in {{ tz ?? 'UTC' }}.
                     </p>
 
-                    <p
-                        class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted-foreground tabular-nums"
+                    <dl
+                        class="mt-3 grid grid-cols-[auto_1fr_1fr] rounded-xl bg-muted text-sm tabular-nums"
                     >
-                        <span>
-                            <span class="font-semibold text-foreground">{{
-                                customer.paymentsCount
-                            }}</span>
-                            completed
-                            {{
-                                customer.paymentsCount === 1
-                                    ? 'payment'
-                                    : 'payments'
-                            }}, all time
-                        </span>
-                        <span>
-                            First paid
-                            <span class="font-medium text-foreground">{{
-                                formatDateTime(customer.firstPaidAt, tz)
-                            }}</span>
-                        </span>
-                        <span>
-                            Last paid
-                            <span class="font-medium text-foreground">{{
-                                formatDateTime(customer.lastPaidAt, tz)
-                            }}</span>
-                        </span>
-                    </p>
+                        <div class="px-4 py-2.5">
+                            <dt :class="label">Completed</dt>
+                            <dd
+                                class="mt-0.5 text-xl leading-tight font-semibold"
+                            >
+                                {{ customer.paymentsCount }}
+                            </dd>
+                        </div>
+                        <div class="border-l border-border px-4 py-2.5">
+                            <dt :class="label">First paid</dt>
+                            <dd class="mt-0.5 font-semibold">
+                                {{ formatDateTime(customer.firstPaidAt, tz) }}
+                            </dd>
+                        </div>
+                        <div class="border-l border-border px-4 py-2.5">
+                            <dt :class="label">Last paid</dt>
+                            <dd class="mt-0.5 font-semibold">
+                                {{ formatDateTime(customer.lastPaidAt, tz) }}
+                            </dd>
+                        </div>
+                    </dl>
 
                     <p
                         v-if="failedCount > 0"
