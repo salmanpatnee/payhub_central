@@ -66,6 +66,8 @@ export type WindowDetail = {
 // Mirrors the array built by App\Actions\Deployments\BuildDeploymentDetail.
 export type DeploymentDetail = {
     name: string;
+    // Path the Customers card calls. History is this path plus /history.
+    customersHref: string;
     // Host of the base URL only.
     domain: string | null;
     state: DeploymentState;

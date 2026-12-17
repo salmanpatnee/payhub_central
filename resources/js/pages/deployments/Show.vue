@@ -9,6 +9,7 @@ import {
 import { ChevronDown, CircleCheck, ExternalLink } from '@lucide/vue';
 import { computed, ref, watchEffect } from 'vue';
 import CustomerSplit from '@/components/CustomerSplit.vue';
+import CustomersCard from '@/components/customers/CustomersCard.vue';
 import RelativeTime from '@/components/RelativeTime.vue';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -31,7 +32,13 @@ import { formatPercent } from '@/lib/formatPercent';
 import { formatWindowRange } from '@/lib/formatWindowRange';
 import { dashboard } from '@/routes';
 import { index } from '@/routes/deployments';
-import type { DeploymentDetail, PullRow, WindowKey } from '@/types';
+import type {
+    CustomerType,
+    CustomerWindow,
+    DeploymentDetail,
+    PullRow,
+    WindowKey,
+} from '@/types';
 
 const props = defineProps<{
     deployment: DeploymentDetail;
@@ -61,6 +68,20 @@ const statuses: { key: LinkStatus; label: string; bar: string }[] = [
 // Kept in the page only: all four windows are already in the data, so
 // switching makes no request and a poll does not reset it.
 const period = ref<WindowKey>('today');
+
+// The Customers card asks PayHub only when it is opened.
+const customersCard = ref<InstanceType<typeof CustomersCard> | null>(null);
+
+const customerWindows: Record<WindowKey, CustomerWindow> = {
+    today: 'today',
+    thisMonth: 'this_month',
+    last30Days: 'last_30_days',
+    allTime: 'all_time',
+};
+
+function showCustomers(type: CustomerType): void {
+    customersCard.value?.show(customerWindows[period.value], type);
+}
 
 const badge = computed(() => statusBadge(props.deployment.state));
 
@@ -308,6 +329,8 @@ const compareLabel =
                     <CustomerSplit
                         v-if="current.customers"
                         :customers="current.customers"
+                        interactive
+                        @open="showCustomers"
                     />
                     <p class="text-xs text-muted-foreground">
                         Counted by the date each payment was paid. This includes
@@ -625,6 +648,8 @@ const compareLabel =
                 </section>
             </div>
         </template>
+
+        <CustomersCard ref="customersCard" :url="deployment.customersHref" />
 
         <Collapsible
             as="section"

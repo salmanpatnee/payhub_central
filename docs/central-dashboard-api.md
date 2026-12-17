@@ -85,3 +85,12 @@ The dashboard must treat any non 200 reply as "unavailable", keep the last good 
 - Adding a field is allowed in v1.
 - Removing a field, renaming it, or changing what it means needs v2.
 - The sample JSON and this file change together, in the same commit as the code.
+
+## Customer list and history (live, not saved)
+
+The dashboard also calls two read only endpoints on a deployment when someone opens the Customers card or clicks a customer. The full contract is in the PayHub repo at `docs/integrations/central-dashboard-api.md` (section "Customer list and history"). Samples: `central-dashboard-customers-sample.json` and `central-dashboard-customer-history-sample.json` in this folder.
+
+- `GET /api/central/v1/customers?window=&type=&search=&page=&per_page=`
+- `GET /api/central/v1/customers/history?email=`
+
+Same bearer token and HTTPS rules as the summary. The replies hold names and emails, so the dashboard calls them from the server only, never logs them, sends them to the browser with `Cache-Control: no-store`, and never saves them. Any error other than a 429 means "unavailable": the screen keeps its last good data and marks it stale. A 429 waits for `Retry-After`, then retries once. History is per deployment, so the same email is never merged across deployments.

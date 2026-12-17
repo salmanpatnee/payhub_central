@@ -29,6 +29,7 @@ class BuildDeploymentDetail
     /**
      * @return array{
      *     name: string,
+     *     customersHref: string,
      *     domain: string|null,
      *     state: string,
      *     reason: string|null,
@@ -58,6 +59,8 @@ class BuildDeploymentDetail
 
         return [
             'name' => $deployment->name,
+            // Where the Customers card asks for the list. History is this path plus /history.
+            'customersHref' => route('deployments.customers.index', $slug, absolute: false),
             'domain' => $this->status->domain($deployment->base_url),
             'state' => $state,
             'reason' => $this->status->reason($state, $latest),

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\DeploymentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\StaffController;
@@ -14,6 +15,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->where(['deployment' => '[a-z0-9-]+']);
     Route::patch('deployments/{deployment}/active', [DeploymentController::class, 'active'])
         ->where('deployment', '[a-z0-9-]+')->name('deployments.active');
+    Route::get('deployments/{deployment}/customers', [CustomerController::class, 'index'])
+        ->where('deployment', '[a-z0-9-]+')->name('deployments.customers.index');
+    Route::post('deployments/{deployment}/customers/history', [CustomerController::class, 'history'])
+        ->where('deployment', '[a-z0-9-]+')->name('deployments.customers.history');
 });
 
 // `auth.session` logs out a session whose password hash is old, even if a request in flight wrote it back.

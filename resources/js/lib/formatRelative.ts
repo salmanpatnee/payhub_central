@@ -92,3 +92,38 @@ export function formatExactTime(at: string, timezone?: string | null): string {
 
     return `${render('UTC')} (UTC)`;
 }
+
+/**
+ * A compact time in the deployment's zone, for example `Oct 26, 2026, 2:05 PM`.
+ * The zone name is shown once by the caller, not on every row. A missing or
+ * invalid timezone falls back to UTC.
+ */
+export function formatDateTime(
+    at: string | null | undefined,
+    timezone?: string | null,
+): string {
+    const date = at ? new Date(at) : null;
+
+    if (!date || Number.isNaN(date.getTime())) {
+        return NO_VALUE;
+    }
+
+    const render = (timeZone: string): string =>
+        new Intl.DateTimeFormat('en-US', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+            timeZone,
+        })
+            .format(date)
+            .replace(/ /g, ' ');
+
+    if (timezone) {
+        try {
+            return render(timezone);
+        } catch {
+            // Invalid zone name: fall through to UTC.
+        }
+    }
+
+    return render('UTC');
+}

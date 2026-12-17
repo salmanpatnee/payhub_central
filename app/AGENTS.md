@@ -29,6 +29,7 @@ The Laravel side of the dashboard: the models that hold deployments and saved pu
 | `Http/Controllers/StaffController.php`, `Actions/Staff/` | Staff logins (spec 0013): list, add, edit, set password, remove. `BuildStaffList` returns plain arrays with `isYou`. `SetStaffPassword` and `RemoveStaff` delete the person's `sessions` rows in the same transaction |
 | `Http/Requests/Concerns/StaffRules.php`, `StoreStaffRequest.php`, `UpdateStaffRequest.php`, `SetStaffPasswordRequest.php` | The shared Staff rules: trimmed lowercase unique email, `Password::default()` with no `confirmed`, and `authorize()` refusing your own row with 403 (spec 0013) |
 | `Actions/Deployments/BuildDeploymentList.php`, `UpdateDeployment.php`, `RemoveDeployment.php`, `Http/Requests/UpdateDeploymentRequest.php` | The Deployments list, edit and remove. Remove wipes the token and soft deletes in one statement, so the pulls stay and the slug stays reserved. `DeploymentController@active` pauses or resumes by sending the wanted state, not a flip (specs 0011, 0012) |
+| `Actions/Customers/` | Live customer lookups (list and history), never saved. `CustomerLookup` finds the deployment, decrypts the token and calls `FetchCustomers` (10 s, no redirects, no retry). `CustomerReplyMapper` copies only named fields to camelCase JSON, turns every error into a fixed code (`not_enabled`, `not_found`, `rate_limited` + clamped `retryAfter`, `invalid`, `unavailable`) and sets `Cache-Control: no-store`. `Http/Controllers/CustomerController.php` is the thin entry |
 | `Concerns/` | Shared validation rules from the starter kit (password, profile) |
 | `Http/Controllers/Settings/` | Profile and security pages from the starter kit, locked down for invite only login (spec 0004) |
 
@@ -69,6 +70,7 @@ php artisan pulls:run payhub1   # Pull one deployment's summary by hand (needs t
 - Staff routes sit in their own group with `auth.session`, so a person whose password was changed is logged out even if a request was in flight. `edit` and `destroy` run `abort_if($user->is($request->user()), 403)`; the form requests refuse your own row in `authorize()`.
 - `RemoveStaff` locks the acting and target rows (ordered by id) and refuses with 403 if the acting admin is gone, 404 if the target is gone. Over HTTP the acting admin check is nearly unreachable (auth fails first), so test it by calling the action directly.
 - `StoreStaffRequest::EMAIL_TAKEN` lives on the request class, not the `StaffRules` trait, because PHPStan refuses constants accessed on a trait. A racing duplicate email (`UniqueConstraintViolationException`) is turned into the same message in the controller.
+- Customer endpoints return personal data: never log them, never cache them, never save them. History is a POST with the email in the body (`CustomerHistoryRequest::validationData()` reads the body only, so an email in the URL is refused). They do not touch `do_not_pull_before` or any pull code.
 - In tests, `Http::fake()` called twice keeps the first stub. Call `Http::swap(new Factory)` between replies.
 
 ## Related specs
