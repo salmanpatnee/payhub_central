@@ -40,9 +40,9 @@ import {
 } from './wayfinder-CkT5m4Ms.js';
 import { a as re, s as ie, t as L } from './useForwardExpose-BRQ1xbkl.js';
 import { t as ae } from './useForwardPropsEmits-DkjsKK2s.js';
-import { n as oe, r as se, t as R } from './formatPercent-VSEdrrC6.js';
+import { n as oe, r as se, t as R } from './formatPercent-Y0xgPrcm.js';
 import { t as z } from './createLucideIcon-CkBIJ9Jv.js';
-import { t as ce } from './Input-CiqpqfHw.js';
+import { t as ce } from './Input-BfUtsD5C.js';
 import {
     D as le,
     E as ue,
@@ -52,7 +52,7 @@ import {
     h as me,
     m as he,
     p as ge,
-} from './app-Blo1ikuM.js';
+} from './app-D4csGDHm.js';
 import { a as B, n as V } from './formatRelative-D5ZqLc5-.js';
 import {
     a as H,
@@ -2042,7 +2042,7 @@ var Pt = { id: `customers-title`, class: `m-0` },
                                                                                                       c(
                                                                                                           () => [
                                                                                                               O(
-                                                                                                                  ` Customers who paid in the chosen window. Times are in ` +
+                                                                                                                  ` Customers who paid in the chosen window. Paid payments counts completed payments paid inside that window. Times are in ` +
                                                                                                                       I(
                                                                                                                           s.value ??
                                                                                                                               `UTC`,
@@ -2164,7 +2164,7 @@ var Pt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                       ...(o[12] ||=
                                                                                                                                                           [
                                                                                                                                                               O(
-                                                                                                                                                                  `Payments`,
+                                                                                                                                                                  `Paid payments`,
                                                                                                                                                                   -1,
                                                                                                                                                               ),
                                                                                                                                                           ]),
