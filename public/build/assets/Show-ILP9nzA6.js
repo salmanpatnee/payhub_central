@@ -15,62 +15,59 @@ import {
     br as h,
     cn as g,
     cr as _,
-    dn as v,
-    f as y,
-    fr as b,
-    g as x,
-    gt as S,
-    hr as C,
-    i as w,
-    it as T,
-    kn as ee,
-    m as te,
+    f as v,
+    fr as y,
+    g as b,
+    gt as x,
+    hr as S,
+    i as C,
+    it as w,
+    kn as T,
+    m as ee,
     mt as E,
     ot as D,
     pt as O,
     q as k,
     r as A,
     rt as j,
-    s as M,
-    sn as N,
-    st as P,
-    tn as F,
-    vr as I,
-    xr as L,
+    s as te,
+    sn as M,
+    st as N,
+    tn as P,
+    vr as F,
+    xr as I,
     yr as ne,
 } from './wayfinder-CkT5m4Ms.js';
-import { a as re, s as ie, t as R } from './useForwardExpose-BRQ1xbkl.js';
+import { a as re, s as ie, t as L } from './useForwardExpose-BRQ1xbkl.js';
 import { t as ae } from './useForwardPropsEmits-DkjsKK2s.js';
-import { t as oe } from './x-C3jHgHd2.js';
-import { n as se, r as ce, t as z } from './formatPercent-CVGRiN6D.js';
-import { t as B } from './createLucideIcon-CkBIJ9Jv.js';
-import { t as le } from './check-C4_s3SWr.js';
-import { t as ue } from './Input-DKjuAmU8.js';
+import { n as oe, r as se, t as R } from './formatPercent-u_v9yygN.js';
+import { t as ce } from './createLucideIcon-CkBIJ9Jv.js';
+import { t as le } from './Input-C_ojoEGf.js';
 import {
-    D as de,
-    E as fe,
-    c as pe,
-    d as me,
-    g as he,
-    h as ge,
-    m as _e,
-    p as ve,
-    w as ye,
-} from './app-qtW28TBS.js';
-import { a as V, n as H } from './formatRelative-D5ZqLc5-.js';
+    D as ue,
+    E as de,
+    c as fe,
+    d as pe,
+    g as me,
+    h as he,
+    m as ge,
+    p as _e,
+    w as ve,
+} from './app-BrdL2qyl.js';
+import { a as z, n as B } from './formatRelative-D5ZqLc5-.js';
 import {
-    a as be,
-    i as U,
-    n as W,
-    o as G,
-    r as K,
-    s as q,
-    t as J,
+    a as ye,
+    i as V,
+    n as be,
+    o as H,
+    r as U,
+    s as W,
+    t as G,
 } from './TableRow-BmD8ouLp.js';
-import { t as xe } from './TableCaption-DB8rAnfK.js';
-import { n as Se, t as Ce } from './deploymentStatus-DAZueO0e.js';
-var [we, Te] = e(`CollapsibleRoot`),
-    Ee = S({
+import { t as K } from './TableCaption-DB8rAnfK.js';
+import { n as xe, t as Se } from './deploymentStatus-DAZueO0e.js';
+var [Ce, we] = e(`CollapsibleRoot`),
+    Te = x({
         __name: `CollapsibleRoot`,
         props: {
             defaultOpen: { type: Boolean, required: !1, default: !1 },
@@ -87,9 +84,9 @@ var [we, Te] = e(`CollapsibleRoot`),
                     defaultValue: r.defaultOpen,
                     passive: r.open === void 0,
                 }),
-                { disabled: a, unmountOnHide: o } = b(r);
+                { disabled: a, unmountOnHide: o } = y(r);
             return (
-                Te({
+                we({
                     contentId: ``,
                     disabled: a,
                     open: i,
@@ -99,20 +96,20 @@ var [we, Te] = e(`CollapsibleRoot`),
                     },
                 }),
                 t({ open: i }),
-                R(),
+                L(),
                 (t, n) => (
-                    F(),
+                    P(),
                     m(
-                        C(w),
+                        S(C),
                         {
                             as: e.as,
                             'as-child': r.asChild,
-                            'data-state': C(i) ? `open` : `closed`,
-                            'data-disabled': C(a) ? `` : void 0,
+                            'data-state': S(i) ? `open` : `closed`,
+                            'data-disabled': S(a) ? `` : void 0,
                         },
                         {
                             default: c(() => [
-                                g(t.$slots, `default`, { open: C(i) }),
+                                g(t.$slots, `default`, { open: S(i) }),
                             ]),
                             _: 3,
                         },
@@ -123,7 +120,7 @@ var [we, Te] = e(`CollapsibleRoot`),
             );
         },
     }),
-    De = S({
+    Ee = x({
         inheritAttrs: !1,
         __name: `CollapsibleContent`,
         props: {
@@ -135,16 +132,16 @@ var [we, Te] = e(`CollapsibleRoot`),
         setup(e, { emit: r }) {
             let i = e,
                 a = r,
-                o = we();
+                o = Ce();
             o.contentId ||= t(void 0, `reka-collapsible-content`);
             let l = p(),
-                { forwardRef: f, currentElement: h } = R(),
+                { forwardRef: f, currentElement: h } = L(),
                 _ = p(0),
                 v = p(0),
                 y = j(() => o.open.value),
                 b = p(y.value),
                 x = p();
-            ee(
+            T(
                 () => [y.value, l.value?.present],
                 async () => {
                     await s();
@@ -166,7 +163,7 @@ var [we, Te] = e(`CollapsibleRoot`),
                 },
                 { immediate: !0 },
             );
-            let S = j(() => b.value && o.open.value);
+            let w = j(() => b.value && o.open.value);
             return (
                 d(() => {
                     requestAnimationFrame(() => {
@@ -179,35 +176,35 @@ var [we, Te] = e(`CollapsibleRoot`),
                     });
                 }),
                 (t, r) => (
-                    F(),
+                    P(),
                     m(
-                        C(n),
+                        S(n),
                         {
                             ref_key: `presentRef`,
                             ref: l,
-                            present: e.forceMount || C(o).open.value,
+                            present: e.forceMount || S(o).open.value,
                             'force-mount': !0,
                         },
                         {
                             default: c(({ present: n }) => [
                                 E(
-                                    C(w),
+                                    S(C),
                                     u(t.$attrs, {
-                                        id: C(o).contentId,
-                                        ref: C(f),
+                                        id: S(o).contentId,
+                                        ref: S(f),
                                         'as-child': i.asChild,
                                         as: e.as,
                                         hidden: n
                                             ? void 0
-                                            : C(o).unmountOnHide.value
+                                            : S(o).unmountOnHide.value
                                               ? ``
                                               : `until-found`,
-                                        'data-state': S.value
+                                        'data-state': w.value
                                             ? void 0
-                                            : C(o).open.value
+                                            : S(o).open.value
                                               ? `open`
                                               : `closed`,
-                                        'data-disabled': C(o).disabled?.value
+                                        'data-disabled': S(o).disabled?.value
                                             ? ``
                                             : void 0,
                                         style: {
@@ -217,7 +214,7 @@ var [we, Te] = e(`CollapsibleRoot`),
                                     }),
                                     {
                                         default: c(() => [
-                                            !C(o).unmountOnHide.value || n
+                                            !S(o).unmountOnHide.value || n
                                                 ? g(
                                                       t.$slots,
                                                       `default`,
@@ -251,7 +248,7 @@ var [we, Te] = e(`CollapsibleRoot`),
             );
         },
     }),
-    Oe = S({
+    De = x({
         __name: `CollapsibleTrigger`,
         props: {
             asChild: { type: Boolean, required: !1 },
@@ -259,22 +256,22 @@ var [we, Te] = e(`CollapsibleRoot`),
         },
         setup(e) {
             let t = e;
-            R();
-            let n = we();
+            L();
+            let n = Ce();
             return (r, i) => (
-                F(),
+                P(),
                 m(
-                    C(w),
+                    S(C),
                     {
                         type: e.as === `button` ? `button` : void 0,
                         as: e.as,
                         'as-child': t.asChild,
-                        'aria-controls': C(n).contentId,
-                        'aria-expanded': C(n).open.value,
-                        'data-state': C(n).open.value ? `open` : `closed`,
-                        'data-disabled': C(n).disabled?.value ? `` : void 0,
-                        disabled: C(n).disabled?.value,
-                        onClick: C(n).onOpenToggle,
+                        'aria-controls': S(n).contentId,
+                        'aria-expanded': S(n).open.value,
+                        'data-state': S(n).open.value ? `open` : `closed`,
+                        'data-disabled': S(n).disabled?.value ? `` : void 0,
+                        disabled: S(n).disabled?.value,
+                        onClick: S(n).onOpenToggle,
                     },
                     { default: c(() => [g(r.$slots, `default`)]), _: 3 },
                     8,
@@ -293,28 +290,12 @@ var [we, Te] = e(`CollapsibleRoot`),
             );
         },
     }),
-    ke = B({
-        name: `ban`,
-        size: 24,
-        node: [
-            [`circle`, { cx: `12`, cy: `12`, r: `10`, key: `1mglay` }],
-            [`path`, { d: `M4.929 4.929 19.07 19.071`, key: `196cmz` }],
-        ],
-    }),
-    Ae = B({
+    q = ce({
         name: `chevron-down`,
         size: 24,
         node: [[`path`, { d: `m6 9 6 6 6-6`, key: `qrunsl` }]],
     }),
-    je = B({
-        name: `clock`,
-        size: 24,
-        node: [
-            [`circle`, { cx: `12`, cy: `12`, r: `10`, key: `1mglay` }],
-            [`path`, { d: `M12 6v6l4 2`, key: `mmk7yg` }],
-        ],
-    }),
-    Me = B({
+    Oe = ce({
         name: `external-link`,
         size: 24,
         node: [
@@ -329,7 +310,7 @@ var [we, Te] = e(`CollapsibleRoot`),
             ],
         ],
     }),
-    Ne = B({
+    ke = ce({
         name: `search`,
         size: 24,
         node: [
@@ -337,19 +318,19 @@ var [we, Te] = e(`CollapsibleRoot`),
             [`circle`, { cx: `11`, cy: `11`, r: `8`, key: `4ej97u` }],
         ],
     }),
-    Pe = S({
+    Ae = x({
         __name: `Skeleton`,
         props: { class: { type: [Boolean, null, String, Object, Array] } },
         setup(e) {
             let t = e;
             return (e, n) => (
-                F(),
-                P(
+                P(),
+                N(
                     `div`,
                     {
                         'data-slot': `skeleton`,
-                        class: I(
-                            C(M)(
+                        class: F(
+                            S(te)(
                                 `animate-pulse rounded-md bg-muted motion-reduce:animate-none`,
                                 t.class,
                             ),
@@ -361,7 +342,7 @@ var [we, Te] = e(`CollapsibleRoot`),
             );
         },
     }),
-    Fe = S({
+    je = x({
         __name: `Collapsible`,
         props: {
             defaultOpen: { type: Boolean },
@@ -375,10 +356,10 @@ var [we, Te] = e(`CollapsibleRoot`),
         setup(e, { emit: t }) {
             let n = ae(e, t);
             return (e, t) => (
-                F(),
+                P(),
                 m(
-                    C(Ee),
-                    u({ 'data-slot': `collapsible` }, C(n)),
+                    S(Te),
+                    u({ 'data-slot': `collapsible` }, S(n)),
                     {
                         default: c((t) => [g(e.$slots, `default`, ne(a(t)))]),
                         _: 3,
@@ -388,7 +369,7 @@ var [we, Te] = e(`CollapsibleRoot`),
             );
         },
     }),
-    Ie = S({
+    Me = x({
         __name: `CollapsibleContent`,
         props: {
             forceMount: { type: Boolean },
@@ -398,9 +379,9 @@ var [we, Te] = e(`CollapsibleRoot`),
         setup(e) {
             let t = e;
             return (e, n) => (
-                F(),
+                P(),
                 m(
-                    C(De),
+                    S(Ee),
                     u({ 'data-slot': `collapsible-content` }, t),
                     { default: c(() => [g(e.$slots, `default`)]), _: 3 },
                     16,
@@ -408,15 +389,15 @@ var [we, Te] = e(`CollapsibleRoot`),
             );
         },
     }),
-    Le = S({
+    Ne = x({
         __name: `CollapsibleTrigger`,
         props: { asChild: { type: Boolean }, as: {} },
         setup(e) {
             let t = e;
             return (e, n) => (
-                F(),
+                P(),
                 m(
-                    C(Oe),
+                    S(De),
                     u({ 'data-slot': `collapsible-trigger` }, t),
                     { default: c(() => [g(e.$slots, `default`)]), _: 3 },
                     16,
@@ -424,8 +405,8 @@ var [we, Te] = e(`CollapsibleRoot`),
             );
         },
     }),
-    Re = [`unavailable`, `rate_limited`];
-function ze(e) {
+    Pe = [`unavailable`, `rate_limited`];
+function Fe(e) {
     let t = _(null),
         n = p(null),
         r = p(!1),
@@ -447,7 +428,7 @@ function ze(e) {
             l.ok
                 ? ((t.value = l.data), (n.value = null), (i.value = !1))
                 : ((n.value = l.error),
-                  Re.includes(l.error) && t.value !== null
+                  Pe.includes(l.error) && t.value !== null
                       ? (i.value = !0)
                       : ((t.value = null), (i.value = !1))));
     }
@@ -470,9 +451,9 @@ function ze(e) {
         reset: l,
     };
 }
-var Be = 60,
-    Ve = [`not_enabled`, `not_found`, `rate_limited`, `unavailable`, `invalid`];
-function He(e, t) {
+var Ie = 60,
+    Le = [`not_enabled`, `not_found`, `rate_limited`, `unavailable`, `invalid`];
+function Re(e, t) {
     return new Promise((n) => {
         let r = setTimeout(n, e);
         t?.addEventListener(`abort`, () => {
@@ -480,23 +461,23 @@ function He(e, t) {
         });
     });
 }
-function Ue() {
+function ze() {
     let e = /(?:^|;\s*)XSRF-TOKEN=([^;]+)/.exec(document.cookie);
     return e ? decodeURIComponent(e[1]) : null;
 }
-var We = { fetch: (...e) => fetch(...e), sleep: He, xsrf: Ue };
-async function Ge(e, t, n = We) {
-    let r = () => Ke(e, t, n),
+var Be = { fetch: (...e) => fetch(...e), sleep: Re, xsrf: ze };
+async function Ve(e, t, n = Be) {
+    let r = () => He(e, t, n),
         i = await r();
     if (i === null || i.ok || i.error !== `rate_limited`) return i;
-    let a = Math.min(Math.max(1, i.retryAfter ?? 30), Be);
+    let a = Math.min(Math.max(1, i.retryAfter ?? 30), Ie);
     return (
         t.onWait?.(a),
         await n.sleep(a * 1e3, t.signal),
         t.signal?.aborted ? null : (t.onWait?.(0), (i = await r()), i)
     );
 }
-async function Ke(e, t, n) {
+async function He(e, t, n) {
     let r = {
             Accept: `application/json`,
             'X-Requested-With': `XMLHttpRequest`,
@@ -518,7 +499,7 @@ async function Ke(e, t, n) {
             ? { ok: !0, data: a }
             : {
                   ok: !1,
-                  error: Ve.find((e) => e === a.error) ?? `unavailable`,
+                  error: Le.find((e) => e === a.error) ?? `unavailable`,
                   retryAfter:
                       typeof a.retryAfter == `number` ? a.retryAfter : void 0,
               };
@@ -526,10 +507,10 @@ async function Ke(e, t, n) {
         return t.signal?.aborted ? null : { ok: !1, error: `unavailable` };
     }
 }
-function qe(e, t) {
+function Ue(e, t) {
     let n = p(null),
-        r = ze((r, i) =>
-            Ge(e, { body: { email: n.value }, signal: r, onWait: i }, t),
+        r = Fe((r, i) =>
+            Ve(e, { body: { email: n.value }, signal: r, onWait: i }, t),
         );
     function i(e) {
         (r.reset(), (n.value = e), r.load());
@@ -542,42 +523,42 @@ function qe(e, t) {
     }
     return { email: n, ...r, open: i, close: a, retry: o };
 }
-var Je = [
+var We = [
         { key: `today`, label: `Today` },
         { key: `this_month`, label: `This month` },
         { key: `last_30_days`, label: `Last 30 days` },
         { key: `all_time`, label: `All time` },
     ],
-    Ye = [
+    Ge = [
         { key: `all`, label: `All` },
         { key: `new`, label: `New` },
         { key: `existing`, label: `Existing` },
     ],
-    Xe = {
+    Ke = {
         completed: { label: `Completed`, variant: `success` },
         pending: { label: `Pending`, variant: `warning` },
         failed: { label: `Failed`, variant: `danger` },
         cancelled: { label: `Cancelled`, variant: `neutral` },
     },
-    Ze = {
+    qe = {
         succeeded: { label: `Succeeded`, variant: `success` },
         failed: { label: `Failed`, variant: `danger` },
         pending: { label: `Pending`, variant: `warning` },
         unclear: { label: `Unclear`, variant: `neutral` },
         cancelled: { label: `Cancelled`, variant: `neutral` },
     };
-function Qe(e) {
-    return Xe[e] ?? { label: e, variant: `neutral` };
+function Je(e) {
+    return Ke[e] ?? { label: e, variant: `neutral` };
 }
-function $e(e) {
-    return Ze[e] ?? { label: e, variant: `neutral` };
+function J(e) {
+    return qe[e] ?? { label: e, variant: `neutral` };
 }
-function et(e) {
+function Ye(e) {
     return Object.entries(e)
         .filter(([, e]) => e > 0)
         .sort(([e], [t]) => e.localeCompare(t));
 }
-function tt(e, t) {
+function Xe(e, t) {
     let n = [
             ...new Set(
                 [1, t, e - 2, e - 1, e, e + 1, e + 2].filter(
@@ -593,87 +574,87 @@ function tt(e, t) {
         r
     );
 }
-var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
-    rt = {
+var Ze = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
+    Qe = {
         class: `text-[11px] font-bold tracking-widest text-muted-foreground uppercase`,
     },
-    it = { class: `text-lg font-semibold tabular-nums` },
-    at = { key: 0, class: `text-sm text-muted-foreground` },
-    ot = {
+    $e = { class: `text-lg font-semibold tabular-nums` },
+    et = { key: 0, class: `text-sm text-muted-foreground` },
+    tt = {
         class: `mt-3 grid grid-cols-[auto_1fr_1fr] rounded-xl bg-muted text-sm tabular-nums`,
     },
-    st = { class: `px-4 py-2.5` },
-    ct = { class: `mt-0.5 text-xl leading-tight font-semibold` },
-    lt = { class: `border-l border-border px-4 py-2.5` },
-    ut = { class: `mt-0.5 font-semibold` },
-    dt = { class: `border-l border-border px-4 py-2.5` },
-    ft = { class: `mt-0.5 font-semibold` },
-    pt = {
+    nt = { class: `px-4 py-2.5` },
+    rt = { class: `mt-0.5 text-xl leading-tight font-semibold` },
+    it = { class: `border-l border-border px-4 py-2.5` },
+    at = { class: `mt-0.5 font-semibold` },
+    ot = { class: `border-l border-border px-4 py-2.5` },
+    st = { class: `mt-0.5 font-semibold` },
+    ct = {
         key: 0,
         class: `mt-3 flex items-center gap-2 rounded-xl bg-danger-soft px-3 py-2 text-sm font-semibold text-danger ring-1 ring-danger-border ring-inset`,
     },
-    mt = { class: `space-y-4 p-4` },
-    ht = { key: 0, class: `space-y-3`, 'aria-busy': `true` },
-    gt = {
+    lt = { class: `space-y-4 p-4` },
+    ut = { key: 0, class: `space-y-3`, 'aria-busy': `true` },
+    dt = {
         key: 0,
         role: `status`,
         class: `flex flex-wrap items-center gap-3 rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning ring-1 ring-warning-border ring-inset`,
     },
-    _t = { class: `space-y-3`, 'aria-labelledby': `payments-title` },
-    vt = { class: `flex flex-wrap items-baseline justify-between gap-2` },
-    yt = { key: 0, class: `text-sm text-muted-foreground tabular-nums` },
-    bt = {
+    ft = { class: `space-y-3`, 'aria-labelledby': `payments-title` },
+    pt = { class: `flex flex-wrap items-baseline justify-between gap-2` },
+    mt = { key: 0, class: `text-sm text-muted-foreground tabular-nums` },
+    ht = {
         class: `sticky top-0 z-10 -mx-4 flex gap-1.5 overflow-x-auto border-y border-border/60 bg-background/95 px-4 py-2.5 backdrop-blur`,
         role: `group`,
         'aria-label': `Filter payments by status`,
     },
-    xt = [`aria-pressed`, `onClick`],
-    St = { class: `pt-1` },
-    Ct = { class: `min-w-0` },
-    wt = {
+    gt = [`aria-pressed`, `onClick`],
+    _t = { class: `pt-1` },
+    vt = { class: `min-w-0` },
+    yt = {
         class: `mt-1.5 mb-1.5 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase tabular-nums`,
     },
-    Tt = { class: `space-y-1 p-3.5` },
-    Et = { class: `flex items-start justify-between gap-3` },
-    Dt = { class: `flex flex-wrap items-center gap-2` },
-    Ot = { class: `font-semibold tabular-nums` },
-    kt = {
+    bt = { class: `space-y-1 p-3.5` },
+    xt = { class: `flex items-start justify-between gap-3` },
+    St = { class: `flex flex-wrap items-center gap-2` },
+    Ct = { class: `font-semibold tabular-nums` },
+    wt = {
         class: `mr-1 text-[11px] font-bold tracking-widest text-muted-foreground uppercase`,
     },
-    At = { class: `mt-2 grid grid-cols-3 gap-3 text-sm tabular-nums` },
-    jt = { class: `min-w-0` },
-    Mt = { class: `mt-0.5 font-medium break-words` },
-    Nt = { class: `mt-0.5 font-medium` },
-    Pt = { class: `mt-0.5 font-medium` },
-    Ft = {
+    Tt = { class: `mt-2 grid grid-cols-3 gap-3 text-sm tabular-nums` },
+    Et = { class: `min-w-0` },
+    Dt = { class: `mt-0.5 font-medium break-words` },
+    Ot = { class: `mt-0.5 font-medium` },
+    kt = { class: `mt-0.5 font-medium` },
+    At = {
         key: 0,
         class: `mt-2 flex items-baseline gap-2 rounded-lg bg-danger-soft px-2.5 py-2 text-sm text-danger`,
     },
-    It = {
+    jt = {
         type: `button`,
         class: `group flex w-full items-center justify-between border-t border-border/60 bg-muted/40 px-3.5 py-2 text-sm font-semibold text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset`,
     },
-    Lt = { class: `tabular-nums` },
-    Rt = { class: `space-y-2 border-t border-border/60 p-3.5` },
-    zt = { key: 0, class: `text-sm text-muted-foreground` },
-    Bt = {
+    Mt = { class: `tabular-nums` },
+    Nt = { class: `space-y-2 border-t border-border/60 p-3.5` },
+    Pt = { key: 0, class: `text-sm text-muted-foreground` },
+    Ft = {
         key: 0,
         class: `inline-block rounded-lg bg-info-soft px-2.5 py-1 text-xs font-semibold text-info tabular-nums`,
     },
-    Vt = { class: `flex flex-wrap items-center gap-2` },
-    Ht = { class: `text-xs text-muted-foreground tabular-nums` },
-    Ut = { class: `text-sm` },
+    It = { class: `flex flex-wrap items-center gap-2` },
+    Lt = { class: `text-xs text-muted-foreground tabular-nums` },
+    Rt = { class: `text-sm` },
     Y = `text-[11px] font-semibold tracking-widest text-muted-foreground uppercase`,
-    Wt = `rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground`,
-    Gt = S({
+    zt = `rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground`,
+    Bt = x({
         __name: `CustomerHistorySheet`,
         props: { url: {}, email: {}, timezone: {} },
         emits: [`close`],
         setup(e, { emit: t }) {
             let n = e,
                 r = t,
-                i = qe(n.url);
-            (ee(
+                i = Ue(n.url);
+            (T(
                 () => n.email,
                 (e) => {
                     e === null ? i.close() : i.open(e);
@@ -683,7 +664,7 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                 o(() => i.close()));
             let a = j(() => i.data.value?.timezone ?? n.timezone),
                 s = j(() => i.data.value?.customer ?? null),
-                l = j(() => Object.fromEntries(et(s.value?.paid ?? {}))),
+                l = j(() => Object.fromEntries(Ye(s.value?.paid ?? {}))),
                 u = j(() => i.loading.value && i.data.value === null);
             function d(e) {
                 return e.status !== `failed` && e.status !== `cancelled`
@@ -705,45 +686,33 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                             .filter((t) => e.has(t))
                             .map((t) => ({
                                 key: t,
-                                label: Qe(t).label,
+                                label: Je(t).label,
                                 count: e.get(t) ?? 0,
                             })),
                     ];
                 }),
-                y = j(() =>
+                v = j(() =>
                     _.value.some((e) => e.key === g.value) ? g.value : `all`,
                 ),
-                b = j(() =>
-                    y.value === `all`
+                y = j(() =>
+                    v.value === `all`
                         ? f.value
-                        : f.value.filter((e) => e.status === y.value),
+                        : f.value.filter((e) => e.status === v.value),
                 ),
-                x = { completed: le, failed: oe, pending: je, cancelled: ke },
-                S = {
-                    completed: `bg-success-soft text-success ring-success-border`,
-                    failed: `bg-danger-soft text-danger ring-danger-border`,
-                    pending: `bg-warning-soft text-warning ring-warning-border`,
-                },
-                w = {
+                b = {
                     success: `bg-success`,
                     danger: `bg-danger`,
                     warning: `bg-warning`,
                     neutral: `bg-muted-foreground`,
                 };
-            function te(e) {
-                return x[e] ?? ke;
+            function x(e) {
+                return b[J(e).variant] ?? b.neutral;
             }
-            function M(e) {
-                return S[e] ?? `bg-muted text-muted-foreground ring-border`;
-            }
-            function ne(e) {
-                return w[$e(e).variant] ?? w.neutral;
-            }
-            let re = (e) => e === `pending` || e === `cancelled`;
+            let C = (e) => e === `pending` || e === `cancelled`;
             return (t, n) => (
-                F(),
+                P(),
                 m(
-                    C(de),
+                    S(ue),
                     {
                         open: e.email !== null,
                         'onUpdate:open': (n[2] ||= (e) => !e && r(`close`)),
@@ -751,7 +720,7 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                     {
                         default: c(() => [
                             E(
-                                C(he),
+                                S(me),
                                 {
                                     side: `right`,
                                     class: `w-full gap-0 overflow-y-auto sm:max-w-xl`,
@@ -759,21 +728,21 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                 {
                                     default: c(() => [
                                         E(
-                                            C(_e),
+                                            S(ge),
                                             {
                                                 class: `gap-0 border-b border-border/60 bg-gradient-to-b from-brand-from/10 to-transparent p-5 pr-12`,
                                             },
                                             {
                                                 default: c(() => [
                                                     E(
-                                                        C(ve),
+                                                        S(_e),
                                                         {
                                                             class: `text-[22px] leading-tight font-bold break-words`,
                                                         },
                                                         {
                                                             default: c(() => [
                                                                 O(
-                                                                    L(
+                                                                    I(
                                                                         s.value
                                                                             ?.name ??
                                                                             e.email ??
@@ -786,12 +755,12 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                         },
                                                     ),
                                                     E(
-                                                        C(ge),
+                                                        S(he),
                                                         { class: `break-all` },
                                                         {
                                                             default: c(() => [
                                                                 O(
-                                                                    L(e.email),
+                                                                    I(e.email),
                                                                     1,
                                                                 ),
                                                             ]),
@@ -799,17 +768,17 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                         },
                                                     ),
                                                     s.value
-                                                        ? (F(),
-                                                          P(
+                                                        ? (P(),
+                                                          N(
                                                               k,
                                                               { key: 0 },
                                                               [
-                                                                  T(`ul`, nt, [
-                                                                      (F(!0),
-                                                                      P(
+                                                                  w(`ul`, Ze, [
+                                                                      (P(!0),
+                                                                      N(
                                                                           k,
                                                                           null,
-                                                                          N(
+                                                                          M(
                                                                               Object.entries(
                                                                                   l.value,
                                                                               ),
@@ -817,28 +786,28 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                   e,
                                                                                   t,
                                                                               ]) => (
-                                                                                  F(),
-                                                                                  P(
+                                                                                  P(),
+                                                                                  N(
                                                                                       `li`,
                                                                                       {
                                                                                           key: e,
                                                                                           class: `flex items-baseline gap-2 rounded-xl bg-card px-3 py-2 ring-1 ring-border ring-inset`,
                                                                                       },
                                                                                       [
-                                                                                          T(
+                                                                                          w(
                                                                                               `span`,
-                                                                                              rt,
-                                                                                              L(
+                                                                                              Qe,
+                                                                                              I(
                                                                                                   e,
                                                                                               ),
                                                                                               1,
                                                                                           ),
-                                                                                          T(
+                                                                                          w(
                                                                                               `span`,
-                                                                                              it,
-                                                                                              L(
-                                                                                                  C(
-                                                                                                      V,
+                                                                                              $e,
+                                                                                              I(
+                                                                                                  S(
+                                                                                                      z,
                                                                                                   )(
                                                                                                       t,
                                                                                                       e,
@@ -858,10 +827,10 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                       )
                                                                           .length ===
                                                                       0
-                                                                          ? (F(),
-                                                                            P(
+                                                                          ? (P(),
+                                                                            N(
                                                                                 `li`,
-                                                                                at,
+                                                                                et,
                                                                                 ` Nothing paid yet `,
                                                                             ))
                                                                           : D(
@@ -869,24 +838,24 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                 !0,
                                                                             ),
                                                                   ]),
-                                                                  T(`dl`, ot, [
-                                                                      T(
+                                                                  w(`dl`, tt, [
+                                                                      w(
                                                                           `div`,
-                                                                          st,
+                                                                          nt,
                                                                           [
-                                                                              T(
+                                                                              w(
                                                                                   `dt`,
                                                                                   {
-                                                                                      class: I(
+                                                                                      class: F(
                                                                                           Y,
                                                                                       ),
                                                                                   },
                                                                                   `Completed`,
                                                                               ),
-                                                                              T(
+                                                                              w(
                                                                                   `dd`,
-                                                                                  ct,
-                                                                                  L(
+                                                                                  rt,
+                                                                                  I(
                                                                                       s
                                                                                           .value
                                                                                           .paymentsCount,
@@ -895,25 +864,25 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                               ),
                                                                           ],
                                                                       ),
-                                                                      T(
+                                                                      w(
                                                                           `div`,
-                                                                          lt,
+                                                                          it,
                                                                           [
-                                                                              T(
+                                                                              w(
                                                                                   `dt`,
                                                                                   {
-                                                                                      class: I(
+                                                                                      class: F(
                                                                                           Y,
                                                                                       ),
                                                                                   },
                                                                                   `First paid`,
                                                                               ),
-                                                                              T(
+                                                                              w(
                                                                                   `dd`,
-                                                                                  ut,
-                                                                                  L(
-                                                                                      C(
-                                                                                          H,
+                                                                                  at,
+                                                                                  I(
+                                                                                      S(
+                                                                                          B,
                                                                                       )(
                                                                                           s
                                                                                               .value
@@ -925,25 +894,25 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                               ),
                                                                           ],
                                                                       ),
-                                                                      T(
+                                                                      w(
                                                                           `div`,
-                                                                          dt,
+                                                                          ot,
                                                                           [
-                                                                              T(
+                                                                              w(
                                                                                   `dt`,
                                                                                   {
-                                                                                      class: I(
+                                                                                      class: F(
                                                                                           Y,
                                                                                       ),
                                                                                   },
                                                                                   `Last paid`,
                                                                               ),
-                                                                              T(
+                                                                              w(
                                                                                   `dd`,
-                                                                                  ft,
-                                                                                  L(
-                                                                                      C(
-                                                                                          H,
+                                                                                  st,
+                                                                                  I(
+                                                                                      S(
+                                                                                          B,
                                                                                       )(
                                                                                           s
                                                                                               .value
@@ -957,14 +926,14 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                       ),
                                                                   ]),
                                                                   h.value > 0
-                                                                      ? (F(),
-                                                                        P(
+                                                                      ? (P(),
+                                                                        N(
                                                                             `p`,
-                                                                            pt,
+                                                                            ct,
                                                                             [
                                                                                 E(
-                                                                                    C(
-                                                                                        ye,
+                                                                                    S(
+                                                                                        ve,
                                                                                     ),
                                                                                     {
                                                                                         class: `size-4 shrink-0`,
@@ -973,11 +942,11 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                 ),
                                                                                 O(
                                                                                     ` ` +
-                                                                                        L(
+                                                                                        I(
                                                                                             h.value,
                                                                                         ) +
                                                                                         ` failed ` +
-                                                                                        L(
+                                                                                        I(
                                                                                             h.value ===
                                                                                                 1
                                                                                                 ? `payment`
@@ -1000,25 +969,25 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                 _: 1,
                                             },
                                         ),
-                                        T(`div`, mt, [
+                                        w(`div`, lt, [
                                             u.value
-                                                ? (F(),
-                                                  P(`div`, ht, [
-                                                      (n[3] ||= T(
+                                                ? (P(),
+                                                  N(`div`, ut, [
+                                                      (n[3] ||= w(
                                                           `span`,
                                                           { class: `sr-only` },
                                                           `Loading history`,
                                                           -1,
                                                       )),
-                                                      E(C(Pe), {
+                                                      E(S(Ae), {
                                                           class: `h-16 w-full`,
                                                       }),
-                                                      (F(),
-                                                      P(
+                                                      (P(),
+                                                      N(
                                                           k,
                                                           null,
-                                                          N(4, (e) =>
-                                                              E(C(Pe), {
+                                                          M(4, (e) =>
+                                                              E(S(Ae), {
                                                                   key: e,
                                                                   class: `h-14 w-full`,
                                                               }),
@@ -1026,51 +995,51 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                           64,
                                                       )),
                                                   ]))
-                                                : C(i).error.value ===
+                                                : S(i).error.value ===
                                                     `not_enabled`
-                                                  ? (F(),
-                                                    P(
+                                                  ? (P(),
+                                                    N(
                                                         `p`,
                                                         {
                                                             key: 1,
-                                                            class: I(Wt),
+                                                            class: F(zt),
                                                         },
                                                         ` Customer details are not enabled on this deployment `,
                                                     ))
-                                                  : C(i).error.value ===
+                                                  : S(i).error.value ===
                                                       `not_found`
-                                                    ? (F(),
-                                                      P(
+                                                    ? (P(),
+                                                      N(
                                                           `p`,
                                                           {
                                                               key: 2,
-                                                              class: I(Wt),
+                                                              class: F(zt),
                                                           },
                                                           ` No payments were found for this customer. `,
                                                       ))
-                                                    : C(i).data.value
+                                                    : S(i).data.value
                                                       ? s.value
-                                                          ? (F(),
-                                                            P(
+                                                          ? (P(),
+                                                            N(
                                                                 k,
                                                                 { key: 4 },
                                                                 [
-                                                                    C(i).stale
+                                                                    S(i).stale
                                                                         .value
-                                                                        ? (F(),
-                                                                          P(
+                                                                        ? (P(),
+                                                                          N(
                                                                               `p`,
-                                                                              gt,
+                                                                              dt,
                                                                               [
                                                                                   (n[6] ||=
-                                                                                      T(
+                                                                                      w(
                                                                                           `span`,
                                                                                           null,
                                                                                           `PayHub is not answering. Showing older data.`,
                                                                                           -1,
                                                                                       )),
                                                                                   E(
-                                                                                      C(
+                                                                                      S(
                                                                                           A,
                                                                                       ),
                                                                                       {
@@ -1081,7 +1050,7 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                   (
                                                                                                       e,
                                                                                                   ) =>
-                                                                                                      C(
+                                                                                                      S(
                                                                                                           i,
                                                                                                       ).retry()),
                                                                                       },
@@ -1107,16 +1076,16 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                               ``,
                                                                               !0,
                                                                           ),
-                                                                    T(
+                                                                    w(
                                                                         `section`,
-                                                                        _t,
+                                                                        ft,
                                                                         [
-                                                                            T(
+                                                                            w(
                                                                                 `div`,
-                                                                                vt,
+                                                                                pt,
                                                                                 [
                                                                                     (n[7] ||=
-                                                                                        T(
+                                                                                        w(
                                                                                             `h3`,
                                                                                             {
                                                                                                 id: `payments-title`,
@@ -1125,7 +1094,7 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                             ` Payments, all time, all statuses `,
                                                                                             -1,
                                                                                         )),
-                                                                                    C(
+                                                                                    S(
                                                                                         i,
                                                                                     )
                                                                                         .data
@@ -1134,19 +1103,19 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                     f
                                                                                         .value
                                                                                         .length
-                                                                                        ? (F(),
-                                                                                          P(
+                                                                                        ? (P(),
+                                                                                          N(
                                                                                               `p`,
-                                                                                              yt,
+                                                                                              mt,
                                                                                               ` Showing ` +
-                                                                                                  L(
+                                                                                                  I(
                                                                                                       f
                                                                                                           .value
                                                                                                           .length,
                                                                                                   ) +
                                                                                                   ` of ` +
-                                                                                                  L(
-                                                                                                      C(
+                                                                                                  I(
+                                                                                                      S(
                                                                                                           i,
                                                                                                       )
                                                                                                           .data
@@ -1161,34 +1130,34 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                           ),
                                                                                 ],
                                                                             ),
-                                                                            T(
+                                                                            w(
                                                                                 `div`,
-                                                                                bt,
+                                                                                ht,
                                                                                 [
-                                                                                    (F(
+                                                                                    (P(
                                                                                         !0,
                                                                                     ),
-                                                                                    P(
+                                                                                    N(
                                                                                         k,
                                                                                         null,
-                                                                                        N(
+                                                                                        M(
                                                                                             _.value,
                                                                                             (
                                                                                                 e,
                                                                                             ) => (
-                                                                                                F(),
-                                                                                                P(
+                                                                                                P(),
+                                                                                                N(
                                                                                                     `button`,
                                                                                                     {
                                                                                                         key: e.key,
                                                                                                         type: `button`,
                                                                                                         'aria-pressed':
-                                                                                                            y.value ===
+                                                                                                            v.value ===
                                                                                                             e.key,
-                                                                                                        class: I(
+                                                                                                        class: F(
                                                                                                             [
                                                                                                                 `flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring`,
-                                                                                                                y.value ===
+                                                                                                                v.value ===
                                                                                                                 e.key
                                                                                                                     ? `bg-gradient-to-br from-brand-from to-brand-to text-white`
                                                                                                                     : `bg-card text-muted-foreground ring-1 ring-border ring-inset hover:text-foreground`,
@@ -1203,33 +1172,33 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                     },
                                                                                                     [
                                                                                                         O(
-                                                                                                            L(
+                                                                                                            I(
                                                                                                                 e.label,
                                                                                                             ) +
                                                                                                                 ` `,
                                                                                                             1,
                                                                                                         ),
-                                                                                                        T(
+                                                                                                        w(
                                                                                                             `span`,
                                                                                                             {
-                                                                                                                class: I(
+                                                                                                                class: F(
                                                                                                                     [
                                                                                                                         `rounded-full px-1.5 text-xs tabular-nums`,
-                                                                                                                        y.value ===
+                                                                                                                        v.value ===
                                                                                                                         e.key
                                                                                                                             ? `bg-white/25`
                                                                                                                             : `bg-muted`,
                                                                                                                     ],
                                                                                                                 ),
                                                                                                             },
-                                                                                                            L(
+                                                                                                            I(
                                                                                                                 e.count,
                                                                                                             ),
                                                                                                             3,
                                                                                                         ),
                                                                                                     ],
                                                                                                     10,
-                                                                                                    xt,
+                                                                                                    gt,
                                                                                                 )
                                                                                             ),
                                                                                         ),
@@ -1237,67 +1206,39 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                     )),
                                                                                 ],
                                                                             ),
-                                                                            T(
+                                                                            w(
                                                                                 `ol`,
-                                                                                St,
+                                                                                _t,
                                                                                 [
-                                                                                    (F(
+                                                                                    (P(
                                                                                         !0,
                                                                                     ),
-                                                                                    P(
+                                                                                    N(
                                                                                         k,
                                                                                         null,
-                                                                                        N(
-                                                                                            b.value,
+                                                                                        M(
+                                                                                            y.value,
                                                                                             (
                                                                                                 e,
                                                                                             ) => (
-                                                                                                F(),
-                                                                                                P(
+                                                                                                P(),
+                                                                                                N(
                                                                                                     `li`,
                                                                                                     {
                                                                                                         key: e.reference,
-                                                                                                        class: `group/item relative grid grid-cols-[2.125rem_1fr] gap-3 pb-4`,
+                                                                                                        class: `pb-4`,
                                                                                                     },
                                                                                                     [
-                                                                                                        T(
-                                                                                                            `span`,
-                                                                                                            {
-                                                                                                                class: I(
-                                                                                                                    [
-                                                                                                                        `relative z-[1] grid size-[2.125rem] place-items-center rounded-full ring-1 ring-inset`,
-                                                                                                                        M(
-                                                                                                                            e.status,
-                                                                                                                        ),
-                                                                                                                    ],
-                                                                                                                ),
-                                                                                                            },
-                                                                                                            [
-                                                                                                                (F(),
-                                                                                                                m(
-                                                                                                                    v(
-                                                                                                                        te(
-                                                                                                                            e.status,
-                                                                                                                        ),
-                                                                                                                    ),
-                                                                                                                    {
-                                                                                                                        class: `size-3.5`,
-                                                                                                                        'aria-hidden': `true`,
-                                                                                                                    },
-                                                                                                                )),
-                                                                                                            ],
-                                                                                                            2,
-                                                                                                        ),
-                                                                                                        T(
+                                                                                                        w(
                                                                                                             `div`,
-                                                                                                            Ct,
+                                                                                                            vt,
                                                                                                             [
-                                                                                                                T(
+                                                                                                                w(
                                                                                                                     `p`,
-                                                                                                                    wt,
-                                                                                                                    L(
-                                                                                                                        C(
-                                                                                                                            H,
+                                                                                                                    yt,
+                                                                                                                    I(
+                                                                                                                        S(
+                                                                                                                            B,
                                                                                                                         )(
                                                                                                                             e.paidAt ??
                                                                                                                                 e.createdAt,
@@ -1307,11 +1248,11 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                     1,
                                                                                                                 ),
                                                                                                                 E(
-                                                                                                                    C(
-                                                                                                                        Fe,
+                                                                                                                    S(
+                                                                                                                        je,
                                                                                                                     ),
                                                                                                                     {
-                                                                                                                        class: I(
+                                                                                                                        class: F(
                                                                                                                             [
                                                                                                                                 `overflow-hidden rounded-xl bg-card ring-1 ring-inset`,
                                                                                                                                 e.status ===
@@ -1325,34 +1266,34 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                         default:
                                                                                                                             c(
                                                                                                                                 () => [
-                                                                                                                                    T(
+                                                                                                                                    w(
                                                                                                                                         `div`,
-                                                                                                                                        Tt,
+                                                                                                                                        bt,
                                                                                                                                         [
-                                                                                                                                            T(
+                                                                                                                                            w(
                                                                                                                                                 `div`,
-                                                                                                                                                Et,
+                                                                                                                                                xt,
                                                                                                                                                 [
-                                                                                                                                                    T(
+                                                                                                                                                    w(
                                                                                                                                                         `span`,
-                                                                                                                                                        Dt,
+                                                                                                                                                        St,
                                                                                                                                                         [
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `span`,
-                                                                                                                                                                Ot,
-                                                                                                                                                                L(
+                                                                                                                                                                Ct,
+                                                                                                                                                                I(
                                                                                                                                                                     e.reference,
                                                                                                                                                                 ),
                                                                                                                                                                 1,
                                                                                                                                                             ),
                                                                                                                                                             E(
-                                                                                                                                                                C(
-                                                                                                                                                                    q,
+                                                                                                                                                                S(
+                                                                                                                                                                    W,
                                                                                                                                                                 ),
                                                                                                                                                                 {
                                                                                                                                                                     variant:
-                                                                                                                                                                        C(
-                                                                                                                                                                            Qe,
+                                                                                                                                                                        S(
+                                                                                                                                                                            Je,
                                                                                                                                                                         )(
                                                                                                                                                                             e.status,
                                                                                                                                                                         )
@@ -1363,9 +1304,9 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                         c(
                                                                                                                                                                             () => [
                                                                                                                                                                                 O(
-                                                                                                                                                                                    L(
-                                                                                                                                                                                        C(
-                                                                                                                                                                                            Qe,
+                                                                                                                                                                                    I(
+                                                                                                                                                                                        S(
+                                                                                                                                                                                            Je,
                                                                                                                                                                                         )(
                                                                                                                                                                                             e.status,
                                                                                                                                                                                         )
@@ -1383,10 +1324,10 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                 ],
                                                                                                                                                             ),
                                                                                                                                                             e.expired
-                                                                                                                                                                ? (F(),
+                                                                                                                                                                ? (P(),
                                                                                                                                                                   m(
-                                                                                                                                                                      C(
-                                                                                                                                                                          q,
+                                                                                                                                                                      S(
+                                                                                                                                                                          W,
                                                                                                                                                                       ),
                                                                                                                                                                       {
                                                                                                                                                                           key: 0,
@@ -1414,13 +1355,13 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                   ),
                                                                                                                                                         ],
                                                                                                                                                     ),
-                                                                                                                                                    T(
+                                                                                                                                                    w(
                                                                                                                                                         `span`,
                                                                                                                                                         {
-                                                                                                                                                            class: I(
+                                                                                                                                                            class: F(
                                                                                                                                                                 [
                                                                                                                                                                     `shrink-0 text-right text-lg leading-tight tabular-nums`,
-                                                                                                                                                                    re(
+                                                                                                                                                                    C(
                                                                                                                                                                         e.status,
                                                                                                                                                                     )
                                                                                                                                                                         ? `font-medium text-muted-foreground`
@@ -1429,18 +1370,18 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                             ),
                                                                                                                                                         },
                                                                                                                                                         [
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `span`,
-                                                                                                                                                                kt,
-                                                                                                                                                                L(
+                                                                                                                                                                wt,
+                                                                                                                                                                I(
                                                                                                                                                                     e.currency,
                                                                                                                                                                 ),
                                                                                                                                                                 1,
                                                                                                                                                             ),
                                                                                                                                                             O(
-                                                                                                                                                                L(
-                                                                                                                                                                    C(
-                                                                                                                                                                        V,
+                                                                                                                                                                I(
+                                                                                                                                                                    S(
+                                                                                                                                                                        z,
                                                                                                                                                                     )(
                                                                                                                                                                         e.amount,
                                                                                                                                                                         e.currency,
@@ -1454,53 +1395,53 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                     ),
                                                                                                                                                 ],
                                                                                                                                             ),
-                                                                                                                                            T(
+                                                                                                                                            w(
                                                                                                                                                 `dl`,
-                                                                                                                                                At,
+                                                                                                                                                Tt,
                                                                                                                                                 [
-                                                                                                                                                    T(
+                                                                                                                                                    w(
                                                                                                                                                         `div`,
-                                                                                                                                                        jt,
+                                                                                                                                                        Et,
                                                                                                                                                         [
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `dt`,
                                                                                                                                                                 {
-                                                                                                                                                                    class: I(
+                                                                                                                                                                    class: F(
                                                                                                                                                                         Y,
                                                                                                                                                                     ),
                                                                                                                                                                 },
-                                                                                                                                                                ` Merchant `,
+                                                                                                                                                                ` Provider `,
                                                                                                                                                             ),
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `dd`,
-                                                                                                                                                                Mt,
-                                                                                                                                                                L(
-                                                                                                                                                                    e.brand ??
+                                                                                                                                                                Dt,
+                                                                                                                                                                I(
+                                                                                                                                                                    e.provider ??
                                                                                                                                                                         `—`,
                                                                                                                                                                 ),
                                                                                                                                                                 1,
                                                                                                                                                             ),
                                                                                                                                                         ],
                                                                                                                                                     ),
-                                                                                                                                                    T(
+                                                                                                                                                    w(
                                                                                                                                                         `div`,
                                                                                                                                                         null,
                                                                                                                                                         [
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `dt`,
                                                                                                                                                                 {
-                                                                                                                                                                    class: I(
+                                                                                                                                                                    class: F(
                                                                                                                                                                         Y,
                                                                                                                                                                     ),
                                                                                                                                                                 },
                                                                                                                                                                 ` Created `,
                                                                                                                                                             ),
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `dd`,
-                                                                                                                                                                Nt,
-                                                                                                                                                                L(
-                                                                                                                                                                    C(
-                                                                                                                                                                        H,
+                                                                                                                                                                Ot,
+                                                                                                                                                                I(
+                                                                                                                                                                    S(
+                                                                                                                                                                        B,
                                                                                                                                                                     )(
                                                                                                                                                                         e.createdAt,
                                                                                                                                                                         a.value,
@@ -1510,25 +1451,25 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                             ),
                                                                                                                                                         ],
                                                                                                                                                     ),
-                                                                                                                                                    T(
+                                                                                                                                                    w(
                                                                                                                                                         `div`,
                                                                                                                                                         null,
                                                                                                                                                         [
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `dt`,
                                                                                                                                                                 {
-                                                                                                                                                                    class: I(
+                                                                                                                                                                    class: F(
                                                                                                                                                                         Y,
                                                                                                                                                                     ),
                                                                                                                                                                 },
                                                                                                                                                                 `Paid`,
                                                                                                                                                             ),
-                                                                                                                                                            T(
+                                                                                                                                                            w(
                                                                                                                                                                 `dd`,
-                                                                                                                                                                Pt,
-                                                                                                                                                                L(
-                                                                                                                                                                    C(
-                                                                                                                                                                        H,
+                                                                                                                                                                kt,
+                                                                                                                                                                I(
+                                                                                                                                                                    S(
+                                                                                                                                                                        B,
                                                                                                                                                                     )(
                                                                                                                                                                         e.paidAt,
                                                                                                                                                                         a.value,
@@ -1543,13 +1484,13 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                             d(
                                                                                                                                                 e,
                                                                                                                                             )
-                                                                                                                                                ? (F(),
-                                                                                                                                                  P(
+                                                                                                                                                ? (P(),
+                                                                                                                                                  N(
                                                                                                                                                       `p`,
-                                                                                                                                                      Ft,
+                                                                                                                                                      At,
                                                                                                                                                       [
                                                                                                                                                           (n[9] ||=
-                                                                                                                                                              T(
+                                                                                                                                                              w(
                                                                                                                                                                   `span`,
                                                                                                                                                                   {
                                                                                                                                                                       class: `text-[11px] font-bold tracking-widest uppercase`,
@@ -1557,10 +1498,10 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                   `Why`,
                                                                                                                                                                   -1,
                                                                                                                                                               )),
-                                                                                                                                                          T(
+                                                                                                                                                          w(
                                                                                                                                                               `span`,
                                                                                                                                                               null,
-                                                                                                                                                              L(
+                                                                                                                                                              I(
                                                                                                                                                                   d(
                                                                                                                                                                       e,
                                                                                                                                                                   ),
@@ -1576,8 +1517,8 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                         ],
                                                                                                                                     ),
                                                                                                                                     E(
-                                                                                                                                        C(
-                                                                                                                                            Le,
+                                                                                                                                        S(
+                                                                                                                                            Ne,
                                                                                                                                         ),
                                                                                                                                         {
                                                                                                                                             'as-child': ``,
@@ -1586,18 +1527,18 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                             default:
                                                                                                                                                 c(
                                                                                                                                                     () => [
-                                                                                                                                                        T(
+                                                                                                                                                        w(
                                                                                                                                                             `button`,
-                                                                                                                                                            It,
+                                                                                                                                                            jt,
                                                                                                                                                             [
-                                                                                                                                                                T(
+                                                                                                                                                                w(
                                                                                                                                                                     `span`,
-                                                                                                                                                                    Lt,
-                                                                                                                                                                    L(
+                                                                                                                                                                    Mt,
+                                                                                                                                                                    I(
                                                                                                                                                                         e.attemptsTotal,
                                                                                                                                                                     ) +
                                                                                                                                                                         ` ` +
-                                                                                                                                                                        L(
+                                                                                                                                                                        I(
                                                                                                                                                                             e.attemptsTotal ===
                                                                                                                                                                                 1
                                                                                                                                                                                 ? `attempt`
@@ -1606,8 +1547,8 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                     1,
                                                                                                                                                                 ),
                                                                                                                                                                 E(
-                                                                                                                                                                    C(
-                                                                                                                                                                        Ae,
+                                                                                                                                                                    S(
+                                                                                                                                                                        q,
                                                                                                                                                                     ),
                                                                                                                                                                     {
                                                                                                                                                                         class: `size-4 transition-transform group-data-[state=open]:rotate-180`,
@@ -1623,30 +1564,30 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                         1024,
                                                                                                                                     ),
                                                                                                                                     E(
-                                                                                                                                        C(
-                                                                                                                                            Ie,
+                                                                                                                                        S(
+                                                                                                                                            Me,
                                                                                                                                         ),
                                                                                                                                         null,
                                                                                                                                         {
                                                                                                                                             default:
                                                                                                                                                 c(
                                                                                                                                                     () => [
-                                                                                                                                                        T(
+                                                                                                                                                        w(
                                                                                                                                                             `div`,
-                                                                                                                                                            Rt,
+                                                                                                                                                            Nt,
                                                                                                                                                             [
                                                                                                                                                                 e
                                                                                                                                                                     .attempts
                                                                                                                                                                     .length ===
                                                                                                                                                                 0
-                                                                                                                                                                    ? (F(),
-                                                                                                                                                                      P(
+                                                                                                                                                                    ? (P(),
+                                                                                                                                                                      N(
                                                                                                                                                                           `p`,
-                                                                                                                                                                          zt,
+                                                                                                                                                                          Pt,
                                                                                                                                                                           ` No attempts recorded. `,
                                                                                                                                                                       ))
-                                                                                                                                                                    : (F(),
-                                                                                                                                                                      P(
+                                                                                                                                                                    : (P(),
+                                                                                                                                                                      N(
                                                                                                                                                                           k,
                                                                                                                                                                           {
                                                                                                                                                                               key: 1,
@@ -1656,18 +1597,18 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                               e
                                                                                                                                                                                   .attempts
                                                                                                                                                                                   .length
-                                                                                                                                                                                  ? (F(),
-                                                                                                                                                                                    P(
+                                                                                                                                                                                  ? (P(),
+                                                                                                                                                                                    N(
                                                                                                                                                                                         `p`,
-                                                                                                                                                                                        Bt,
+                                                                                                                                                                                        Ft,
                                                                                                                                                                                         ` Showing ` +
-                                                                                                                                                                                            L(
+                                                                                                                                                                                            I(
                                                                                                                                                                                                 e
                                                                                                                                                                                                     .attempts
                                                                                                                                                                                                     .length,
                                                                                                                                                                                             ) +
                                                                                                                                                                                             ` of ` +
-                                                                                                                                                                                            L(
+                                                                                                                                                                                            I(
                                                                                                                                                                                                 e.attemptsTotal,
                                                                                                                                                                                             ),
                                                                                                                                                                                         1,
@@ -1676,24 +1617,24 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                                         ``,
                                                                                                                                                                                         !0,
                                                                                                                                                                                     ),
-                                                                                                                                                                              T(
+                                                                                                                                                                              w(
                                                                                                                                                                                   `ol`,
                                                                                                                                                                                   null,
                                                                                                                                                                                   [
-                                                                                                                                                                                      (F(
+                                                                                                                                                                                      (P(
                                                                                                                                                                                           !0,
                                                                                                                                                                                       ),
-                                                                                                                                                                                      P(
+                                                                                                                                                                                      N(
                                                                                                                                                                                           k,
                                                                                                                                                                                           null,
-                                                                                                                                                                                          N(
+                                                                                                                                                                                          M(
                                                                                                                                                                                               e.attempts,
                                                                                                                                                                                               (
                                                                                                                                                                                                   e,
                                                                                                                                                                                                   t,
                                                                                                                                                                                               ) => (
-                                                                                                                                                                                                  F(),
-                                                                                                                                                                                                  P(
+                                                                                                                                                                                                  P(),
+                                                                                                                                                                                                  N(
                                                                                                                                                                                                       `li`,
                                                                                                                                                                                                       {
                                                                                                                                                                                                           key: `${e.at}-${t}`,
@@ -1701,7 +1642,7 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                                                       },
                                                                                                                                                                                                       [
                                                                                                                                                                                                           (n[10] ||=
-                                                                                                                                                                                                              T(
+                                                                                                                                                                                                              w(
                                                                                                                                                                                                                   `span`,
                                                                                                                                                                                                                   {
                                                                                                                                                                                                                       class: `absolute top-3.5 -bottom-0.5 left-1 w-px bg-border group-last/step:hidden`,
@@ -1710,13 +1651,13 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                                                                   null,
                                                                                                                                                                                                                   -1,
                                                                                                                                                                                                               )),
-                                                                                                                                                                                                          T(
+                                                                                                                                                                                                          w(
                                                                                                                                                                                                               `span`,
                                                                                                                                                                                                               {
-                                                                                                                                                                                                                  class: I(
+                                                                                                                                                                                                                  class: F(
                                                                                                                                                                                                                       [
                                                                                                                                                                                                                           `absolute top-1 left-0 size-2.5 rounded-full ring-[3px] ring-card`,
-                                                                                                                                                                                                                          ne(
+                                                                                                                                                                                                                          x(
                                                                                                                                                                                                                               e.status,
                                                                                                                                                                                                                           ),
                                                                                                                                                                                                                       ],
@@ -1726,18 +1667,18 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                                                               null,
                                                                                                                                                                                                               2,
                                                                                                                                                                                                           ),
-                                                                                                                                                                                                          T(
+                                                                                                                                                                                                          w(
                                                                                                                                                                                                               `p`,
-                                                                                                                                                                                                              Vt,
+                                                                                                                                                                                                              It,
                                                                                                                                                                                                               [
                                                                                                                                                                                                                   E(
-                                                                                                                                                                                                                      C(
-                                                                                                                                                                                                                          q,
+                                                                                                                                                                                                                      S(
+                                                                                                                                                                                                                          W,
                                                                                                                                                                                                                       ),
                                                                                                                                                                                                                       {
                                                                                                                                                                                                                           variant:
-                                                                                                                                                                                                                              C(
-                                                                                                                                                                                                                                  $e,
+                                                                                                                                                                                                                              S(
+                                                                                                                                                                                                                                  J,
                                                                                                                                                                                                                               )(
                                                                                                                                                                                                                                   e.status,
                                                                                                                                                                                                                               )
@@ -1748,9 +1689,9 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                                                                               c(
                                                                                                                                                                                                                                   () => [
                                                                                                                                                                                                                                       O(
-                                                                                                                                                                                                                                          L(
-                                                                                                                                                                                                                                              C(
-                                                                                                                                                                                                                                                  $e,
+                                                                                                                                                                                                                                          I(
+                                                                                                                                                                                                                                              S(
+                                                                                                                                                                                                                                                  J,
                                                                                                                                                                                                                                               )(
                                                                                                                                                                                                                                                   e.status,
                                                                                                                                                                                                                                               )
@@ -1767,12 +1708,12 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                                                                           `variant`,
                                                                                                                                                                                                                       ],
                                                                                                                                                                                                                   ),
-                                                                                                                                                                                                                  T(
+                                                                                                                                                                                                                  w(
                                                                                                                                                                                                                       `span`,
-                                                                                                                                                                                                                      Ht,
-                                                                                                                                                                                                                      L(
-                                                                                                                                                                                                                          C(
-                                                                                                                                                                                                                              H,
+                                                                                                                                                                                                                      Lt,
+                                                                                                                                                                                                                      I(
+                                                                                                                                                                                                                          S(
+                                                                                                                                                                                                                              B,
                                                                                                                                                                                                                           )(
                                                                                                                                                                                                                               e.at,
                                                                                                                                                                                                                               a.value,
@@ -1782,10 +1723,10 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                                                                                                                                                   ),
                                                                                                                                                                                                               ],
                                                                                                                                                                                                           ),
-                                                                                                                                                                                                          T(
+                                                                                                                                                                                                          w(
                                                                                                                                                                                                               `p`,
-                                                                                                                                                                                                              Ut,
-                                                                                                                                                                                                              L(
+                                                                                                                                                                                                              Rt,
+                                                                                                                                                                                                              I(
                                                                                                                                                                                                                   e.reason,
                                                                                                                                                                                                               ),
                                                                                                                                                                                                               1,
@@ -1834,37 +1775,37 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                 64,
                                                             ))
                                                           : D(``, !0)
-                                                      : (F(),
-                                                        P(
+                                                      : (P(),
+                                                        N(
                                                             `div`,
                                                             {
                                                                 key: 3,
-                                                                class: I([
-                                                                    Wt,
+                                                                class: F([
+                                                                    zt,
                                                                     `space-y-3`,
                                                                 ]),
                                                             },
                                                             [
-                                                                T(
+                                                                w(
                                                                     `p`,
                                                                     null,
-                                                                    L(
-                                                                        C(i)
+                                                                    I(
+                                                                        S(i)
                                                                             .waiting
                                                                             .value >
                                                                             0
-                                                                            ? `Too many requests. Trying again in ${C(i).waiting.value} seconds.`
+                                                                            ? `Too many requests. Trying again in ${S(i).waiting.value} seconds.`
                                                                             : `The history could not be loaded. PayHub is not answering.`,
                                                                     ),
                                                                     1,
                                                                 ),
-                                                                C(i).waiting
+                                                                S(i).waiting
                                                                     .value ===
                                                                     0 &&
-                                                                C(i).error.value
-                                                                    ? (F(),
+                                                                S(i).error.value
+                                                                    ? (P(),
                                                                       m(
-                                                                          C(A),
+                                                                          S(A),
                                                                           {
                                                                               key: 0,
                                                                               size: `sm`,
@@ -1874,7 +1815,7 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                                       (
                                                                                           e,
                                                                                       ) =>
-                                                                                          C(
+                                                                                          S(
                                                                                               i,
                                                                                           ).retry()),
                                                                           },
@@ -1912,24 +1853,24 @@ var nt = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
             );
         },
     }),
-    Kt = 25;
-function qt(e, t) {
+    Vt = 25;
+function Ht(e, t) {
     let n = p(`today`),
         r = p(`all`),
         i = p(``),
         a = p(1),
         o = p(!1),
-        s = ze((o, s) => {
+        s = Fe((o, s) => {
             let c = new URLSearchParams({
                     window: n.value,
                     type: r.value,
                     page: String(a.value),
-                    per_page: String(Kt),
+                    per_page: String(Vt),
                 }),
                 l = i.value.trim();
             return (
                 l !== `` && c.set(`search`, l.slice(0, 100)),
-                Ge(`${e}?${c.toString()}`, { signal: o, onWait: s }, t)
+                Ve(`${e}?${c.toString()}`, { signal: o, onWait: s }, t)
             );
         }),
         c;
@@ -1978,53 +1919,53 @@ function qt(e, t) {
         dispose: _,
     };
 }
-var Jt = { id: `customers-title`, class: `m-0` },
-    Yt = {
+var Ut = { id: `customers-title`, class: `m-0` },
+    Wt = {
         type: `button`,
         class: `group flex w-full items-center justify-between gap-4 px-4 py-3 text-left outline-none hover:bg-muted/40 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset`,
     },
-    Xt = { class: `space-y-0.5` },
-    Zt = { key: 0, class: `block text-sm font-normal text-muted-foreground` },
-    Qt = { class: `space-y-4 border-t border-border/60 p-4` },
-    $t = { class: `flex flex-wrap items-center gap-3` },
-    en = [`aria-pressed`, `onClick`],
-    tn = [`aria-pressed`, `onClick`],
-    nn = { class: `relative min-w-52 flex-1 sm:max-w-xs` },
-    rn = { key: 1, role: `status`, class: `text-sm text-muted-foreground` },
-    an = { key: 2, class: `space-y-2`, 'aria-busy': `true` },
-    on = [`aria-busy`],
-    sn = { class: `text-sm text-muted-foreground tabular-nums` },
-    cn = { class: `font-semibold text-foreground` },
-    ln = { class: `overflow-x-auto rounded-lg border border-border/60` },
-    un = [`aria-label`, `onClick`],
-    dn = { key: 0, class: `text-muted-foreground` },
-    fn = {
+    Gt = { class: `space-y-0.5` },
+    Kt = { key: 0, class: `block text-sm font-normal text-muted-foreground` },
+    qt = { class: `space-y-4 border-t border-border/60 p-4` },
+    Jt = { class: `flex flex-wrap items-center gap-3` },
+    Yt = [`aria-pressed`, `onClick`],
+    Xt = [`aria-pressed`, `onClick`],
+    Zt = { class: `relative min-w-52 flex-1 sm:max-w-xs` },
+    Qt = { key: 1, role: `status`, class: `text-sm text-muted-foreground` },
+    $t = { key: 2, class: `space-y-2`, 'aria-busy': `true` },
+    en = [`aria-busy`],
+    tn = { class: `text-sm text-muted-foreground tabular-nums` },
+    nn = { class: `font-semibold text-foreground` },
+    rn = { class: `overflow-x-auto rounded-lg border border-border/60` },
+    an = [`aria-label`, `onClick`],
+    on = { key: 0, class: `text-muted-foreground` },
+    sn = {
         class: `mr-1 text-[10px] font-semibold tracking-wider text-muted-foreground uppercase`,
     },
-    pn = {
+    cn = {
         key: 0,
         'aria-label': `Customer pages`,
         class: `flex flex-wrap items-center justify-between gap-2`,
     },
-    mn = { class: `text-sm text-muted-foreground tabular-nums` },
-    hn = { class: `flex flex-wrap items-center gap-1` },
-    gn = { key: 0, class: `px-1 text-muted-foreground`, 'aria-hidden': `true` },
-    _n = `text-[11px] font-semibold tracking-widest text-muted-foreground uppercase`,
-    vn = `rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:bg-linear-to-br aria-pressed:from-brand-from aria-pressed:to-brand-to aria-pressed:text-white aria-pressed:shadow-sm`,
-    yn = `inline-flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-border bg-card p-1 shadow-sm`,
-    bn = `rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground`,
-    xn = `flex flex-wrap items-center gap-3 rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning ring-1 ring-warning-border ring-inset`,
-    Sn = S({
+    ln = { class: `text-sm text-muted-foreground tabular-nums` },
+    un = { class: `flex flex-wrap items-center gap-1` },
+    dn = { key: 0, class: `px-1 text-muted-foreground`, 'aria-hidden': `true` },
+    fn = `text-[11px] font-semibold tracking-widest text-muted-foreground uppercase`,
+    pn = `rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:bg-linear-to-br aria-pressed:from-brand-from aria-pressed:to-brand-to aria-pressed:text-white aria-pressed:shadow-sm`,
+    mn = `inline-flex max-w-full gap-0.5 overflow-x-auto rounded-xl border border-border bg-card p-1 shadow-sm`,
+    hn = `rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground`,
+    gn = `flex flex-wrap items-center gap-3 rounded-lg bg-warning-soft px-3 py-2 text-sm text-warning ring-1 ring-warning-border ring-inset`,
+    _n = x({
         __name: `CustomersCard`,
         props: { url: {} },
         setup(e, { expose: t }) {
-            let n = qt(e.url),
+            let n = Ht(e.url),
                 r = p(!0),
                 i = p(null),
                 a = j(() => n.data.value?.meta ?? null),
                 s = j(() => n.data.value?.timezone ?? null),
                 u = j(() =>
-                    a.value ? tt(a.value.page, a.value.lastPage) : [],
+                    a.value ? Xe(a.value.page, a.value.lastPage) : [],
                 ),
                 f = j(() => n.loading.value && !n.data.value);
             function h(e) {
@@ -2038,9 +1979,9 @@ var Jt = { id: `customers-title`, class: `m-0` },
                 d(() => n.open()),
                 o(() => n.dispose()),
                 (t, o) => (
-                    F(),
+                    P(),
                     m(
-                        C(Fe),
+                        S(je),
                         {
                             as: `section`,
                             open: r.value,
@@ -2050,19 +1991,19 @@ var Jt = { id: `customers-title`, class: `m-0` },
                         },
                         {
                             default: c(() => [
-                                T(`h2`, Jt, [
+                                w(`h2`, Ut, [
                                     E(
-                                        C(Le),
+                                        S(Ne),
                                         { 'as-child': `` },
                                         {
                                             default: c(() => [
-                                                T(`button`, Yt, [
-                                                    T(`span`, Xt, [
-                                                        T(
+                                                w(`button`, Wt, [
+                                                    w(`span`, Gt, [
+                                                        w(
                                                             `span`,
                                                             {
-                                                                class: I([
-                                                                    _n,
+                                                                class: F([
+                                                                    fn,
                                                                     `block`,
                                                                 ]),
                                                             },
@@ -2071,14 +2012,14 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                         ),
                                                         r.value
                                                             ? D(``, !0)
-                                                            : (F(),
-                                                              P(
+                                                            : (P(),
+                                                              N(
                                                                   `span`,
-                                                                  Zt,
+                                                                  Kt,
                                                                   ` Open to see who paid, and each customer's history. `,
                                                               )),
                                                     ]),
-                                                    E(C(Ae), {
+                                                    E(S(q), {
                                                         class: `size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180`,
                                                         'aria-hidden': `true`,
                                                     }),
@@ -2088,56 +2029,56 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                         },
                                     ),
                                 ]),
-                                E(C(Ie), null, {
+                                E(S(Me), null, {
                                     default: c(() => [
-                                        T(`div`, Qt, [
-                                            T(`div`, $t, [
-                                                T(
+                                        w(`div`, qt, [
+                                            w(`div`, Jt, [
+                                                w(
                                                     `div`,
                                                     {
                                                         role: `group`,
                                                         'aria-label': `Window`,
-                                                        class: I(yn),
+                                                        class: F(mn),
                                                     },
                                                     [
-                                                        (F(!0),
-                                                        P(
+                                                        (P(!0),
+                                                        N(
                                                             k,
                                                             null,
-                                                            N(
-                                                                C(Je),
+                                                            M(
+                                                                S(We),
                                                                 (e) => (
-                                                                    F(),
-                                                                    P(
+                                                                    P(),
+                                                                    N(
                                                                         `button`,
                                                                         {
                                                                             key: e.key,
                                                                             type: `button`,
                                                                             'aria-pressed':
-                                                                                C(
+                                                                                S(
                                                                                     n,
                                                                                 )
                                                                                     .window
                                                                                     .value ===
                                                                                 e.key,
-                                                                            class: I(
-                                                                                vn,
+                                                                            class: F(
+                                                                                pn,
                                                                             ),
                                                                             onClick:
                                                                                 (
                                                                                     t,
                                                                                 ) =>
-                                                                                    C(
+                                                                                    S(
                                                                                         n,
                                                                                     ).setWindow(
                                                                                         e.key,
                                                                                     ),
                                                                         },
-                                                                        L(
+                                                                        I(
                                                                             e.label,
                                                                         ),
                                                                         9,
-                                                                        en,
+                                                                        Yt,
                                                                     )
                                                                 ),
                                                             ),
@@ -2145,52 +2086,52 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                         )),
                                                     ],
                                                 ),
-                                                T(
+                                                w(
                                                     `div`,
                                                     {
                                                         role: `group`,
                                                         'aria-label': `Customer type`,
-                                                        class: I(yn),
+                                                        class: F(mn),
                                                     },
                                                     [
-                                                        (F(!0),
-                                                        P(
+                                                        (P(!0),
+                                                        N(
                                                             k,
                                                             null,
-                                                            N(
-                                                                C(Ye),
+                                                            M(
+                                                                S(Ge),
                                                                 (e) => (
-                                                                    F(),
-                                                                    P(
+                                                                    P(),
+                                                                    N(
                                                                         `button`,
                                                                         {
                                                                             key: e.key,
                                                                             type: `button`,
                                                                             'aria-pressed':
-                                                                                C(
+                                                                                S(
                                                                                     n,
                                                                                 )
                                                                                     .type
                                                                                     .value ===
                                                                                 e.key,
-                                                                            class: I(
-                                                                                vn,
+                                                                            class: F(
+                                                                                pn,
                                                                             ),
                                                                             onClick:
                                                                                 (
                                                                                     t,
                                                                                 ) =>
-                                                                                    C(
+                                                                                    S(
                                                                                         n,
                                                                                     ).setType(
                                                                                         e.key,
                                                                                     ),
                                                                         },
-                                                                        L(
+                                                                        I(
                                                                             e.label,
                                                                         ),
                                                                         9,
-                                                                        tn,
+                                                                        Xt,
                                                                     )
                                                                 ),
                                                             ),
@@ -2198,16 +2139,16 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                         )),
                                                     ],
                                                 ),
-                                                T(`div`, nn, [
-                                                    E(C(Ne), {
+                                                w(`div`, Zt, [
+                                                    E(S(ke), {
                                                         class: `pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground`,
                                                         'aria-hidden': `true`,
                                                     }),
                                                     E(
-                                                        C(ue),
+                                                        S(le),
                                                         {
                                                             'model-value':
-                                                                C(n).search
+                                                                S(n).search
                                                                     .value,
                                                             type: `search`,
                                                             maxlength: `100`,
@@ -2216,7 +2157,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                             class: `pl-9`,
                                                             'onUpdate:modelValue':
                                                                 (o[0] ||= (e) =>
-                                                                    C(
+                                                                    S(
                                                                         n,
                                                                     ).setSearch(
                                                                         String(
@@ -2230,21 +2171,21 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                     ),
                                                 ]),
                                             ]),
-                                            C(n).stale.value
-                                                ? (F(),
-                                                  P(
+                                            S(n).stale.value
+                                                ? (P(),
+                                                  N(
                                                       `p`,
                                                       {
                                                           key: 0,
                                                           role: `status`,
-                                                          class: I(xn),
+                                                          class: F(gn),
                                                       },
                                                       [
-                                                          T(
+                                                          w(
                                                               `span`,
                                                               null,
-                                                              L(
-                                                                  C(n).error
+                                                              I(
+                                                                  S(n).error
                                                                       .value ===
                                                                       `rate_limited`
                                                                       ? `PayHub asked us to slow down.`
@@ -2254,14 +2195,14 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                               1,
                                                           ),
                                                           E(
-                                                              C(A),
+                                                              S(A),
                                                               {
                                                                   size: `sm`,
                                                                   variant: `outline`,
                                                                   onClick:
                                                                       (o[1] ||=
                                                                           (e) =>
-                                                                              C(
+                                                                              S(
                                                                                   n,
                                                                               ).retry()),
                                                               },
@@ -2283,19 +2224,19 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                       ],
                                                   ))
                                                 : D(``, !0),
-                                            C(n).waiting.value > 0
-                                                ? (F(),
-                                                  P(
+                                            S(n).waiting.value > 0
+                                                ? (P(),
+                                                  N(
                                                       `p`,
-                                                      rn,
+                                                      Qt,
                                                       ` Too many requests. Trying again in ` +
-                                                          L(
-                                                              C(n).waiting
+                                                          I(
+                                                              S(n).waiting
                                                                   .value,
                                                           ) +
                                                           ` ` +
-                                                          L(
-                                                              C(n).waiting
+                                                          I(
+                                                              S(n).waiting
                                                                   .value === 1
                                                                   ? `second`
                                                                   : `seconds`,
@@ -2305,20 +2246,20 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                   ))
                                                 : D(``, !0),
                                             f.value
-                                                ? (F(),
-                                                  P(`div`, an, [
-                                                      (o[7] ||= T(
+                                                ? (P(),
+                                                  N(`div`, $t, [
+                                                      (o[7] ||= w(
                                                           `span`,
                                                           { class: `sr-only` },
                                                           `Loading customers`,
                                                           -1,
                                                       )),
-                                                      (F(),
-                                                      P(
+                                                      (P(),
+                                                      N(
                                                           k,
                                                           null,
-                                                          N(6, (e) =>
-                                                              E(C(Pe), {
+                                                          M(6, (e) =>
+                                                              E(S(Ae), {
                                                                   key: e,
                                                                   class: `h-10 w-full`,
                                                               }),
@@ -2326,52 +2267,52 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                           64,
                                                       )),
                                                   ]))
-                                                : C(n).error.value ===
+                                                : S(n).error.value ===
                                                     `not_enabled`
-                                                  ? (F(),
-                                                    P(
+                                                  ? (P(),
+                                                    N(
                                                         `p`,
                                                         {
                                                             key: 3,
-                                                            class: I(bn),
+                                                            class: F(hn),
                                                         },
                                                         ` Customer details are not enabled on this deployment `,
                                                     ))
-                                                  : C(n).data.value
-                                                    ? C(n).data.value.rows
+                                                  : S(n).data.value
+                                                    ? S(n).data.value.rows
                                                           .length === 0
-                                                        ? (F(),
-                                                          P(
+                                                        ? (P(),
+                                                          N(
                                                               `p`,
                                                               {
                                                                   key: 5,
-                                                                  class: I(bn),
+                                                                  class: F(hn),
                                                               },
                                                               ` No customers in this window `,
                                                           ))
-                                                        : (F(),
-                                                          P(
+                                                        : (P(),
+                                                          N(
                                                               `div`,
                                                               {
                                                                   key: 6,
-                                                                  class: I([
+                                                                  class: F([
                                                                       `space-y-3 transition-opacity`,
-                                                                      C(n)
+                                                                      S(n)
                                                                           .loading
                                                                           .value &&
                                                                           `opacity-60`,
                                                                   ]),
                                                                   'aria-busy':
-                                                                      C(n)
+                                                                      S(n)
                                                                           .loading
                                                                           .value,
                                                               },
                                                               [
-                                                                  T(`p`, sn, [
-                                                                      T(
+                                                                  w(`p`, tn, [
+                                                                      w(
                                                                           `span`,
-                                                                          cn,
-                                                                          L(
+                                                                          nn,
+                                                                          I(
                                                                               a
                                                                                   .value
                                                                                   ?.total,
@@ -2380,7 +2321,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                       ),
                                                                       O(
                                                                           ` ` +
-                                                                              L(
+                                                                              I(
                                                                                   a
                                                                                       .value
                                                                                       ?.total ===
@@ -2391,17 +2332,17 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                           1,
                                                                       ),
                                                                   ]),
-                                                                  T(`div`, ln, [
+                                                                  w(`div`, rn, [
                                                                       E(
-                                                                          C(G),
+                                                                          S(H),
                                                                           null,
                                                                           {
                                                                               default:
                                                                                   c(
                                                                                       () => [
                                                                                           E(
-                                                                                              C(
-                                                                                                  xe,
+                                                                                              S(
+                                                                                                  K,
                                                                                               ),
                                                                                               {
                                                                                                   class: `sr-only`,
@@ -2412,7 +2353,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                           () => [
                                                                                                               O(
                                                                                                                   ` Customers who paid in the chosen window. Paid payments counts completed payments paid inside that window. Times are in ` +
-                                                                                                                      L(
+                                                                                                                      I(
                                                                                                                           s.value ??
                                                                                                                               `UTC`,
                                                                                                                       ) +
@@ -2425,8 +2366,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                               },
                                                                                           ),
                                                                                           E(
-                                                                                              C(
-                                                                                                  W,
+                                                                                              S(
+                                                                                                  be,
                                                                                               ),
                                                                                               {
                                                                                                   class: `bg-muted/40`,
@@ -2436,8 +2377,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                       c(
                                                                                                           () => [
                                                                                                               E(
-                                                                                                                  C(
-                                                                                                                      J,
+                                                                                                                  S(
+                                                                                                                      G,
                                                                                                                   ),
                                                                                                                   {
                                                                                                                       class: `hover:bg-transparent`,
@@ -2447,8 +2388,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                           c(
                                                                                                                               () => [
                                                                                                                                   E(
-                                                                                                                                      C(
-                                                                                                                                          K,
+                                                                                                                                      S(
+                                                                                                                                          U,
                                                                                                                                       ),
                                                                                                                                       {
                                                                                                                                           scope: `col`,
@@ -2471,8 +2412,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                       },
                                                                                                                                   ),
                                                                                                                                   E(
-                                                                                                                                      C(
-                                                                                                                                          K,
+                                                                                                                                      S(
+                                                                                                                                          U,
                                                                                                                                       ),
                                                                                                                                       {
                                                                                                                                           scope: `col`,
@@ -2495,8 +2436,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                       },
                                                                                                                                   ),
                                                                                                                                   E(
-                                                                                                                                      C(
-                                                                                                                                          K,
+                                                                                                                                      S(
+                                                                                                                                          U,
                                                                                                                                       ),
                                                                                                                                       {
                                                                                                                                           scope: `col`,
@@ -2519,8 +2460,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                       },
                                                                                                                                   ),
                                                                                                                                   E(
-                                                                                                                                      C(
-                                                                                                                                          K,
+                                                                                                                                      S(
+                                                                                                                                          U,
                                                                                                                                       ),
                                                                                                                                       {
                                                                                                                                           scope: `col`,
@@ -2543,8 +2484,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                       },
                                                                                                                                   ),
                                                                                                                                   E(
-                                                                                                                                      C(
-                                                                                                                                          K,
+                                                                                                                                      S(
+                                                                                                                                          U,
                                                                                                                                       ),
                                                                                                                                       {
                                                                                                                                           scope: `col`,
@@ -2567,8 +2508,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                       },
                                                                                                                                   ),
                                                                                                                                   E(
-                                                                                                                                      C(
-                                                                                                                                          K,
+                                                                                                                                      S(
+                                                                                                                                          U,
                                                                                                                                       ),
                                                                                                                                       {
                                                                                                                                           scope: `col`,
@@ -2580,7 +2521,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                   () => [
                                                                                                                                                       O(
                                                                                                                                                           ` Last paid (` +
-                                                                                                                                                              L(
+                                                                                                                                                              I(
                                                                                                                                                                   s.value ??
                                                                                                                                                                       `UTC`,
                                                                                                                                                               ) +
@@ -2603,22 +2544,22 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                               },
                                                                                           ),
                                                                                           E(
-                                                                                              C(
-                                                                                                  be,
+                                                                                              S(
+                                                                                                  ye,
                                                                                               ),
                                                                                               null,
                                                                                               {
                                                                                                   default:
                                                                                                       c(
                                                                                                           () => [
-                                                                                                              (F(
+                                                                                                              (P(
                                                                                                                   !0,
                                                                                                               ),
-                                                                                                              P(
+                                                                                                              N(
                                                                                                                   k,
                                                                                                                   null,
-                                                                                                                  N(
-                                                                                                                      C(
+                                                                                                                  M(
+                                                                                                                      S(
                                                                                                                           n,
                                                                                                                       )
                                                                                                                           .data
@@ -2627,10 +2568,10 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       (
                                                                                                                           e,
                                                                                                                       ) => (
-                                                                                                                          F(),
+                                                                                                                          P(),
                                                                                                                           m(
-                                                                                                                              C(
-                                                                                                                                  J,
+                                                                                                                              S(
+                                                                                                                                  G,
                                                                                                                               ),
                                                                                                                               {
                                                                                                                                   key: e.email,
@@ -2647,8 +2588,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                       c(
                                                                                                                                           () => [
                                                                                                                                               E(
-                                                                                                                                                  C(
-                                                                                                                                                      U,
+                                                                                                                                                  S(
+                                                                                                                                                      V,
                                                                                                                                                   ),
                                                                                                                                                   {
                                                                                                                                                       class: `px-4 py-3 text-sm font-medium`,
@@ -2657,7 +2598,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                       default:
                                                                                                                                                           c(
                                                                                                                                                               () => [
-                                                                                                                                                                  T(
+                                                                                                                                                                  w(
                                                                                                                                                                       `button`,
                                                                                                                                                                       {
                                                                                                                                                                           type: `button`,
@@ -2675,11 +2616,11 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                                                   ],
                                                                                                                                                                               ),
                                                                                                                                                                       },
-                                                                                                                                                                      L(
+                                                                                                                                                                      I(
                                                                                                                                                                           e.email,
                                                                                                                                                                       ),
                                                                                                                                                                       9,
-                                                                                                                                                                      un,
+                                                                                                                                                                      an,
                                                                                                                                                                   ),
                                                                                                                                                               ],
                                                                                                                                                           ),
@@ -2688,8 +2629,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                   1024,
                                                                                                                                               ),
                                                                                                                                               E(
-                                                                                                                                                  C(
-                                                                                                                                                      U,
+                                                                                                                                                  S(
+                                                                                                                                                      V,
                                                                                                                                                   ),
                                                                                                                                                   {
                                                                                                                                                       class: `px-4 py-3 text-sm`,
@@ -2699,7 +2640,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                           c(
                                                                                                                                                               () => [
                                                                                                                                                                   O(
-                                                                                                                                                                      L(
+                                                                                                                                                                      I(
                                                                                                                                                                           e.name ??
                                                                                                                                                                               `—`,
                                                                                                                                                                       ),
@@ -2712,8 +2653,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                   1024,
                                                                                                                                               ),
                                                                                                                                               E(
-                                                                                                                                                  C(
-                                                                                                                                                      U,
+                                                                                                                                                  S(
+                                                                                                                                                      V,
                                                                                                                                                   ),
                                                                                                                                                   {
                                                                                                                                                       class: `px-4 py-3`,
@@ -2723,8 +2664,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                           c(
                                                                                                                                                               () => [
                                                                                                                                                                   E(
-                                                                                                                                                                      C(
-                                                                                                                                                                          q,
+                                                                                                                                                                      S(
+                                                                                                                                                                          W,
                                                                                                                                                                       ),
                                                                                                                                                                       {
                                                                                                                                                                           variant:
@@ -2737,7 +2678,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                                               c(
                                                                                                                                                                                   () => [
                                                                                                                                                                                       O(
-                                                                                                                                                                                          L(
+                                                                                                                                                                                          I(
                                                                                                                                                                                               e.isNew
                                                                                                                                                                                                   ? `New`
                                                                                                                                                                                                   : `Existing`,
@@ -2760,8 +2701,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                   1024,
                                                                                                                                               ),
                                                                                                                                               E(
-                                                                                                                                                  C(
-                                                                                                                                                      U,
+                                                                                                                                                  S(
+                                                                                                                                                      V,
                                                                                                                                                   ),
                                                                                                                                                   {
                                                                                                                                                       class: `px-4 py-3 text-right text-sm tabular-nums`,
@@ -2771,7 +2712,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                           c(
                                                                                                                                                               () => [
                                                                                                                                                                   O(
-                                                                                                                                                                      L(
+                                                                                                                                                                      I(
                                                                                                                                                                           e.paymentsCount,
                                                                                                                                                                       ),
                                                                                                                                                                       1,
@@ -2783,8 +2724,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                   1024,
                                                                                                                                               ),
                                                                                                                                               E(
-                                                                                                                                                  C(
-                                                                                                                                                      U,
+                                                                                                                                                  S(
+                                                                                                                                                      V,
                                                                                                                                                   ),
                                                                                                                                                   {
                                                                                                                                                       class: `px-4 py-3 text-sm tabular-nums`,
@@ -2793,32 +2734,32 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                       default:
                                                                                                                                                           c(
                                                                                                                                                               () => [
-                                                                                                                                                                  C(
-                                                                                                                                                                      et,
+                                                                                                                                                                  S(
+                                                                                                                                                                      Ye,
                                                                                                                                                                   )(
                                                                                                                                                                       e.paid,
                                                                                                                                                                   )
                                                                                                                                                                       .length ===
                                                                                                                                                                   0
-                                                                                                                                                                      ? (F(),
-                                                                                                                                                                        P(
+                                                                                                                                                                      ? (P(),
+                                                                                                                                                                        N(
                                                                                                                                                                             `span`,
-                                                                                                                                                                            dn,
+                                                                                                                                                                            on,
                                                                                                                                                                             `—`,
                                                                                                                                                                         ))
                                                                                                                                                                       : D(
                                                                                                                                                                             ``,
                                                                                                                                                                             !0,
                                                                                                                                                                         ),
-                                                                                                                                                                  (F(
+                                                                                                                                                                  (P(
                                                                                                                                                                       !0,
                                                                                                                                                                   ),
-                                                                                                                                                                  P(
+                                                                                                                                                                  N(
                                                                                                                                                                       k,
                                                                                                                                                                       null,
-                                                                                                                                                                      N(
-                                                                                                                                                                          C(
-                                                                                                                                                                              et,
+                                                                                                                                                                      M(
+                                                                                                                                                                          S(
+                                                                                                                                                                              Ye,
                                                                                                                                                                           )(
                                                                                                                                                                               e.paid,
                                                                                                                                                                           ),
@@ -2826,26 +2767,26 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                                               e,
                                                                                                                                                                               t,
                                                                                                                                                                           ]) => (
-                                                                                                                                                                              F(),
-                                                                                                                                                                              P(
+                                                                                                                                                                              P(),
+                                                                                                                                                                              N(
                                                                                                                                                                                   `span`,
                                                                                                                                                                                   {
                                                                                                                                                                                       key: e,
                                                                                                                                                                                       class: `block`,
                                                                                                                                                                                   },
                                                                                                                                                                                   [
-                                                                                                                                                                                      T(
+                                                                                                                                                                                      w(
                                                                                                                                                                                           `span`,
-                                                                                                                                                                                          fn,
-                                                                                                                                                                                          L(
+                                                                                                                                                                                          sn,
+                                                                                                                                                                                          I(
                                                                                                                                                                                               e,
                                                                                                                                                                                           ),
                                                                                                                                                                                           1,
                                                                                                                                                                                       ),
                                                                                                                                                                                       O(
-                                                                                                                                                                                          L(
-                                                                                                                                                                                              C(
-                                                                                                                                                                                                  V,
+                                                                                                                                                                                          I(
+                                                                                                                                                                                              S(
+                                                                                                                                                                                                  z,
                                                                                                                                                                                               )(
                                                                                                                                                                                                   t,
                                                                                                                                                                                                   e,
@@ -2867,8 +2808,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                   1024,
                                                                                                                                               ),
                                                                                                                                               E(
-                                                                                                                                                  C(
-                                                                                                                                                      U,
+                                                                                                                                                  S(
+                                                                                                                                                      V,
                                                                                                                                                   ),
                                                                                                                                                   {
                                                                                                                                                       class: `px-4 py-3 text-sm whitespace-normal tabular-nums`,
@@ -2878,9 +2819,9 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                           c(
                                                                                                                                                               () => [
                                                                                                                                                                   O(
-                                                                                                                                                                      L(
-                                                                                                                                                                          C(
-                                                                                                                                                                              H,
+                                                                                                                                                                      I(
+                                                                                                                                                                          S(
+                                                                                                                                                                              B,
                                                                                                                                                                           )(
                                                                                                                                                                               e.lastPaidAt,
                                                                                                                                                                               s.value,
@@ -2922,34 +2863,34 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                   a.value
                                                                       .lastPage >
                                                                       1
-                                                                      ? (F(),
-                                                                        P(
+                                                                      ? (P(),
+                                                                        N(
                                                                             `nav`,
-                                                                            pn,
+                                                                            cn,
                                                                             [
-                                                                                T(
+                                                                                w(
                                                                                     `p`,
-                                                                                    mn,
+                                                                                    ln,
                                                                                     ` Page ` +
-                                                                                        L(
+                                                                                        I(
                                                                                             a
                                                                                                 .value
                                                                                                 .page,
                                                                                         ) +
                                                                                         ` of ` +
-                                                                                        L(
+                                                                                        I(
                                                                                             a
                                                                                                 .value
                                                                                                 .lastPage,
                                                                                         ),
                                                                                     1,
                                                                                 ),
-                                                                                T(
+                                                                                w(
                                                                                     `div`,
-                                                                                    hn,
+                                                                                    un,
                                                                                     [
                                                                                         E(
-                                                                                            C(
+                                                                                            S(
                                                                                                 A,
                                                                                             ),
                                                                                             {
@@ -2960,7 +2901,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                         .value
                                                                                                         .page <=
                                                                                                         1 ||
-                                                                                                    C(
+                                                                                                    S(
                                                                                                         n,
                                                                                                     )
                                                                                                         .loading
@@ -2970,7 +2911,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                         (
                                                                                                             e,
                                                                                                         ) =>
-                                                                                                            C(
+                                                                                                            S(
                                                                                                                 n,
                                                                                                             ).setPage(
                                                                                                                 a
@@ -2999,20 +2940,20 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                 `disabled`,
                                                                                             ],
                                                                                         ),
-                                                                                        (F(
+                                                                                        (P(
                                                                                             !0,
                                                                                         ),
-                                                                                        P(
+                                                                                        N(
                                                                                             k,
                                                                                             null,
-                                                                                            N(
+                                                                                            M(
                                                                                                 u.value,
                                                                                                 (
                                                                                                     e,
                                                                                                     t,
                                                                                                 ) => (
-                                                                                                    F(),
-                                                                                                    P(
+                                                                                                    P(),
+                                                                                                    N(
                                                                                                         k,
                                                                                                         {
                                                                                                             key: `${e}-${t}`,
@@ -3020,15 +2961,15 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                         [
                                                                                                             e ===
                                                                                                             null
-                                                                                                                ? (F(),
-                                                                                                                  P(
+                                                                                                                ? (P(),
+                                                                                                                  N(
                                                                                                                       `span`,
-                                                                                                                      gn,
+                                                                                                                      dn,
                                                                                                                       `…`,
                                                                                                                   ))
-                                                                                                                : (F(),
+                                                                                                                : (P(),
                                                                                                                   m(
-                                                                                                                      C(
+                                                                                                                      S(
                                                                                                                           A,
                                                                                                                       ),
                                                                                                                       {
@@ -3049,7 +2990,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                   ? `page`
                                                                                                                                   : void 0,
                                                                                                                           disabled:
-                                                                                                                              C(
+                                                                                                                              S(
                                                                                                                                   n,
                                                                                                                               )
                                                                                                                                   .loading
@@ -3058,7 +2999,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                               (
                                                                                                                                   t,
                                                                                                                               ) =>
-                                                                                                                                  C(
+                                                                                                                                  S(
                                                                                                                                       n,
                                                                                                                                   ).setPage(
                                                                                                                                       e,
@@ -3069,7 +3010,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                               c(
                                                                                                                                   () => [
                                                                                                                                       O(
-                                                                                                                                          L(
+                                                                                                                                          I(
                                                                                                                                               e,
                                                                                                                                           ),
                                                                                                                                           1,
@@ -3094,7 +3035,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                             128,
                                                                                         )),
                                                                                         E(
-                                                                                            C(
+                                                                                            S(
                                                                                                 A,
                                                                                             ),
                                                                                             {
@@ -3107,7 +3048,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                         a
                                                                                                             .value
                                                                                                             .lastPage ||
-                                                                                                    C(
+                                                                                                    S(
                                                                                                         n,
                                                                                                     )
                                                                                                         .loading
@@ -3117,7 +3058,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                         (
                                                                                                             e,
                                                                                                         ) =>
-                                                                                                            C(
+                                                                                                            S(
                                                                                                                 n,
                                                                                                             ).setPage(
                                                                                                                 a
@@ -3156,28 +3097,28 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                         ),
                                                               ],
                                                               10,
-                                                              on,
+                                                              en,
                                                           ))
-                                                    : (F(),
-                                                      P(
+                                                    : (P(),
+                                                      N(
                                                           `div`,
                                                           {
                                                               key: 4,
-                                                              class: I([
-                                                                  bn,
+                                                              class: F([
+                                                                  hn,
                                                                   `space-y-3`,
                                                               ]),
                                                           },
                                                           [
-                                                              T(
+                                                              w(
                                                                   `p`,
                                                                   null,
-                                                                  L(
-                                                                      C(n).error
+                                                                  I(
+                                                                      S(n).error
                                                                           .value ===
                                                                           `invalid`
                                                                           ? `PayHub did not accept that search. Change it and try again.`
-                                                                          : C(n)
+                                                                          : S(n)
                                                                                   .error
                                                                                   .value
                                                                             ? `Customers could not be loaded. PayHub is not answering.`
@@ -3185,14 +3126,14 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                   ),
                                                                   1,
                                                               ),
-                                                              C(n).error
+                                                              S(n).error
                                                                   .value &&
-                                                              C(n).error
+                                                              S(n).error
                                                                   .value !==
                                                                   `invalid`
-                                                                  ? (F(),
+                                                                  ? (P(),
                                                                     m(
-                                                                        C(A),
+                                                                        S(A),
                                                                         {
                                                                             key: 0,
                                                                             size: `sm`,
@@ -3202,7 +3143,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                     (
                                                                                         e,
                                                                                     ) =>
-                                                                                        C(
+                                                                                        S(
                                                                                             n,
                                                                                         ).retry()),
                                                                         },
@@ -3231,7 +3172,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                     _: 1,
                                 }),
                                 E(
-                                    Gt,
+                                    Bt,
                                     {
                                         url: `${e.url}/history`,
                                         email: i.value,
@@ -3253,105 +3194,105 @@ var Jt = { id: `customers-title`, class: `m-0` },
             );
         },
     }),
-    Cn = { class: `mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6` },
-    wn = { class: `space-y-2.5` },
-    Tn = {
+    vn = { class: `mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6` },
+    yn = { class: `space-y-2.5` },
+    bn = {
         class: `flex flex-wrap items-center justify-between gap-x-4 gap-y-3`,
     },
-    En = { class: `flex min-w-0 flex-wrap items-center gap-3` },
-    Dn = {
+    xn = { class: `flex min-w-0 flex-wrap items-center gap-3` },
+    Sn = {
         class: `text-3xl leading-tight font-bold tracking-tight break-words`,
     },
-    On = {
+    Cn = {
         key: 0,
         role: `group`,
         'aria-label': `Period`,
         class: `inline-flex w-full max-w-full gap-0.5 overflow-x-auto rounded-xl border border-border bg-card p-1 shadow-sm sm:w-auto`,
     },
-    kn = [`aria-pressed`, `onClick`],
-    An = {
+    wn = [`aria-pressed`, `onClick`],
+    Tn = {
         class: `flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground`,
     },
-    jn = [`href`, `aria-label`],
-    Mn = {
+    En = [`href`, `aria-label`],
+    Dn = {
         key: 0,
         class: `size-1 rounded-full bg-border`,
         'aria-hidden': `true`,
     },
-    Nn = {
+    On = {
         key: 0,
         class: `rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground`,
     },
-    Pn = { class: `grid gap-4 md:grid-cols-[1.5fr_1fr_1fr]` },
-    Fn = {
+    kn = { class: `grid gap-4 md:grid-cols-[1.5fr_1fr_1fr]` },
+    An = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `paid-title`,
     },
-    In = { key: 0, class: `text-sm text-muted-foreground` },
-    Ln = { key: 1, class: `divide-y divide-border/50` },
-    Rn = {
+    jn = { key: 0, class: `text-sm text-muted-foreground` },
+    Mn = { key: 1, class: `divide-y divide-border/50` },
+    Nn = {
         class: `w-9 shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase`,
     },
-    zn = {
+    Pn = {
         class: `mr-auto text-2xl font-semibold tracking-tight tabular-nums`,
     },
-    Bn = { class: `text-xs text-muted-foreground tabular-nums` },
-    Vn = {
+    Fn = { class: `text-xs text-muted-foreground tabular-nums` },
+    In = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `links-title`,
     },
-    Hn = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
-    Un = {
+    Ln = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
+    Rn = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `attention-title`,
     },
-    Wn = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
-    Gn = { class: `flex flex-wrap gap-2` },
-    Kn = { key: 1, class: `flex items-center gap-3` },
-    qn = {
+    zn = { class: `text-4xl font-semibold tracking-tight tabular-nums` },
+    Bn = { class: `flex flex-wrap gap-2` },
+    Vn = { key: 1, class: `flex items-center gap-3` },
+    Hn = {
         class: `flex size-11 shrink-0 items-center justify-center rounded-full bg-success-soft ring-1 ring-success-border ring-inset`,
     },
-    Jn = { class: `grid gap-4 lg:grid-cols-[1fr_1.25fr]` },
-    Yn = {
+    Un = { class: `grid gap-4 lg:grid-cols-[1fr_1.25fr]` },
+    Wn = {
         class: `space-y-4 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `outcomes-title`,
     },
-    Xn = {
+    Gn = {
         class: `flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-muted`,
         'aria-hidden': `true`,
     },
-    Zn = { class: `divide-y divide-border/50` },
-    Qn = { class: `text-sm` },
-    $n = { class: `text-base font-semibold tabular-nums` },
-    er = { class: `text-right text-xs text-muted-foreground tabular-nums` },
-    tr = {
+    Kn = { class: `divide-y divide-border/50` },
+    qn = { class: `text-sm` },
+    Jn = { class: `text-base font-semibold tabular-nums` },
+    Yn = { class: `text-right text-xs text-muted-foreground tabular-nums` },
+    Xn = {
         class: `space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm`,
         'aria-labelledby': `compare-title`,
     },
-    nr = { class: `overflow-x-auto` },
-    rr = { id: `pulls-title`, class: `m-0` },
-    ir = {
+    Zn = { class: `overflow-x-auto` },
+    Qn = { id: `pulls-title`, class: `m-0` },
+    $n = {
         type: `button`,
         class: `group flex w-full items-center justify-between gap-4 px-4 py-3 text-left outline-none hover:bg-muted/40 focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-inset`,
     },
-    ar = { class: `space-y-0.5` },
-    or = { key: 0, class: `block text-sm font-normal text-muted-foreground` },
-    sr = { class: `overflow-x-auto border-t border-border/60` },
-    cr = {
+    er = { class: `space-y-0.5` },
+    tr = { key: 0, class: `block text-sm font-normal text-muted-foreground` },
+    nr = { class: `overflow-x-auto border-t border-border/60` },
+    rr = {
         class: `inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-semibold text-foreground`,
     },
-    lr = { key: 2, class: `text-xs text-muted-foreground` },
+    ir = { key: 2, class: `text-xs text-muted-foreground` },
     X = `text-[11px] font-semibold tracking-widest text-muted-foreground uppercase`,
     Z = `inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset`,
-    ur = `h-auto px-3 py-2 text-right`,
+    ar = `h-auto px-3 py-2 text-right`,
     Q = `px-3 py-2 text-right text-sm tabular-nums`,
     $ = `px-3 py-2 text-sm font-normal tracking-normal text-muted-foreground normal-case`,
-    dr = S({
+    or = x({
         __name: `Show`,
         props: { deployment: {}, pulls: {} },
         setup(e) {
             let t = e,
-                n = x(),
+                n = b(),
                 a = [
                     { key: `today`, label: `Today` },
                     { key: `thisMonth`, label: `This month` },
@@ -3384,18 +3325,18 @@ var Jt = { id: `customers-title`, class: `m-0` },
             function d(e) {
                 l.value?.show(u[s.value], e);
             }
-            let g = j(() => Ce(t.deployment.state)),
+            let g = j(() => Se(t.deployment.state)),
                 _ = j(() =>
-                    Se(
+                    xe(
                         t.deployment.state,
                         t.deployment.reason,
                         t.deployment.windows !== null,
                     ),
                 ),
-                v = j(() => t.deployment.windows?.[s.value]),
-                b = j(() => a.find((e) => e.key === s.value)?.label ?? ``),
-                S = j(() => {
-                    let e = v.value;
+                y = j(() => t.deployment.windows?.[s.value]),
+                x = j(() => a.find((e) => e.key === s.value)?.label ?? ``),
+                C = j(() => {
+                    let e = y.value;
                     return e
                         ? [
                               ...new Set([
@@ -3411,16 +3352,16 @@ var Jt = { id: `customers-title`, class: `m-0` },
                               .sort()
                               .map((t) => ({
                                   code: t.toUpperCase(),
-                                  paid: V(e.completed[t] ?? 0, t).amount,
+                                  paid: z(e.completed[t] ?? 0, t).amount,
                                   pending: e.pending[t] ?? 0,
-                                  pendingText: V(e.pending[t] ?? 0, t).amount,
+                                  pendingText: z(e.pending[t] ?? 0, t).amount,
                               }))
                         : [];
                 }),
-                w = j(() =>
-                    v.value ? v.value.links.failed + v.value.links.pending : 0,
+                T = j(() =>
+                    y.value ? y.value.links.failed + y.value.links.pending : 0,
                 ),
-                ee = j(() => {
+                A = j(() => {
                     let e = t.deployment.windows;
                     if (!e) return [];
                     let n = a.map((t) => e[t.key]);
@@ -3430,15 +3371,15 @@ var Jt = { id: `customers-title`, class: `m-0` },
                         .filter((e) => n.some((t) => (t.completed[e] ?? 0) > 0))
                         .sort();
                 });
-            function A(e) {
-                let t = v.value?.links.total ?? 0;
+            function te(e) {
+                let t = y.value?.links.total ?? 0;
                 return t > 0 ? `${(e / t) * 100}%` : `0%`;
             }
             (r(() => {
-                te({
+                ee({
                     breadcrumbs: [
-                        { title: `Dashboard`, href: me() },
-                        { title: `Deployments`, href: pe() },
+                        { title: `Dashboard`, href: pe() },
+                        { title: `Deployments`, href: fe() },
                         { title: t.deployment.name, href: n.url },
                     ],
                 });
@@ -3446,31 +3387,31 @@ var Jt = { id: `customers-title`, class: `m-0` },
                 f(6e4, {
                     only: [`deployment`],
                     onHttpException: (e) => {
-                        if (e.status === 404) return (i.visit(pe()), !1);
+                        if (e.status === 404) return (i.visit(fe()), !1);
                     },
                 }));
-            let M = { scheduled: `Scheduled`, manual: `Manual` };
-            function ne(e) {
+            let ne = { scheduled: `Scheduled`, manual: `Manual` };
+            function re(e) {
                 return e.ok ? `None` : (e.reason ?? `No reason saved`);
             }
             return (t, n) => (
-                F(),
-                P(
+                P(),
+                N(
                     k,
                     null,
                     [
-                        E(C(y), { title: e.deployment.name }, null, 8, [
+                        E(S(v), { title: e.deployment.name }, null, 8, [
                             `title`,
                         ]),
-                        T(`div`, Cn, [
-                            T(`header`, wn, [
-                                T(`div`, Tn, [
-                                    T(`div`, En, [
-                                        T(`h1`, Dn, L(e.deployment.name), 1),
+                        w(`div`, vn, [
+                            w(`header`, yn, [
+                                w(`div`, bn, [
+                                    w(`div`, xn, [
+                                        w(`h1`, Sn, I(e.deployment.name), 1),
                                         g.value
-                                            ? (F(),
+                                            ? (P(),
                                               m(
-                                                  C(q),
+                                                  S(W),
                                                   {
                                                       key: 0,
                                                       variant: g.value.variant,
@@ -3478,7 +3419,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                   {
                                                       default: c(() => [
                                                           O(
-                                                              L(g.value.label),
+                                                              I(g.value.label),
                                                               1,
                                                           ),
                                                       ]),
@@ -3489,15 +3430,15 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                               ))
                                             : D(``, !0),
                                     ]),
-                                    e.deployment.windows && v.value
-                                        ? (F(),
-                                          P(`div`, On, [
-                                              (F(),
-                                              P(
+                                    e.deployment.windows && y.value
+                                        ? (P(),
+                                          N(`div`, Cn, [
+                                              (P(),
+                                              N(
                                                   k,
                                                   null,
-                                                  N(a, (e) =>
-                                                      T(
+                                                  M(a, (e) =>
+                                                      w(
                                                           `button`,
                                                           {
                                                               key: e.key,
@@ -3510,9 +3451,9 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                   (s.value =
                                                                       e.key),
                                                           },
-                                                          L(e.label),
+                                                          I(e.label),
                                                           9,
-                                                          kn,
+                                                          wn,
                                                       ),
                                                   ),
                                                   64,
@@ -3520,10 +3461,10 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                           ]))
                                         : D(``, !0),
                                 ]),
-                                T(`div`, An, [
+                                w(`div`, Tn, [
                                     e.deployment.domain
-                                        ? (F(),
-                                          P(
+                                        ? (P(),
+                                          N(
                                               `a`,
                                               {
                                                   key: 0,
@@ -3535,35 +3476,35 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                               },
                                               [
                                                   O(
-                                                      L(e.deployment.domain) +
+                                                      I(e.deployment.domain) +
                                                           ` `,
                                                       1,
                                                   ),
-                                                  E(C(Me), {
+                                                  E(S(Oe), {
                                                       class: `size-3.5 opacity-80 transition-transform group-hover/link:translate-x-px group-hover/link:-translate-y-px motion-reduce:transition-none`,
                                                       'aria-hidden': `true`,
                                                   }),
                                               ],
                                               8,
-                                              jn,
+                                              En,
                                           ))
                                         : D(``, !0),
                                     e.deployment.updatedAt
-                                        ? (F(),
-                                          P(
+                                        ? (P(),
+                                          N(
                                               k,
                                               { key: 1 },
                                               [
                                                   e.deployment.domain
-                                                      ? (F(), P(`span`, Mn))
+                                                      ? (P(), N(`span`, Dn))
                                                       : D(``, !0),
-                                                  T(`p`, null, [
+                                                  w(`p`, null, [
                                                       (n[0] ||= O(
                                                           ` Last updated `,
                                                           -1,
                                                       )),
                                                       E(
-                                                          se,
+                                                          oe,
                                                           {
                                                               at: e.deployment
                                                                   .updatedAt,
@@ -3581,21 +3522,21 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                           ))
                                         : D(``, !0),
                                 ]),
-                                (F(!0),
-                                P(
+                                (P(!0),
+                                N(
                                     k,
                                     null,
-                                    N(
+                                    M(
                                         _.value,
                                         (e) => (
-                                            F(),
-                                            P(
+                                            P(),
+                                            N(
                                                 `p`,
                                                 {
                                                     key: e,
                                                     class: `text-sm text-muted-foreground`,
                                                 },
-                                                L(e),
+                                                I(e),
                                                 1,
                                             )
                                         ),
@@ -3603,69 +3544,69 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                     128,
                                 )),
                             ]),
-                            !e.deployment.windows || !v.value
-                                ? (F(), P(`p`, Nn, ` No data yet `))
-                                : (F(),
-                                  P(
+                            !e.deployment.windows || !y.value
+                                ? (P(), N(`p`, On, ` No data yet `))
+                                : (P(),
+                                  N(
                                       k,
                                       { key: 1 },
                                       [
-                                          T(`div`, Pn, [
-                                              T(`section`, Fn, [
-                                                  T(
+                                          w(`div`, kn, [
+                                              w(`section`, An, [
+                                                  w(
                                                       `h2`,
                                                       {
                                                           id: `paid-title`,
-                                                          class: I(X),
+                                                          class: F(X),
                                                       },
                                                       ` Money paid · ` +
-                                                          L(b.value),
+                                                          I(x.value),
                                                       1,
                                                   ),
-                                                  S.value.length === 0
-                                                      ? (F(),
-                                                        P(
+                                                  C.value.length === 0
+                                                      ? (P(),
+                                                        N(
                                                             `p`,
-                                                            In,
+                                                            jn,
                                                             ` No payments `,
                                                         ))
-                                                      : (F(),
-                                                        P(`ul`, Ln, [
-                                                            (F(!0),
-                                                            P(
+                                                      : (P(),
+                                                        N(`ul`, Mn, [
+                                                            (P(!0),
+                                                            N(
                                                                 k,
                                                                 null,
-                                                                N(
-                                                                    S.value,
+                                                                M(
+                                                                    C.value,
                                                                     (e) => (
-                                                                        F(),
-                                                                        P(
+                                                                        P(),
+                                                                        N(
                                                                             `li`,
                                                                             {
                                                                                 key: e.code,
                                                                                 class: `flex items-baseline justify-between gap-3 py-2 first:pt-0 last:pb-0`,
                                                                             },
                                                                             [
-                                                                                T(
+                                                                                w(
                                                                                     `span`,
-                                                                                    Rn,
-                                                                                    L(
+                                                                                    Nn,
+                                                                                    I(
                                                                                         e.code,
                                                                                     ),
                                                                                     1,
                                                                                 ),
-                                                                                T(
+                                                                                w(
                                                                                     `span`,
-                                                                                    zn,
-                                                                                    L(
+                                                                                    Pn,
+                                                                                    I(
                                                                                         e.paid,
                                                                                     ),
                                                                                     1,
                                                                                 ),
-                                                                                T(
+                                                                                w(
                                                                                     `span`,
-                                                                                    Bn,
-                                                                                    L(
+                                                                                    Fn,
+                                                                                    I(
                                                                                         e.pending >
                                                                                             0
                                                                                             ? `${e.pendingText} pending`
@@ -3680,14 +3621,14 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                 128,
                                                             )),
                                                         ])),
-                                                  v.value.customers
-                                                      ? (F(),
+                                                  y.value.customers
+                                                      ? (P(),
                                                         m(
-                                                            ce,
+                                                            se,
                                                             {
                                                                 key: 2,
                                                                 customers:
-                                                                    v.value
+                                                                    y.value
                                                                         .customers,
                                                                 interactive: ``,
                                                                 onOpen: d,
@@ -3697,7 +3638,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                             [`customers`],
                                                         ))
                                                       : D(``, !0),
-                                                  (n[1] ||= T(
+                                                  (n[1] ||= w(
                                                       `p`,
                                                       {
                                                           class: `text-xs text-muted-foreground`,
@@ -3706,39 +3647,39 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                       -1,
                                                   )),
                                               ]),
-                                              T(`section`, Vn, [
-                                                  T(
+                                              w(`section`, In, [
+                                                  w(
                                                       `h2`,
                                                       {
                                                           id: `links-title`,
-                                                          class: I(X),
+                                                          class: F(X),
                                                       },
                                                       `Links created`,
                                                   ),
-                                                  T(
+                                                  w(
                                                       `p`,
-                                                      Hn,
-                                                      L(v.value.links.total),
+                                                      Ln,
+                                                      I(y.value.links.total),
                                                       1,
                                                   ),
-                                                  T(`p`, null, [
-                                                      v.value.links.total > 0
-                                                          ? (F(),
-                                                            P(
+                                                  w(`p`, null, [
+                                                      y.value.links.total > 0
+                                                          ? (P(),
+                                                            N(
                                                                 `span`,
                                                                 {
                                                                     key: 0,
-                                                                    class: I([
+                                                                    class: F([
                                                                         Z,
                                                                         `bg-success-soft text-success tabular-nums ring-success-border`,
                                                                     ]),
                                                                 },
-                                                                L(
-                                                                    C(z)(
-                                                                        v.value
+                                                                I(
+                                                                    S(R)(
+                                                                        y.value
                                                                             .links
                                                                             .completed,
-                                                                        v.value
+                                                                        y.value
                                                                             .links
                                                                             .total,
                                                                     ),
@@ -3746,12 +3687,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                     ` completed `,
                                                                 3,
                                                             ))
-                                                          : (F(),
-                                                            P(
+                                                          : (P(),
+                                                            N(
                                                                 `span`,
                                                                 {
                                                                     key: 1,
-                                                                    class: I([
+                                                                    class: F([
                                                                         Z,
                                                                         `bg-muted text-muted-foreground ring-border`,
                                                                     ]),
@@ -3760,7 +3701,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                 2,
                                                             )),
                                                   ]),
-                                                  (n[2] ||= T(
+                                                  (n[2] ||= w(
                                                       `p`,
                                                       {
                                                           class: `text-xs text-muted-foreground`,
@@ -3769,46 +3710,46 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                       -1,
                                                   )),
                                               ]),
-                                              T(`section`, Un, [
-                                                  T(
+                                              w(`section`, Rn, [
+                                                  w(
                                                       `h2`,
                                                       {
                                                           id: `attention-title`,
-                                                          class: I(X),
+                                                          class: F(X),
                                                       },
                                                       ` Needs attention `,
                                                   ),
-                                                  w.value > 0
-                                                      ? (F(),
-                                                        P(
+                                                  T.value > 0
+                                                      ? (P(),
+                                                        N(
                                                             k,
                                                             { key: 0 },
                                                             [
-                                                                T(
+                                                                w(
                                                                     `p`,
-                                                                    Wn,
-                                                                    L(w.value),
+                                                                    zn,
+                                                                    I(T.value),
                                                                     1,
                                                                 ),
-                                                                T(`p`, Gn, [
-                                                                    v.value
+                                                                w(`p`, Bn, [
+                                                                    y.value
                                                                         .links
                                                                         .failed >
                                                                     0
-                                                                        ? (F(),
-                                                                          P(
+                                                                        ? (P(),
+                                                                          N(
                                                                               `span`,
                                                                               {
                                                                                   key: 0,
-                                                                                  class: I(
+                                                                                  class: F(
                                                                                       [
                                                                                           Z,
                                                                                           `bg-danger-soft text-danger tabular-nums ring-danger-border`,
                                                                                       ],
                                                                                   ),
                                                                               },
-                                                                              L(
-                                                                                  v
+                                                                              I(
+                                                                                  y
                                                                                       .value
                                                                                       .links
                                                                                       .failed,
@@ -3820,24 +3761,24 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                               ``,
                                                                               !0,
                                                                           ),
-                                                                    v.value
+                                                                    y.value
                                                                         .links
                                                                         .pending >
                                                                     0
-                                                                        ? (F(),
-                                                                          P(
+                                                                        ? (P(),
+                                                                          N(
                                                                               `span`,
                                                                               {
                                                                                   key: 1,
-                                                                                  class: I(
+                                                                                  class: F(
                                                                                       [
                                                                                           Z,
                                                                                           `bg-warning-soft text-warning tabular-nums ring-warning-border`,
                                                                                       ],
                                                                                   ),
                                                                               },
-                                                                              L(
-                                                                                  v
+                                                                              I(
+                                                                                  y
                                                                                       .value
                                                                                       .links
                                                                                       .pending,
@@ -3853,26 +3794,26 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                             ],
                                                             64,
                                                         ))
-                                                      : (F(),
-                                                        P(`div`, Kn, [
-                                                            T(`span`, qn, [
-                                                                E(C(fe), {
+                                                      : (P(),
+                                                        N(`div`, Vn, [
+                                                            w(`span`, Hn, [
+                                                                E(S(de), {
                                                                     class: `size-6 text-success`,
                                                                     'aria-hidden': `true`,
                                                                 }),
                                                             ]),
-                                                            (n[3] ||= T(
+                                                            (n[3] ||= w(
                                                                 `div`,
                                                                 null,
                                                                 [
-                                                                    T(
+                                                                    w(
                                                                         `p`,
                                                                         {
                                                                             class: `text-2xl leading-tight font-semibold tracking-tight text-success`,
                                                                         },
                                                                         ` All clear `,
                                                                     ),
-                                                                    T(
+                                                                    w(
                                                                         `p`,
                                                                         {
                                                                             class: `text-sm text-muted-foreground`,
@@ -3883,7 +3824,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                 -1,
                                                             )),
                                                         ])),
-                                                  (n[4] ||= T(
+                                                  (n[4] ||= w(
                                                       `p`,
                                                       {
                                                           class: `text-xs text-muted-foreground`,
@@ -3893,43 +3834,43 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                   )),
                                               ]),
                                           ]),
-                                          T(`div`, Jn, [
-                                              T(`section`, Yn, [
-                                                  T(
+                                          w(`div`, Un, [
+                                              w(`section`, Wn, [
+                                                  w(
                                                       `h2`,
                                                       {
                                                           id: `outcomes-title`,
-                                                          class: I(X),
+                                                          class: F(X),
                                                       },
                                                       `Link outcomes`,
                                                   ),
-                                                  T(`div`, Xn, [
-                                                      (F(),
-                                                      P(
+                                                  w(`div`, Gn, [
+                                                      (P(),
+                                                      N(
                                                           k,
                                                           null,
-                                                          N(
+                                                          M(
                                                               o,
                                                               (e) => (
-                                                                  F(),
-                                                                  P(
+                                                                  P(),
+                                                                  N(
                                                                       k,
                                                                       {
                                                                           key: e.key,
                                                                       },
                                                                       [
-                                                                          v
+                                                                          y
                                                                               .value
                                                                               .links[
                                                                               e
                                                                                   .key
                                                                           ] > 0
-                                                                              ? (F(),
-                                                                                P(
+                                                                              ? (P(),
+                                                                                N(
                                                                                     `span`,
                                                                                     {
                                                                                         key: 0,
-                                                                                        class: I(
+                                                                                        class: F(
                                                                                             [
                                                                                                 `block min-w-[3px]`,
                                                                                                 e.bar,
@@ -3937,8 +3878,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                         ),
                                                                                         style: h(
                                                                                             {
-                                                                                                width: A(
-                                                                                                    v
+                                                                                                width: te(
+                                                                                                    y
                                                                                                         .value
                                                                                                         .links[
                                                                                                         e
@@ -3963,23 +3904,23 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                           64,
                                                       )),
                                                   ]),
-                                                  T(`ul`, Zn, [
-                                                      (F(),
-                                                      P(
+                                                  w(`ul`, Kn, [
+                                                      (P(),
+                                                      N(
                                                           k,
                                                           null,
-                                                          N(o, (e) =>
-                                                              T(
+                                                          M(o, (e) =>
+                                                              w(
                                                                   `li`,
                                                                   {
                                                                       key: e.key,
                                                                       class: `grid grid-cols-[auto_1fr_auto_3.5rem] items-center gap-3 py-2 first:pt-0 last:pb-0`,
                                                                   },
                                                                   [
-                                                                      T(
+                                                                      w(
                                                                           `span`,
                                                                           {
-                                                                              class: I(
+                                                                              class: F(
                                                                                   [
                                                                                       `size-2 rounded-sm`,
                                                                                       e.bar,
@@ -3990,19 +3931,19 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                           null,
                                                                           2,
                                                                       ),
-                                                                      T(
+                                                                      w(
                                                                           `span`,
-                                                                          Qn,
-                                                                          L(
+                                                                          qn,
+                                                                          I(
                                                                               e.label,
                                                                           ),
                                                                           1,
                                                                       ),
-                                                                      T(
+                                                                      w(
                                                                           `span`,
-                                                                          $n,
-                                                                          L(
-                                                                              v
+                                                                          Jn,
+                                                                          I(
+                                                                              y
                                                                                   .value
                                                                                   .links[
                                                                                   e
@@ -4011,20 +3952,20 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                           ),
                                                                           1,
                                                                       ),
-                                                                      T(
+                                                                      w(
                                                                           `span`,
-                                                                          er,
-                                                                          L(
-                                                                              C(
-                                                                                  z,
+                                                                          Yn,
+                                                                          I(
+                                                                              S(
+                                                                                  R,
                                                                               )(
-                                                                                  v
+                                                                                  y
                                                                                       .value
                                                                                       .links[
                                                                                       e
                                                                                           .key
                                                                                   ],
-                                                                                  v
+                                                                                  y
                                                                                       .value
                                                                                       .links
                                                                                       .total,
@@ -4039,20 +3980,20 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                       )),
                                                   ]),
                                               ]),
-                                              T(`section`, tr, [
-                                                  T(
+                                              w(`section`, Xn, [
+                                                  w(
                                                       `h2`,
                                                       {
                                                           id: `compare-title`,
-                                                          class: I(X),
+                                                          class: F(X),
                                                       },
                                                       `All periods`,
                                                   ),
-                                                  T(`div`, nr, [
-                                                      E(C(G), null, {
+                                                  w(`div`, Zn, [
+                                                      E(S(H), null, {
                                                           default: c(() => [
                                                               E(
-                                                                  C(xe),
+                                                                  S(K),
                                                                   {
                                                                       class: `sr-only`,
                                                                   },
@@ -4072,12 +4013,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                       _: 1,
                                                                   },
                                                               ),
-                                                              E(C(W), null, {
+                                                              E(S(be), null, {
                                                                   default: c(
                                                                       () => [
                                                                           E(
-                                                                              C(
-                                                                                  J,
+                                                                              S(
+                                                                                  G,
                                                                               ),
                                                                               null,
                                                                               {
@@ -4085,8 +4026,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                       c(
                                                                                           () => [
                                                                                               E(
-                                                                                                  C(
-                                                                                                      K,
+                                                                                                  S(
+                                                                                                      U,
                                                                                                   ),
                                                                                                   {
                                                                                                       scope: `col`,
@@ -4098,7 +4039,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                               () => [
                                                                                                                   ...(n[6] ||=
                                                                                                                       [
-                                                                                                                          T(
+                                                                                                                          w(
                                                                                                                               `span`,
                                                                                                                               {
                                                                                                                                   class: `sr-only`,
@@ -4112,25 +4053,25 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                       _: 1,
                                                                                                   },
                                                                                               ),
-                                                                                              (F(),
-                                                                                              P(
+                                                                                              (P(),
+                                                                                              N(
                                                                                                   k,
                                                                                                   null,
-                                                                                                  N(
+                                                                                                  M(
                                                                                                       a,
                                                                                                       (
                                                                                                           e,
                                                                                                       ) =>
                                                                                                           E(
-                                                                                                              C(
-                                                                                                                  K,
+                                                                                                              S(
+                                                                                                                  U,
                                                                                                               ),
                                                                                                               {
                                                                                                                   key: e.key,
                                                                                                                   scope: `col`,
-                                                                                                                  class: I(
+                                                                                                                  class: F(
                                                                                                                       [
-                                                                                                                          ur,
+                                                                                                                          ar,
                                                                                                                           s.value ===
                                                                                                                               e.key &&
                                                                                                                               `bg-primary/5 text-primary`,
@@ -4142,7 +4083,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       c(
                                                                                                                           () => [
                                                                                                                               O(
-                                                                                                                                  L(
+                                                                                                                                  I(
                                                                                                                                       e.label,
                                                                                                                                   ),
                                                                                                                                   1,
@@ -4168,12 +4109,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                   ),
                                                                   _: 1,
                                                               }),
-                                                              E(C(be), null, {
+                                                              E(S(ye), null, {
                                                                   default: c(
                                                                       () => [
                                                                           E(
-                                                                              C(
-                                                                                  J,
+                                                                              S(
+                                                                                  G,
                                                                               ),
                                                                               null,
                                                                               {
@@ -4181,12 +4122,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                       c(
                                                                                           () => [
                                                                                               E(
-                                                                                                  C(
-                                                                                                      K,
+                                                                                                  S(
+                                                                                                      U,
                                                                                                   ),
                                                                                                   {
                                                                                                       scope: `row`,
-                                                                                                      class: I(
+                                                                                                      class: F(
                                                                                                           $,
                                                                                                       ),
                                                                                                   },
@@ -4206,22 +4147,22 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                       _: 1,
                                                                                                   },
                                                                                               ),
-                                                                                              (F(),
-                                                                                              P(
+                                                                                              (P(),
+                                                                                              N(
                                                                                                   k,
                                                                                                   null,
-                                                                                                  N(
+                                                                                                  M(
                                                                                                       a,
                                                                                                       (
                                                                                                           t,
                                                                                                       ) =>
                                                                                                           E(
-                                                                                                              C(
-                                                                                                                  U,
+                                                                                                              S(
+                                                                                                                  V,
                                                                                                               ),
                                                                                                               {
                                                                                                                   key: t.key,
-                                                                                                                  class: I(
+                                                                                                                  class: F(
                                                                                                                       [
                                                                                                                           Q,
                                                                                                                           s.value ===
@@ -4235,7 +4176,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       c(
                                                                                                                           () => [
                                                                                                                               O(
-                                                                                                                                  L(
+                                                                                                                                  I(
                                                                                                                                       e
                                                                                                                                           .deployment
                                                                                                                                           .windows[
@@ -4265,8 +4206,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                               },
                                                                           ),
                                                                           E(
-                                                                              C(
-                                                                                  J,
+                                                                              S(
+                                                                                  G,
                                                                               ),
                                                                               null,
                                                                               {
@@ -4274,12 +4215,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                       c(
                                                                                           () => [
                                                                                               E(
-                                                                                                  C(
-                                                                                                      K,
+                                                                                                  S(
+                                                                                                      U,
                                                                                                   ),
                                                                                                   {
                                                                                                       scope: `row`,
-                                                                                                      class: I(
+                                                                                                      class: F(
                                                                                                           $,
                                                                                                       ),
                                                                                                   },
@@ -4299,22 +4240,22 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                       _: 1,
                                                                                                   },
                                                                                               ),
-                                                                                              (F(),
-                                                                                              P(
+                                                                                              (P(),
+                                                                                              N(
                                                                                                   k,
                                                                                                   null,
-                                                                                                  N(
+                                                                                                  M(
                                                                                                       a,
                                                                                                       (
                                                                                                           t,
                                                                                                       ) =>
                                                                                                           E(
-                                                                                                              C(
-                                                                                                                  U,
+                                                                                                              S(
+                                                                                                                  V,
                                                                                                               ),
                                                                                                               {
                                                                                                                   key: t.key,
-                                                                                                                  class: I(
+                                                                                                                  class: F(
                                                                                                                       [
                                                                                                                           Q,
                                                                                                                           s.value ===
@@ -4328,9 +4269,9 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       c(
                                                                                                                           () => [
                                                                                                                               O(
-                                                                                                                                  L(
-                                                                                                                                      C(
-                                                                                                                                          z,
+                                                                                                                                  I(
+                                                                                                                                      S(
+                                                                                                                                          R,
                                                                                                                                       )(
                                                                                                                                           e
                                                                                                                                               .deployment
@@ -4370,8 +4311,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                               },
                                                                           ),
                                                                           E(
-                                                                              C(
-                                                                                  J,
+                                                                              S(
+                                                                                  G,
                                                                               ),
                                                                               null,
                                                                               {
@@ -4379,12 +4320,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                       c(
                                                                                           () => [
                                                                                               E(
-                                                                                                  C(
-                                                                                                      K,
+                                                                                                  S(
+                                                                                                      U,
                                                                                                   ),
                                                                                                   {
                                                                                                       scope: `row`,
-                                                                                                      class: I(
+                                                                                                      class: F(
                                                                                                           $,
                                                                                                       ),
                                                                                                   },
@@ -4404,22 +4345,22 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                       _: 1,
                                                                                                   },
                                                                                               ),
-                                                                                              (F(),
-                                                                                              P(
+                                                                                              (P(),
+                                                                                              N(
                                                                                                   k,
                                                                                                   null,
-                                                                                                  N(
+                                                                                                  M(
                                                                                                       a,
                                                                                                       (
                                                                                                           t,
                                                                                                       ) =>
                                                                                                           E(
-                                                                                                              C(
-                                                                                                                  U,
+                                                                                                              S(
+                                                                                                                  V,
                                                                                                               ),
                                                                                                               {
                                                                                                                   key: t.key,
-                                                                                                                  class: I(
+                                                                                                                  class: F(
                                                                                                                       [
                                                                                                                           Q,
                                                                                                                           s.value ===
@@ -4443,7 +4384,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       c(
                                                                                                                           () => [
                                                                                                                               O(
-                                                                                                                                  L(
+                                                                                                                                  I(
                                                                                                                                       e
                                                                                                                                           .deployment
                                                                                                                                           .windows[
@@ -4472,21 +4413,21 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                   _: 1,
                                                                               },
                                                                           ),
-                                                                          (F(
+                                                                          (P(
                                                                               !0,
                                                                           ),
-                                                                          P(
+                                                                          N(
                                                                               k,
                                                                               null,
-                                                                              N(
-                                                                                  ee.value,
+                                                                              M(
+                                                                                  A.value,
                                                                                   (
                                                                                       t,
                                                                                   ) => (
-                                                                                      F(),
+                                                                                      P(),
                                                                                       m(
-                                                                                          C(
-                                                                                              J,
+                                                                                          S(
+                                                                                              G,
                                                                                           ),
                                                                                           {
                                                                                               key: t,
@@ -4496,12 +4437,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                   c(
                                                                                                       () => [
                                                                                                           E(
-                                                                                                              C(
-                                                                                                                  K,
+                                                                                                              S(
+                                                                                                                  U,
                                                                                                               ),
                                                                                                               {
                                                                                                                   scope: `row`,
-                                                                                                                  class: I(
+                                                                                                                  class: F(
                                                                                                                       $,
                                                                                                                   ),
                                                                                                               },
@@ -4511,7 +4452,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                           () => [
                                                                                                                               O(
                                                                                                                                   ` Paid ` +
-                                                                                                                                      L(
+                                                                                                                                      I(
                                                                                                                                           t.toUpperCase(),
                                                                                                                                       ),
                                                                                                                                   1,
@@ -4522,22 +4463,22 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                               },
                                                                                                               1024,
                                                                                                           ),
-                                                                                                          (F(),
-                                                                                                          P(
+                                                                                                          (P(),
+                                                                                                          N(
                                                                                                               k,
                                                                                                               null,
-                                                                                                              N(
+                                                                                                              M(
                                                                                                                   a,
                                                                                                                   (
                                                                                                                       n,
                                                                                                                   ) =>
                                                                                                                       E(
-                                                                                                                          C(
-                                                                                                                              U,
+                                                                                                                          S(
+                                                                                                                              V,
                                                                                                                           ),
                                                                                                                           {
                                                                                                                               key: n.key,
-                                                                                                                              class: I(
+                                                                                                                              class: F(
                                                                                                                                   [
                                                                                                                                       Q,
                                                                                                                                       s.value ===
@@ -4551,9 +4492,9 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                   c(
                                                                                                                                       () => [
                                                                                                                                           O(
-                                                                                                                                              L(
-                                                                                                                                                  C(
-                                                                                                                                                      V,
+                                                                                                                                              I(
+                                                                                                                                                  S(
+                                                                                                                                                      z,
                                                                                                                                                   )(
                                                                                                                                                       e
                                                                                                                                                           .deployment
@@ -4594,8 +4535,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                               128,
                                                                           )),
                                                                           E(
-                                                                              C(
-                                                                                  J,
+                                                                              S(
+                                                                                  G,
                                                                               ),
                                                                               null,
                                                                               {
@@ -4603,12 +4544,12 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                       c(
                                                                                           () => [
                                                                                               E(
-                                                                                                  C(
-                                                                                                      K,
+                                                                                                  S(
+                                                                                                      U,
                                                                                                   ),
                                                                                                   {
                                                                                                       scope: `row`,
-                                                                                                      class: I(
+                                                                                                      class: F(
                                                                                                           $,
                                                                                                       ),
                                                                                                   },
@@ -4628,22 +4569,22 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                       _: 1,
                                                                                                   },
                                                                                               ),
-                                                                                              (F(),
-                                                                                              P(
+                                                                                              (P(),
+                                                                                              N(
                                                                                                   k,
                                                                                                   null,
-                                                                                                  N(
+                                                                                                  M(
                                                                                                       a,
                                                                                                       (
                                                                                                           t,
                                                                                                       ) =>
                                                                                                           E(
-                                                                                                              C(
-                                                                                                                  U,
+                                                                                                              S(
+                                                                                                                  V,
                                                                                                               ),
                                                                                                               {
                                                                                                                   key: t.key,
-                                                                                                                  class: I(
+                                                                                                                  class: F(
                                                                                                                       [
                                                                                                                           Q,
                                                                                                                           s.value ===
@@ -4657,7 +4598,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       c(
                                                                                                                           () => [
                                                                                                                               O(
-                                                                                                                                  L(
+                                                                                                                                  I(
                                                                                                                                       e
                                                                                                                                           .deployment
                                                                                                                                           .windows[
@@ -4699,7 +4640,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                       64,
                                   )),
                             E(
-                                Sn,
+                                _n,
                                 {
                                     ref_key: `customersCard`,
                                     ref: l,
@@ -4710,7 +4651,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                 [`url`],
                             ),
                             E(
-                                C(Fe),
+                                S(je),
                                 {
                                     as: `section`,
                                     class: `overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm`,
@@ -4718,18 +4659,18 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                 },
                                 {
                                     default: c(() => [
-                                        T(`h2`, rr, [
+                                        w(`h2`, Qn, [
                                             E(
-                                                C(Le),
+                                                S(Ne),
                                                 { 'as-child': `` },
                                                 {
                                                     default: c(() => [
-                                                        T(`button`, ir, [
-                                                            T(`span`, ar, [
-                                                                T(
+                                                        w(`button`, $n, [
+                                                            w(`span`, er, [
+                                                                w(
                                                                     `span`,
                                                                     {
-                                                                        class: I(
+                                                                        class: F(
                                                                             [
                                                                                 X,
                                                                                 `block`,
@@ -4742,15 +4683,15 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                 e.pulls
                                                                     .length ===
                                                                 0
-                                                                    ? (F(),
-                                                                      P(
+                                                                    ? (P(),
+                                                                      N(
                                                                           `span`,
-                                                                          or,
+                                                                          tr,
                                                                           ` No pulls yet. `,
                                                                       ))
                                                                     : D(``, !0),
                                                             ]),
-                                                            E(C(Ae), {
+                                                            E(S(q), {
                                                                 class: `size-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180`,
                                                                 'aria-hidden': `true`,
                                                             }),
@@ -4761,19 +4702,19 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                             ),
                                         ]),
                                         e.pulls.length > 0
-                                            ? (F(),
+                                            ? (P(),
                                               m(
-                                                  C(Ie),
+                                                  S(Me),
                                                   { key: 0 },
                                                   {
                                                       default: c(() => [
-                                                          T(`div`, sr, [
-                                                              E(C(G), null, {
+                                                          w(`div`, nr, [
+                                                              E(S(H), null, {
                                                                   default: c(
                                                                       () => [
                                                                           E(
-                                                                              C(
-                                                                                  xe,
+                                                                              S(
+                                                                                  K,
                                                                               ),
                                                                               {
                                                                                   class: `sr-only`,
@@ -4795,8 +4736,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                               },
                                                                           ),
                                                                           E(
-                                                                              C(
-                                                                                  W,
+                                                                              S(
+                                                                                  be,
                                                                               ),
                                                                               {
                                                                                   class: `bg-muted/40`,
@@ -4806,8 +4747,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                       c(
                                                                                           () => [
                                                                                               E(
-                                                                                                  C(
-                                                                                                      J,
+                                                                                                  S(
+                                                                                                      G,
                                                                                                   ),
                                                                                                   {
                                                                                                       class: `hover:bg-transparent`,
@@ -4817,8 +4758,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                           c(
                                                                                                               () => [
                                                                                                                   E(
-                                                                                                                      C(
-                                                                                                                          K,
+                                                                                                                      S(
+                                                                                                                          U,
                                                                                                                       ),
                                                                                                                       {
                                                                                                                           scope: `col`,
@@ -4841,8 +4782,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       },
                                                                                                                   ),
                                                                                                                   E(
-                                                                                                                      C(
-                                                                                                                          K,
+                                                                                                                      S(
+                                                                                                                          U,
                                                                                                                       ),
                                                                                                                       {
                                                                                                                           scope: `col`,
@@ -4865,8 +4806,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       },
                                                                                                                   ),
                                                                                                                   E(
-                                                                                                                      C(
-                                                                                                                          K,
+                                                                                                                      S(
+                                                                                                                          U,
                                                                                                                       ),
                                                                                                                       {
                                                                                                                           scope: `col`,
@@ -4889,8 +4830,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       },
                                                                                                                   ),
                                                                                                                   E(
-                                                                                                                      C(
-                                                                                                                          K,
+                                                                                                                      S(
+                                                                                                                          U,
                                                                                                                       ),
                                                                                                                       {
                                                                                                                           scope: `col`,
@@ -4923,33 +4864,33 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                               },
                                                                           ),
                                                                           E(
-                                                                              C(
-                                                                                  be,
+                                                                              S(
+                                                                                  ye,
                                                                               ),
                                                                               null,
                                                                               {
                                                                                   default:
                                                                                       c(
                                                                                           () => [
-                                                                                              (F(
+                                                                                              (P(
                                                                                                   !0,
                                                                                               ),
-                                                                                              P(
+                                                                                              N(
                                                                                                   k,
                                                                                                   null,
-                                                                                                  N(
+                                                                                                  M(
                                                                                                       e.pulls,
                                                                                                       (
                                                                                                           t,
                                                                                                       ) => (
-                                                                                                          F(),
+                                                                                                          P(),
                                                                                                           m(
-                                                                                                              C(
-                                                                                                                  J,
+                                                                                                              S(
+                                                                                                                  G,
                                                                                                               ),
                                                                                                               {
                                                                                                                   key: t.id,
-                                                                                                                  class: I(
+                                                                                                                  class: F(
                                                                                                                       t.ok
                                                                                                                           ? `border-border/50`
                                                                                                                           : `border-danger-border/60 bg-danger-soft hover:bg-danger-soft`,
@@ -4960,11 +4901,11 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                       c(
                                                                                                                           () => [
                                                                                                                               E(
-                                                                                                                                  C(
-                                                                                                                                      U,
+                                                                                                                                  S(
+                                                                                                                                      V,
                                                                                                                                   ),
                                                                                                                                   {
-                                                                                                                                      class: I(
+                                                                                                                                      class: F(
                                                                                                                                           [
                                                                                                                                               `px-4 py-3 text-sm font-medium tabular-nums`,
                                                                                                                                               !t.ok &&
@@ -4977,7 +4918,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                           c(
                                                                                                                                               () => [
                                                                                                                                                   E(
-                                                                                                                                                      se,
+                                                                                                                                                      oe,
                                                                                                                                                       {
                                                                                                                                                           at: t.at,
                                                                                                                                                           timezone:
@@ -5002,8 +4943,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                   ],
                                                                                                                               ),
                                                                                                                               E(
-                                                                                                                                  C(
-                                                                                                                                      U,
+                                                                                                                                  S(
+                                                                                                                                      V,
                                                                                                                                   ),
                                                                                                                                   {
                                                                                                                                       class: `px-4 py-3`,
@@ -5013,8 +4954,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                           c(
                                                                                                                                               () => [
                                                                                                                                                   E(
-                                                                                                                                                      C(
-                                                                                                                                                          q,
+                                                                                                                                                      S(
+                                                                                                                                                          W,
                                                                                                                                                       ),
                                                                                                                                                       {
                                                                                                                                                           variant:
@@ -5027,7 +4968,7 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                                               c(
                                                                                                                                                                   () => [
                                                                                                                                                                       O(
-                                                                                                                                                                          L(
+                                                                                                                                                                          I(
                                                                                                                                                                               t.ok
                                                                                                                                                                                   ? `Good`
                                                                                                                                                                                   : `Failed`,
@@ -5050,8 +4991,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                   1024,
                                                                                                                               ),
                                                                                                                               E(
-                                                                                                                                  C(
-                                                                                                                                      U,
+                                                                                                                                  S(
+                                                                                                                                      V,
                                                                                                                                   ),
                                                                                                                                   {
                                                                                                                                       class: `px-4 py-3 text-sm`,
@@ -5060,11 +5001,11 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                       default:
                                                                                                                                           c(
                                                                                                                                               () => [
-                                                                                                                                                  T(
+                                                                                                                                                  w(
                                                                                                                                                       `span`,
-                                                                                                                                                      cr,
-                                                                                                                                                      L(
-                                                                                                                                                          M[
+                                                                                                                                                      rr,
+                                                                                                                                                      I(
+                                                                                                                                                          ne[
                                                                                                                                                               t
                                                                                                                                                                   .source
                                                                                                                                                           ],
@@ -5078,11 +5019,11 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                   1024,
                                                                                                                               ),
                                                                                                                               E(
-                                                                                                                                  C(
-                                                                                                                                      U,
+                                                                                                                                  S(
+                                                                                                                                      V,
                                                                                                                                   ),
                                                                                                                                   {
-                                                                                                                                      class: I(
+                                                                                                                                      class: F(
                                                                                                                                           [
                                                                                                                                               `min-w-64 px-4 py-3 text-sm whitespace-normal`,
                                                                                                                                               t.ok
@@ -5096,8 +5037,8 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                                                                                                                           c(
                                                                                                                                               () => [
                                                                                                                                                   O(
-                                                                                                                                                      L(
-                                                                                                                                                          ne(
+                                                                                                                                                      I(
+                                                                                                                                                          re(
                                                                                                                                                               t,
                                                                                                                                                           ),
                                                                                                                                                       ),
@@ -5144,11 +5085,11 @@ var Jt = { id: `customers-title`, class: `m-0` },
                                     _: 1,
                                 },
                             ),
-                            e.deployment.windows && v.value
-                                ? (F(),
-                                  P(
+                            e.deployment.windows && y.value
+                                ? (P(),
+                                  N(
                                       `p`,
-                                      lr,
+                                      ir,
                                       ` A link made yesterday and paid today counts in yesterday's links and in today's money, so the completed links and the payments of a window can differ. `,
                                   ))
                                 : D(``, !0),
@@ -5159,4 +5100,4 @@ var Jt = { id: `customers-title`, class: `m-0` },
             );
         },
     });
-export { dr as default };
+export { or as default };
