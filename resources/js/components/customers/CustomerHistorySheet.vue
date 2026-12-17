@@ -160,6 +160,17 @@ const box =
                             Paid, all time
                         </h3>
                         <MoneyByCurrency :amounts="paid" />
+                        <p class="text-sm text-muted-foreground tabular-nums">
+                            <span class="font-semibold text-foreground">{{
+                                customer.paymentsCount
+                            }}</span>
+                            completed
+                            {{
+                                customer.paymentsCount === 1
+                                    ? 'payment'
+                                    : 'payments'
+                            }}, all time
+                        </p>
                         <dl class="grid grid-cols-2 gap-3 text-sm">
                             <div>
                                 <dt class="text-muted-foreground">
@@ -186,7 +197,9 @@ const box =
                     </section>
 
                     <section class="space-y-3" aria-labelledby="payments-title">
-                        <h3 id="payments-title" :class="eyebrow">Payments</h3>
+                        <h3 id="payments-title" :class="eyebrow">
+                            Payments, all time, all statuses
+                        </h3>
                         <p
                             v-if="
                                 history.data.value.paymentsTotal >
