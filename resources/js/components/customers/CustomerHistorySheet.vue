@@ -25,7 +25,6 @@ import {
 import { formatMoney } from '@/lib/formatMoney';
 import { formatDateTime } from '@/lib/formatRelative';
 import type { CustomerPayment } from '@/types';
-import type { Component } from 'vue';
 
 const props = defineProps<{
     // Path of the history call (POST).
@@ -109,31 +108,12 @@ const visible = computed(() =>
         : payments.value.filter((p) => p.status === activeFilter.value),
 );
 
-const nodeIcons: Record<string, Component> = {
-    completed: Check,
-    failed: X,
-    pending: Clock,
-    cancelled: Ban,
-};
-const nodeClasses: Record<string, string> = {
-    completed: 'bg-success-soft text-success ring-success-border',
-    failed: 'bg-danger-soft text-danger ring-danger-border',
-    pending: 'bg-warning-soft text-warning ring-warning-border',
-};
 const dotClasses: Record<string, string> = {
     success: 'bg-success',
     danger: 'bg-danger',
     warning: 'bg-warning',
     neutral: 'bg-muted-foreground',
 };
-
-function nodeIcon(status: string): Component {
-    return nodeIcons[status] ?? Ban;
-}
-
-function nodeClass(status: string): string {
-    return nodeClasses[status] ?? 'bg-muted text-muted-foreground ring-border';
-}
 
 function dotClass(status: string): string {
     return dotClasses[attemptStatus(status).variant] ?? dotClasses.neutral;
@@ -349,21 +329,8 @@ const box =
                             <li
                                 v-for="payment in visible"
                                 :key="payment.reference"
-                                class="group/item relative grid grid-cols-[2.125rem_1fr] gap-3 pb-4"
+                                class="pb-4"
                             >
-                                <span
-                                    :class="[
-                                        'relative z-[1] grid size-[2.125rem] place-items-center rounded-full ring-1 ring-inset',
-                                        nodeClass(payment.status),
-                                    ]"
-                                >
-                                    <component
-                                        :is="nodeIcon(payment.status)"
-                                        class="size-3.5"
-                                        aria-hidden="true"
-                                    />
-                                </span>
-
                                 <div class="min-w-0">
                                     <p
                                         class="mt-1.5 mb-1.5 text-[11.5px] font-semibold tracking-wide text-muted-foreground uppercase tabular-nums"
@@ -443,13 +410,14 @@ const box =
                                             >
                                                 <div class="min-w-0">
                                                     <dt :class="label">
-                                                        Merchant
+                                                        Provider
                                                     </dt>
                                                     <dd
                                                         class="mt-0.5 font-medium break-words"
                                                     >
                                                         {{
-                                                            payment.brand ?? '—'
+                                                            payment.provider ??
+                                                            '—'
                                                         }}
                                                     </dd>
                                                 </div>
