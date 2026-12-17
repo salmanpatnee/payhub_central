@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronDown, Search } from '@lucide/vue';
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import CustomerHistorySheet from '@/components/customers/CustomerHistorySheet.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -37,7 +37,8 @@ const props = defineProps<{
 }>();
 
 const list = useCustomerList(props.url);
-const isOpen = ref(false);
+// Open by default, so the list loads when the page opens.
+const isOpen = ref(true);
 const selected = ref<string | null>(null);
 
 const meta = computed(() => list.data.value?.meta ?? null);
@@ -62,6 +63,8 @@ function show(window: CustomerWindow, type: CustomerType): void {
 }
 
 defineExpose({ show });
+
+onMounted(() => list.open());
 
 onBeforeUnmount(() => list.dispose());
 
