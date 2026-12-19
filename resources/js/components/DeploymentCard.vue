@@ -18,11 +18,11 @@ import { cardWarnings } from '@/lib/cardWarnings';
 import { statusBadge, statusNotes } from '@/lib/deploymentStatus';
 import { formatMoney } from '@/lib/formatMoney';
 import { formatPercent } from '@/lib/formatPercent';
-import type { DeploymentCard, PeriodKey } from '@/types';
+import type { DeploymentCard, PeriodChoice } from '@/types';
 
 const props = defineProps<{
     card: DeploymentCard;
-    period: PeriodKey;
+    period: PeriodChoice;
     periodLabel: string;
     emptyLine: string;
 }>();
@@ -30,7 +30,11 @@ const props = defineProps<{
 const badge = computed(() => statusBadge(props.card.state));
 
 // Only a card with a good pull has numbers; a missing value is never shown as zero.
-const stats = computed(() => props.card.periods?.[props.period] ?? null);
+const stats = computed(() =>
+    props.period === 'custom'
+        ? props.card.custom
+        : (props.card.periods?.[props.period] ?? null),
+);
 
 const warnings = computed(() => (stats.value ? cardWarnings(stats.value) : []));
 
@@ -142,7 +146,11 @@ const notes = computed(() =>
             v-if="!stats"
             class="rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground"
         >
-            No data yet
+            {{
+                period === 'custom'
+                    ? 'No live numbers for this range'
+                    : 'No data yet'
+            }}
         </p>
         <template v-else>
             <dl class="grid grid-cols-2 gap-2 xl:grid-cols-4">

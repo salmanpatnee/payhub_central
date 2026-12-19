@@ -84,3 +84,26 @@ export function formatWindowRange(
 
     return `${label(start.at, withYear)} to ${label(last, withYear)}`;
 }
+
+/**
+ * The days a picked range covers, both days included, such as "3 Nov" or "1 Oct to 15 Oct".
+ * Null when either day cannot be read or the end is before the start.
+ */
+export function formatDayRange(from: string, to: string): string | null {
+    const start = parse(from);
+    const end = parse(to);
+
+    if (!start || !end || end.at < start.at) {
+        return null;
+    }
+
+    if (end.at === start.at) {
+        return label(start.at, false);
+    }
+
+    const withYear =
+        new Date(start.at).getUTCFullYear() !==
+        new Date(end.at).getUTCFullYear();
+
+    return `${label(start.at, withYear)} to ${label(end.at, withYear)}`;
+}

@@ -24,9 +24,13 @@ class BuildDeploymentDetail
         'last30Days' => WindowName::Last30Days,
     ];
 
-    public function __construct(private readonly DeploymentStatus $status) {}
+    public function __construct(
+        private readonly DeploymentStatus $status,
+        private readonly FetchRangeSummary $range,
+    ) {}
 
     /**
+     * @param  array{from: string, to: string}|null  $range  A custom day range, fetched live when the deployment is active.
      * @return array{
      *     name: string,
      *     customersHref: string,
@@ -36,9 +40,11 @@ class BuildDeploymentDetail
      *     updatedAt: string|null,
      *     timezone: string|null,
      *     windows: array<string, array<string, mixed>>|null,
+     *     range: array{from: string, to: string}|null,
+     *     custom: array<string, mixed>|null,
      * }
      */
-    public function handle(string $slug): array
+    public function handle(string $slug, ?array $range = null): array
     {
         $pullColumns = [
             'pulls.id', 'pulls.deployment_id', 'pulls.pulled_at', 'pulls.status', 'pulls.timezone', 'pulls.failure_message',
@@ -67,6 +73,9 @@ class BuildDeploymentDetail
             'updatedAt' => $good?->pulled_at->toIso8601String(),
             'timezone' => $good?->timezone,
             'windows' => $good ? $this->windows($good->windows) : null,
+            'range' => $range,
+            // Null means no live numbers for the range (paused, or PayHub did not answer). Never zero.
+            'custom' => $range !== null && $deployment->is_active ? $this->range->handle($deployment->id, $range) : null,
         ];
     }
 

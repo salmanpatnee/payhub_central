@@ -9,6 +9,7 @@ use App\Actions\Deployments\BuildDeploymentList;
 use App\Actions\Deployments\BuildRecentPulls;
 use App\Actions\Deployments\RemoveDeployment;
 use App\Actions\Deployments\UpdateDeployment;
+use App\Http\Requests\DateRangeRequest;
 use App\Http\Requests\StoreDeploymentRequest;
 use App\Http\Requests\UpdateDeploymentRequest;
 use App\Models\Deployment;
@@ -43,10 +44,10 @@ class DeploymentController extends Controller
      * Show one deployment. Found by slug text, not model binding, so the token is never loaded.
      * The pull list is a closure, so the page poll (which asks only for `deployment`) never runs its query.
      */
-    public function show(string $deployment, BuildDeploymentDetail $detail, BuildRecentPulls $recent): Response
+    public function show(string $deployment, DateRangeRequest $request, BuildDeploymentDetail $detail, BuildRecentPulls $recent): Response
     {
         return Inertia::render('deployments/Show', [
-            'deployment' => $detail->handle($deployment),
+            'deployment' => $detail->handle($deployment, $request->range()),
             'pulls' => fn () => $recent->handle($deployment),
         ]);
     }

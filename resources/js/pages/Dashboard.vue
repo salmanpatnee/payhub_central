@@ -1,21 +1,30 @@
 <script setup lang="ts">
 import { Head, Link, usePoll } from '@inertiajs/vue3';
 import { Inbox } from '@lucide/vue';
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import DeploymentCard from '@/components/DeploymentCard.vue';
+import DateRangePicker from '@/components/DateRangePicker.vue';
 import EmptyState from '@/components/EmptyState.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { Button } from '@/components/ui/button';
 import { formatMoney } from '@/lib/formatMoney';
+import { formatDayRange } from '@/lib/formatWindowRange';
 import { dashboard } from '@/routes';
 import { create } from '@/routes/deployments';
-import type { DeploymentCard as DeploymentCardData, PeriodKey } from '@/types';
+import type {
+    DateRange,
+    DeploymentCard as DeploymentCardData,
+    PeriodChoice,
+    PeriodKey,
+} from '@/types';
 
 const props = defineProps<{
     deployments: DeploymentCardData[];
+    // The picked day range, if any. Its numbers are fetched live.
+    range: DateRange | null;
 }>();
 
-const periods: { key: PeriodKey; label: string; empty: string }[] = [
+const basePeriods: { key: PeriodChoice; label: string; empty: string }[] = [
     { key: 'today', label: 'Today', empty: 'No payments today' },
     { key: 'thisMonth', label: 'This month', empty: 'No payments this month' },
     {
@@ -25,11 +34,47 @@ const periods: { key: PeriodKey; label: string; empty: string }[] = [
     },
 ];
 
-// Kept in the page only: all three periods are already in the data, so
-// switching makes no request and a poll does not reset it.
-const period = ref<PeriodKey>('today');
+// The Custom tab only exists while a range is picked.
+const periods = computed(() =>
+    props.range
+        ? [
+              ...basePeriods,
+              {
+                  key: 'custom' as const,
+                  label:
+                      formatDayRange(props.range.from, props.range.to) ??
+                      'Custom',
+                  empty: 'No payments in this range',
+              },
+          ]
+        : basePeriods,
+);
+
+// Kept in the page only: the three saved periods are already in the data, so
+// switching makes no request and a poll does not reset it. A picked range
+// (it lives in the URL) selects Custom, and clearing it goes back to Today.
+const period = ref<PeriodChoice>(props.range ? 'custom' : 'today');
+watch(
+    () => props.range,
+    (range) => {
+        period.value = range ? 'custom' : 'today';
+    },
+);
 const current = computed(
-    () => periods.find((option) => option.key === period.value) ?? periods[0],
+    () =>
+        periods.value.find((option) => option.key === period.value) ??
+        periods.value[0],
+);
+
+function statsFor(card: DeploymentCardData, key: PeriodChoice) {
+    return key === 'custom' ? card.custom : (card.periods?.[key] ?? null);
+}
+
+// Cards with no live numbers for the range are left out of the totals, never counted as zero.
+const missingCount = computed(() =>
+    period.value === 'custom'
+        ? props.deployments.filter((card) => card.custom === null).length
+        : 0,
 );
 
 // Paid money per currency across all deployments. Never adds across currencies.
@@ -38,7 +83,7 @@ const totals = computed(() => {
     let payments = 0;
 
     for (const card of props.deployments) {
-        const stats = card.periods?.[period.value];
+        const stats = statsFor(card, period.value);
 
         if (!stats) {
             continue;
@@ -99,6 +144,8 @@ defineOptions({
             </template>
         </PageHeader>
 
+        <DateRangePicker v-if="deployments.length > 0" :range="range" />
+
         <EmptyState
             v-if="deployments.length === 0"
             :icon="Inbox"
@@ -155,6 +202,18 @@ defineOptions({
                     </div>
                 </div>
             </div>
+
+            <p
+                v-if="missingCount > 0"
+                class="rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground"
+                role="status"
+            >
+                {{ missingCount }}
+                {{ missingCount === 1 ? 'deployment has' : 'deployments have' }}
+                no live numbers for this range (paused or not answering). The
+                totals above leave
+                {{ missingCount === 1 ? 'it' : 'them' }} out.
+            </p>
 
             <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <DeploymentCard

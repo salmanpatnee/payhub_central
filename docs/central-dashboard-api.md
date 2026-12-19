@@ -22,7 +22,7 @@ Accept: application/json
 ```
 
 - HTTPS only.
-- No query parameters in v1.
+- Optional `from` and `to` (`YYYY-MM-DD`, both or neither, read in `timezone`, both days included, `to` not after today, at most 366 days). With them, `windows` holds only one window named `custom` (same fields as any window). A bad range gives `422 {"error":"invalid_range"}`. Without them, the reply has the four windows as before.
 - The token is a 64 character random string. PayHub stores only its SHA 256 hash. Each deployment has its own token.
 - A deployment accepts two tokens at once (`current` and `next`) so a token can be replaced without downtime.
 

@@ -21,6 +21,7 @@ The Vue 3 and Inertia front end. It follows the Laravel Vue starter kit layout, 
 | `lib/flashToast.ts` | Turns the server's `Inertia::flash('toast', ...)` into a `vue-sonner` toast. The place to change toast behaviour |
 | `pages/staff/Index.vue`, `Create.vue`, `Edit.vue`, `components/RemoveStaffDialog.vue` | Staff logins (spec 0013). Your own row shows a "You" badge and no actions. Edit has two forms (details, and set new password) and sets its breadcrumb with `setLayoutProps` |
 | `composables/useNow.ts` | One shared clock (30 second tick) for every relative time |
+| `components/DateRangePicker.vue` | The From / To bar on Home and the Deployment page. Apply visits the same page with `?from=&to=`, so the range lives in the URL. A picked range adds a Custom tab and selects it; Clear removes it. Custom numbers are live, and a deployment with none shows "No live numbers for this range" and is left out of the Home totals |
 | `components/MoneyByCurrency.vue` | One row per currency. Never adds across currencies |
 | `components/DeploymentCard.vue` | The Dashboard card (Sunrise look). The whole card is one link to the deployment page (stretched title link), with an arrow button. Gets one period from the page, so switching makes no request |
 | `components/PageHeader.vue`, `EmptyState.vue`, `StatCard.vue`, `RelativeTime.vue`, `SchedulerBanner.vue` | The shared parts every page uses |

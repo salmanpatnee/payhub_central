@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions\Home;
 
 use App\Actions\Deployments\DeploymentStatus;
+use App\Actions\Deployments\FetchRangeSummary;
 use App\Enums\AmountKind;
 use App\Enums\WindowName;
 use App\Models\Deployment;
@@ -24,9 +25,13 @@ class BuildDeploymentCards
         'last30Days' => WindowName::Last30Days,
     ];
 
-    public function __construct(private readonly DeploymentStatus $status) {}
+    public function __construct(
+        private readonly DeploymentStatus $status,
+        private readonly FetchRangeSummary $range,
+    ) {}
 
     /**
+     * @param  array{from: string, to: string}|null  $range  A custom day range, fetched live for active deployments.
      * @return list<array{
      *     id: int,
      *     name: string,
@@ -43,9 +48,10 @@ class BuildDeploymentCards
      *         completed: object,
      *         pending: object,
      *     }>|null,
+     *     custom: array<string, mixed>|null,
      * }>
      */
-    public function handle(): array
+    public function handle(?array $range = null): array
     {
         $pullColumns = [
             'pulls.id', 'pulls.deployment_id', 'pulls.pulled_at', 'pulls.status', 'pulls.timezone', 'pulls.failure_message',
@@ -65,7 +71,7 @@ class BuildDeploymentCards
             ->orderBy('id')
             ->get();
 
-        return array_values($deployments->map(function (Deployment $deployment): array {
+        return array_values($deployments->map(function (Deployment $deployment) use ($range): array {
             $latest = $deployment->latestPull;
             $good = $deployment->latestGoodPull;
             $state = $this->status->state($deployment, $latest);
@@ -81,6 +87,8 @@ class BuildDeploymentCards
                 'updatedAt' => $good?->pulled_at->toIso8601String(),
                 'timezone' => $good?->timezone,
                 'periods' => $good ? $this->periods($good) : null,
+                // Null means no live numbers for the range (paused, or PayHub did not answer). Never zero.
+                'custom' => $range !== null && $deployment->is_active ? $this->range->handle($deployment->id, $range) : null,
             ];
         })->all());
     }

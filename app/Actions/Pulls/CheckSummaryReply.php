@@ -18,9 +18,11 @@ class CheckSummaryReply
     private const LINK_KEYS = ['total', 'pending', 'completed', 'failed', 'cancelled', 'expired'];
 
     /**
+     * A range reply holds only the `custom` window, so that is the only one checked then.
+     *
      * @param  array<array-key, mixed>  $reply
      */
-    public function passes(array $reply): bool
+    public function passes(array $reply, bool $range = false): bool
     {
         $deployment = $reply['deployment'] ?? null;
         $windows = $reply['windows'] ?? null;
@@ -38,10 +40,16 @@ class CheckSummaryReply
             return false;
         }
 
+        if ($range) {
+            $custom = $windows['custom'] ?? null;
+
+            return is_array($custom) && $this->windowPasses($custom, false);
+        }
+
         foreach (WindowName::cases() as $name) {
             $window = $windows[$name->value] ?? null;
 
-            if (! is_array($window) || ! $this->windowPasses($window, $name)) {
+            if (! is_array($window) || ! $this->windowPasses($window, $name === WindowName::AllTime)) {
                 return false;
             }
         }
@@ -52,12 +60,12 @@ class CheckSummaryReply
     /**
      * @param  array<array-key, mixed>  $window
      */
-    private function windowPasses(array $window, WindowName $name): bool
+    private function windowPasses(array $window, bool $edgesMayBeNull): bool
     {
         foreach (['from', 'to'] as $edge) {
             $value = $window[$edge] ?? null;
 
-            if (! ($name === WindowName::AllTime && $value === null) && ! $this->isText($value, 40)) {
+            if (! ($edgesMayBeNull && $value === null) && ! $this->isText($value, 40)) {
                 return false;
             }
         }

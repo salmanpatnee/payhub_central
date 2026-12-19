@@ -6,6 +6,11 @@ export type Customers = { new: number; existing: number };
 
 export type PeriodKey = 'today' | 'thisMonth' | 'last30Days';
 
+export type PeriodChoice = PeriodKey | 'custom';
+
+// A picked day range (both days included, YYYY-MM-DD). The numbers for it are fetched live.
+export type DateRange = { from: string; to: string };
+
 export type PeriodStats = {
     links: {
         total: number;
@@ -40,6 +45,8 @@ export type DeploymentCard = {
     timezone: string | null;
     // Null when there is no good pull.
     periods: Record<PeriodKey, PeriodStats> | null;
+    // Live numbers for the picked range. Null when there is no range or PayHub did not answer.
+    custom: PeriodStats | null;
 };
 
 export type WindowKey = 'allTime' | 'today' | 'thisMonth' | 'last30Days';
@@ -76,6 +83,10 @@ export type DeploymentDetail = {
     timezone: string | null;
     // Null when there is no good pull.
     windows: Record<WindowKey, WindowDetail> | null;
+    // The picked day range, if any.
+    range: DateRange | null;
+    // Live numbers for the range. Null when there is no range or PayHub did not answer.
+    custom: WindowDetail | null;
 };
 
 // Mirrors the array built by App\Actions\Deployments\BuildRecentPulls.

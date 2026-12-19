@@ -19,7 +19,10 @@ class FetchSummary
 {
     private const SUMMARY_PATH = '/api/central/v1/summary';
 
-    public function handle(string $baseUrl, #[SensitiveParameter] string $token): FetchedSummary
+    /**
+     * @param  array<string, string>  $query  Optional `from` and `to` days for a custom range.
+     */
+    public function handle(string $baseUrl, #[SensitiveParameter] string $token, array $query = []): FetchedSummary
     {
         try {
             $response = Http::withToken($token)
@@ -27,7 +30,7 @@ class FetchSummary
                 ->timeout(10)
                 ->connectTimeout(10)
                 ->withoutRedirecting()
-                ->get($baseUrl.self::SUMMARY_PATH);
+                ->get($baseUrl.self::SUMMARY_PATH, $query);
         } catch (ConnectionException $e) {
             return FetchedSummary::failed($this->isTimeout($e) ? PullFailureKind::Timeout : PullFailureKind::Network);
         }

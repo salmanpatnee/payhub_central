@@ -7,9 +7,10 @@ import {
     usePoll,
 } from '@inertiajs/vue3';
 import { ChevronDown, CircleCheck, ExternalLink } from '@lucide/vue';
-import { computed, ref, watchEffect } from 'vue';
+import { computed, ref, watch, watchEffect } from 'vue';
 import CustomerSplit from '@/components/CustomerSplit.vue';
 import CustomersCard from '@/components/customers/CustomersCard.vue';
+import DateRangePicker from '@/components/DateRangePicker.vue';
 import RelativeTime from '@/components/RelativeTime.vue';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -29,7 +30,7 @@ import {
 import { statusBadge, statusNotes } from '@/lib/deploymentStatus';
 import { formatMoney } from '@/lib/formatMoney';
 import { formatPercent } from '@/lib/formatPercent';
-import { formatWindowRange } from '@/lib/formatWindowRange';
+import { formatDayRange, formatWindowRange } from '@/lib/formatWindowRange';
 import { dashboard } from '@/routes';
 import { index } from '@/routes/deployments';
 import type {
@@ -67,7 +68,32 @@ const statuses: { key: LinkStatus; label: string; bar: string }[] = [
 
 // Kept in the page only: all four windows are already in the data, so
 // switching makes no request and a poll does not reset it.
-const period = ref<WindowKey>('today');
+const period = ref<WindowKey | 'custom'>(
+    props.deployment.range ? 'custom' : 'today',
+);
+
+// A picked range (it lives in the URL) selects Custom, and clearing it goes back to Today.
+watch(
+    () => props.deployment.range,
+    (range) => {
+        period.value = range ? 'custom' : 'today';
+    },
+);
+
+// The Custom tab only exists while a range is picked.
+const tabs = computed<{ key: WindowKey | 'custom'; label: string }[]>(() => {
+    const range = props.deployment.range;
+
+    return range
+        ? [
+              ...columns,
+              {
+                  key: 'custom',
+                  label: formatDayRange(range.from, range.to) ?? 'Custom',
+              },
+          ]
+        : columns;
+});
 
 // The Customers card asks PayHub only when it is opened.
 const customersCard = ref<InstanceType<typeof CustomersCard> | null>(null);
@@ -80,7 +106,9 @@ const customerWindows: Record<WindowKey, CustomerWindow> = {
 };
 
 function showCustomers(type: CustomerType): void {
-    customersCard.value?.show(customerWindows[period.value], type);
+    if (period.value !== 'custom') {
+        customersCard.value?.show(customerWindows[period.value], type);
+    }
 }
 
 const badge = computed(() => statusBadge(props.deployment.state));
@@ -93,10 +121,14 @@ const notes = computed(() =>
     ),
 );
 
-const current = computed(() => props.deployment.windows?.[period.value]);
+const current = computed(() =>
+    period.value === 'custom'
+        ? props.deployment.custom
+        : props.deployment.windows?.[period.value],
+);
 
 const currentLabel = computed(
-    () => columns.find((column) => column.key === period.value)?.label ?? '',
+    () => tabs.value.find((tab) => tab.key === period.value)?.label ?? '',
 );
 
 // A currency is listed when it has paid or pending money in the window.
@@ -219,13 +251,13 @@ const compareLabel =
                     }}</Badge>
                 </div>
                 <div
-                    v-if="deployment.windows && current"
+                    v-if="deployment.windows || deployment.range"
                     role="group"
                     aria-label="Period"
                     class="inline-flex w-full max-w-full gap-0.5 overflow-x-auto rounded-xl border border-border bg-card p-1 shadow-sm sm:w-auto"
                 >
                     <button
-                        v-for="column in columns"
+                        v-for="column in tabs"
                         :key="column.key"
                         type="button"
                         :aria-pressed="period === column.key"
@@ -277,11 +309,17 @@ const compareLabel =
             </p>
         </header>
 
+        <DateRangePicker :range="deployment.range" />
+
         <p
-            v-if="!deployment.windows || !current"
+            v-if="!current"
             class="rounded-xl border border-dashed border-border p-6 text-sm text-muted-foreground"
         >
-            No data yet
+            {{
+                period === 'custom'
+                    ? 'No live numbers for this range'
+                    : 'No data yet'
+            }}
         </p>
 
         <template v-else>
@@ -329,7 +367,7 @@ const compareLabel =
                     <CustomerSplit
                         v-if="current.customers"
                         :customers="current.customers"
-                        interactive
+                        :interactive="period !== 'custom'"
                         @open="showCustomers"
                     />
                     <p class="text-xs text-muted-foreground">
@@ -490,6 +528,7 @@ const compareLabel =
                 </section>
 
                 <section
+                    v-if="deployment.windows"
                     class="space-y-3 rounded-xl border border-border/70 bg-card p-4 shadow-sm"
                     aria-labelledby="compare-title"
                 >
