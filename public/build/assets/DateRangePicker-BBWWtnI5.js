@@ -41,8 +41,8 @@ import {
 import { p as oe, s as se, t as M } from './useForwardExpose-BRQ1xbkl.js';
 import { n as ce, t as N } from './useForwardPropsEmits-DkjsKK2s.js';
 import { s as le } from './shared-DvgdDRCz.js';
-import { t as P } from './Input-CBe5xXB9.js';
-import { A as F, R as I, j as L, k as R } from './app-BYeu8K-I.js';
+import { t as P } from './Input-C13GA-r1.js';
+import { A as F, R as I, j as L, k as R } from './app-2rXINdCJ.js';
 import { i as z, r as B } from './formatRelative-D5ZqLc5-.js';
 var [V, H] = e(`PopoverRoot`),
     U = v({
@@ -871,7 +871,13 @@ var Ae = { class: `space-y-1 text-xs font-medium text-muted-foreground` },
                 r = ke(),
                 a = f(null);
             function o() {
-                l.value >= `2000-01-01` && a.value?.$el?.focus();
+                if (l.value >= `2000-01-01`) {
+                    let e = a.value?.$el;
+                    e?.focus();
+                    try {
+                        e?.showPicker();
+                    } catch {}
+                }
             }
             let l = f(t.range?.from ?? ``),
                 u = f(t.range?.to ?? ``);

@@ -47,7 +47,7 @@ import {
     N as H,
     O as U,
     P as W,
-} from './app-BYeu8K-I.js';
+} from './app-2rXINdCJ.js';
 function G(e) {
     return typeof e == `string` ? `'${e}'` : new ne().serialize(e);
 }
