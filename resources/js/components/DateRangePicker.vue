@@ -16,11 +16,19 @@ const today = todayInputValue();
 
 const toInput = ref<InstanceType<typeof Input> | null>(null);
 
-// Once a full start day is set, move on to the end day. Years under 2000 are
+// Once a full start day is set, move on to the end day and open its calendar. Years under 2000 are
 // skipped so typing "2026" does not jump away after the first digit.
 function startPicked(): void {
     if (from.value >= '2000-01-01') {
-        (toInput.value?.$el as HTMLInputElement | undefined)?.focus();
+        const input = toInput.value?.$el as HTMLInputElement | undefined;
+
+        input?.focus();
+
+        try {
+            input?.showPicker();
+        } catch {
+            // The browser refused to open it: the focused field is enough.
+        }
     }
 }
 
