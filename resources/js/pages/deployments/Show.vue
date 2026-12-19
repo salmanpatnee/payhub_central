@@ -98,7 +98,8 @@ const tabs = computed<{ key: WindowKey | 'custom'; label: string }[]>(() => {
 // The Customers card asks PayHub only when it is opened.
 const customersCard = ref<InstanceType<typeof CustomersCard> | null>(null);
 
-const customerWindows: Record<WindowKey, CustomerWindow> = {
+const customerWindows: Record<WindowKey | 'custom', CustomerWindow> = {
+    custom: 'custom',
     today: 'today',
     thisMonth: 'this_month',
     last30Days: 'last_30_days',
@@ -106,9 +107,7 @@ const customerWindows: Record<WindowKey, CustomerWindow> = {
 };
 
 function showCustomers(type: CustomerType): void {
-    if (period.value !== 'custom') {
-        customersCard.value?.show(customerWindows[period.value], type);
-    }
+    customersCard.value?.show(customerWindows[period.value], type);
 }
 
 const badge = computed(() => statusBadge(props.deployment.state));
@@ -367,7 +366,7 @@ const compareLabel =
                     <CustomerSplit
                         v-if="current.customers"
                         :customers="current.customers"
-                        :interactive="period !== 'custom'"
+                        interactive
                         @open="showCustomers"
                     />
                     <p class="text-xs text-muted-foreground">
@@ -688,7 +687,11 @@ const compareLabel =
             </div>
         </template>
 
-        <CustomersCard ref="customersCard" :url="deployment.customersHref" />
+        <CustomersCard
+            ref="customersCard"
+            :url="deployment.customersHref"
+            :range="deployment.range"
+        />
 
         <Collapsible
             as="section"

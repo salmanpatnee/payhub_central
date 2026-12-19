@@ -7,7 +7,9 @@ export type CustomerWindow =
     | 'today'
     | 'this_month'
     | 'last_30_days'
-    | 'all_time';
+    | 'all_time'
+    // A picked day range (from and to are sent instead of a window name).
+    | 'custom';
 
 export type CustomerType = 'all' | 'new' | 'existing';
 

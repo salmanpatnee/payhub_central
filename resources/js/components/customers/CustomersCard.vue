@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronDown, Search } from '@lucide/vue';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import CustomerHistorySheet from '@/components/customers/CustomerHistorySheet.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -29,14 +29,43 @@ import {
 } from '@/lib/customerLabels';
 import { formatMoney } from '@/lib/formatMoney';
 import { formatDateTime } from '@/lib/formatRelative';
-import type { CustomerType, CustomerWindow } from '@/types';
+import { formatDayRange } from '@/lib/formatWindowRange';
+import type { CustomerType, CustomerWindow, DateRange } from '@/types';
 
 const props = defineProps<{
     // Path of the list. History is this path plus /history.
     url: string;
+    // The page's picked day range. It adds a Custom window to the buttons.
+    range: DateRange | null;
 }>();
 
-const list = useCustomerList(props.url);
+const list = useCustomerList(props.url, undefined, () => props.range);
+
+const windows = computed(() =>
+    props.range
+        ? [
+              ...windowOptions,
+              {
+                  key: 'custom' as const,
+                  label:
+                      formatDayRange(props.range.from, props.range.to) ??
+                      'Custom',
+              },
+          ]
+        : windowOptions,
+);
+
+// A picked range selects Custom, and clearing it goes back to Today.
+watch(
+    () => props.range,
+    (range) => {
+        if (range) {
+            list.setWindow('custom');
+        } else if (list.window.value === 'custom') {
+            list.setWindow('today');
+        }
+    },
+);
 // Open by default, so the list loads when the page opens.
 const isOpen = ref(true);
 const selected = ref<string | null>(null);
@@ -116,7 +145,7 @@ const staleBar =
                 <div class="flex flex-wrap items-center gap-3">
                     <div role="group" aria-label="Window" :class="group">
                         <button
-                            v-for="option in windowOptions"
+                            v-for="option in windows"
                             :key="option.key"
                             type="button"
                             :aria-pressed="list.window.value === option.key"
