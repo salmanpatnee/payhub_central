@@ -28,10 +28,10 @@ import {
     n as w,
     r as T,
     t as E,
-} from './formatWindowRange-D2JflGqP.js';
+} from './DateRangePicker-6bvoheN1.js';
 import { t as D } from './createLucideIcon-CkBIJ9Jv.js';
 import { t as O } from './inbox-BRE-Yt-e.js';
-import { d as k, s as A, w as j } from './app-CCJH0x34.js';
+import { d as k, s as A, w as j } from './app-BYeu8K-I.js';
 import { a as M } from './formatRelative-D5ZqLc5-.js';
 import {
     a as N,
@@ -685,7 +685,7 @@ var G = { class: `flex items-center gap-3` },
                               {
                                   key: `custom`,
                                   label:
-                                      E(b.range.from, b.range.to) ?? `Custom`,
+                                      w(b.range.from, b.range.to) ?? `Custom`,
                                   empty: `No payments in this range`,
                               },
                           ]
@@ -791,7 +791,7 @@ var G = { class: `flex items-center gap-3` },
                                 o.deployments.length > 0
                                     ? (y(),
                                       r(
-                                          w,
+                                          E,
                                           { key: 0, range: o.range },
                                           null,
                                           8,

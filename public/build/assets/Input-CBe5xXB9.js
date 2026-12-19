@@ -9,7 +9,7 @@ import {
     tn as s,
     vr as c,
 } from './wayfinder-CkT5m4Ms.js';
-import { S as l } from './app-CCJH0x34.js';
+import { S as l } from './app-BYeu8K-I.js';
 var u = r({
     __name: `Input`,
     props: {

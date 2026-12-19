@@ -46,9 +46,9 @@ import {
     n as ce,
     r as le,
     t as ue,
-} from './formatWindowRange-D2JflGqP.js';
+} from './DateRangePicker-6bvoheN1.js';
 import { t as de } from './createLucideIcon-CkBIJ9Jv.js';
-import { t as fe } from './Input-DGF92r6q.js';
+import { t as fe } from './Input-CBe5xXB9.js';
 import {
     D as pe,
     E as me,
@@ -59,7 +59,7 @@ import {
     m as ye,
     p as be,
     w as xe,
-} from './app-CCJH0x34.js';
+} from './app-BYeu8K-I.js';
 import { a as R, n as z } from './formatRelative-D5ZqLc5-.js';
 import {
     a as B,
@@ -3335,7 +3335,7 @@ var Gt = { id: `customers-title`, class: `m-0` },
                               ...a,
                               {
                                   key: `custom`,
-                                  label: ue(e.from, e.to) ?? `Custom`,
+                                  label: ce(e.from, e.to) ?? `Custom`,
                               },
                           ]
                         : a;
@@ -3581,7 +3581,7 @@ var Gt = { id: `customers-title`, class: `m-0` },
                                     128,
                                 )),
                             ]),
-                            T(ce, { range: e.deployment.range }, null, 8, [
+                            T(ue, { range: e.deployment.range }, null, 8, [
                                 `range`,
                             ]),
                             x.value
