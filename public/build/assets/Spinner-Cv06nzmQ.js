@@ -6,7 +6,7 @@ import {
     tn as i,
     vr as a,
 } from './wayfinder-CkT5m4Ms.js';
-import { T as o } from './app-2rXINdCJ.js';
+import { T as o } from './app-CFodRobh.js';
 var s = t({
     __name: `Spinner`,
     props: { class: { type: [Boolean, null, String, Object, Array] } },

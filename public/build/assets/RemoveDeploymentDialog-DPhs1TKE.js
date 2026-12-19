@@ -15,7 +15,7 @@ import {
     tn as p,
     xr as m,
 } from './wayfinder-CkT5m4Ms.js';
-import { t as h } from './Spinner-DHSBmduK.js';
+import { t as h } from './Spinner-Cv06nzmQ.js';
 import {
     a as g,
     i as _,
