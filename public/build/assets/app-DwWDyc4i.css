@@ -937,10 +937,6 @@
         width: calc(var(--spacing) * 12);
         height: calc(var(--spacing) * 12);
     }
-    .size-\[2\.125rem\] {
-        width: 2.125rem;
-        height: 2.125rem;
-    }
     .size-\[9px\] {
         width: 9px;
         height: 9px;
@@ -1092,6 +1088,9 @@
     }
     .w-24 {
         width: calc(var(--spacing) * 24);
+    }
+    .w-40 {
+        width: calc(var(--spacing) * 40);
     }
     .w-64 {
         width: calc(var(--spacing) * 64);
@@ -1306,9 +1305,6 @@
     }
     .grid-cols-\[0_1fr\] {
         grid-template-columns: 0 1fr;
-    }
-    .grid-cols-\[2\.125rem_1fr\] {
-        grid-template-columns: 2.125rem 1fr;
     }
     .grid-cols-\[auto_1fr_1fr\] {
         grid-template-columns: auto 1fr 1fr;

@@ -3,14 +3,15 @@ const __vite__mapDeps = (
     m = __vite__mapDeps,
     d = m.f ||
         (m.f = [
-            'assets/Dashboard-D6hPnVfp.js',
+            'assets/Dashboard-DyJuUXxz.js',
             'assets/wayfinder-CkT5m4Ms.js',
-            'assets/formatPercent-u_v9yygN.js',
+            'assets/formatWindowRange-D2JflGqP.js',
             'assets/Presence-bpsgShXE.js',
             'assets/useForwardExpose-BRQ1xbkl.js',
             'assets/Teleport-BcDoOCht.js',
             'assets/useForwardPropsEmits-DkjsKK2s.js',
             'assets/shared-DvgdDRCz.js',
+            'assets/Input-DGF92r6q.js',
             'assets/formatRelative-D5ZqLc5-.js',
             'assets/createLucideIcon-CkBIJ9Jv.js',
             'assets/inbox-BRE-Yt-e.js',
@@ -19,34 +20,33 @@ const __vite__mapDeps = (
             'assets/deploymentStatus-DAZueO0e.js',
             'assets/EmptyState-BnSisYvS.js',
             'assets/PageHeader-CjPYCPzI.js',
-            'assets/ConfirmPassword-BA00_OEE.js',
+            'assets/ConfirmPassword-VP1A-JHv.js',
             'assets/Label-BxdUhLkD.js',
-            'assets/PasswordInput-Dr8BFi-v.js',
-            'assets/Input-C_ojoEGf.js',
+            'assets/PasswordInput-CWspMxQ0.js',
             'assets/InputError-Ci-3ueyE.js',
-            'assets/Spinner-BwWt_Elw.js',
-            'assets/Login-BcUqIHSj.js',
-            'assets/Checkbox-CHN4fN89.js',
+            'assets/Spinner-BLyK6rSf.js',
+            'assets/Login-B65_fqP7.js',
+            'assets/Checkbox-DoPKMiAq.js',
             'assets/check-C4_s3SWr.js',
-            'assets/TwoFactorChallenge-GtSjhkyX.js',
-            'assets/login-C6HyB41W.js',
-            'assets/VerifyEmail-DwpWc8OF.js',
-            'assets/Create-BFJRr8p0.js',
+            'assets/TwoFactorChallenge-C_7eCszo.js',
+            'assets/login-QVFdlmSS.js',
+            'assets/VerifyEmail-L0zvRrpE.js',
+            'assets/Create-CNkotq3f.js',
             'assets/DeploymentController-B3oZ2Z9A.js',
-            'assets/Edit-BLMULYZl.js',
-            'assets/RemoveDeploymentDialog-BpWFN5Gb.js',
+            'assets/Edit-DDCPW7JZ.js',
+            'assets/RemoveDeploymentDialog-DXdWrVHo.js',
             'assets/dialog-p_7GHbwD.js',
             'assets/x-C3jHgHd2.js',
-            'assets/Index--q7GL3bs.js',
+            'assets/Index-B1GTHJPK.js',
             'assets/trash-DVE9sS21.js',
             'assets/TableCaption-DB8rAnfK.js',
-            'assets/Show-ILP9nzA6.js',
-            'assets/Profile-DdRnkoPU.js',
-            'assets/Security-BYCjEFf3.js',
-            'assets/Create-C8bG4xdk.js',
+            'assets/Show-DyRrBGeU.js',
+            'assets/Profile-CblvxA76.js',
+            'assets/Security-CdcqsQCx.js',
+            'assets/Create--p8PxsSV.js',
             'assets/StaffController-Cx7FF5hV.js',
-            'assets/Edit-D82IiM2q.js',
-            'assets/Index-DoMjvqkQ.js',
+            'assets/Edit-CmeiRGSR.js',
+            'assets/Index-CWTaiqru.js',
         ]),
 ) => i.map((i) => d[i]);
 import { a as e, i as t, n, t as r } from './Presence-bpsgShXE.js';
@@ -10207,97 +10207,97 @@ var Ol = `PayHub Central`;
         let n = Object.assign({
                 './pages/Dashboard.vue': () =>
                     Tt(
-                        () => import(`./Dashboard-D6hPnVfp.js`),
+                        () => import(`./Dashboard-DyJuUXxz.js`),
                         __vite__mapDeps([
                             0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
-                            15,
+                            15, 16,
                         ]),
                     ),
                 './pages/auth/ConfirmPassword.vue': () =>
                     Tt(
-                        () => import(`./ConfirmPassword-BA00_OEE.js`),
-                        __vite__mapDeps([16, 1, 17, 4, 7, 18, 9, 19, 20, 21]),
+                        () => import(`./ConfirmPassword-VP1A-JHv.js`),
+                        __vite__mapDeps([17, 1, 18, 4, 7, 19, 10, 8, 20, 21]),
                     ),
                 './pages/auth/Login.vue': () =>
                     Tt(
-                        () => import(`./Login-BcUqIHSj.js`),
+                        () => import(`./Login-B65_fqP7.js`),
                         __vite__mapDeps([
-                            22, 1, 23, 3, 4, 6, 24, 9, 7, 17, 18, 19, 20, 21,
+                            22, 1, 23, 3, 4, 6, 24, 10, 7, 18, 19, 8, 20, 21,
                         ]),
                     ),
                 './pages/auth/TwoFactorChallenge.vue': () =>
                     Tt(
-                        () => import(`./TwoFactorChallenge-GtSjhkyX.js`),
-                        __vite__mapDeps([25, 1, 19, 20, 26, 6, 7]),
+                        () => import(`./TwoFactorChallenge-C_7eCszo.js`),
+                        __vite__mapDeps([25, 1, 8, 20, 26, 6, 7]),
                     ),
                 './pages/auth/VerifyEmail.vue': () =>
                     Tt(
-                        () => import(`./VerifyEmail-DwpWc8OF.js`),
+                        () => import(`./VerifyEmail-L0zvRrpE.js`),
                         __vite__mapDeps([27, 1, 21]),
                     ),
                 './pages/deployments/Create.vue': () =>
                     Tt(
-                        () => import(`./Create-BFJRr8p0.js`),
+                        () => import(`./Create-CNkotq3f.js`),
                         __vite__mapDeps([
-                            28, 1, 23, 3, 4, 6, 24, 9, 7, 17, 18, 19, 15, 20,
+                            28, 1, 23, 3, 4, 6, 24, 10, 7, 18, 19, 8, 16, 20,
                             21, 29,
                         ]),
                     ),
                 './pages/deployments/Edit.vue': () =>
                     Tt(
-                        () => import(`./Edit-BLMULYZl.js`),
+                        () => import(`./Edit-DDCPW7JZ.js`),
                         __vite__mapDeps([
-                            30, 1, 17, 4, 7, 18, 9, 19, 15, 20, 21, 29, 31, 32,
+                            30, 1, 18, 4, 7, 19, 10, 8, 16, 20, 21, 29, 31, 32,
                             6, 33, 3, 5,
                         ]),
                     ),
                 './pages/deployments/Index.vue': () =>
                     Tt(
-                        () => import(`./Index--q7GL3bs.js`),
+                        () => import(`./Index-B1GTHJPK.js`),
                         __vite__mapDeps([
-                            34, 1, 9, 10, 35, 11, 7, 36, 13, 14, 15, 21, 31, 32,
-                            6, 33, 3, 4, 5,
+                            34, 1, 10, 11, 35, 12, 7, 36, 14, 15, 16, 21, 31,
+                            32, 6, 33, 3, 4, 5,
                         ]),
                     ),
                 './pages/deployments/Show.vue': () =>
                     Tt(
-                        () => import(`./Show-ILP9nzA6.js`),
+                        () => import(`./Show-DyRrBGeU.js`),
                         __vite__mapDeps([
-                            37, 3, 1, 4, 6, 2, 5, 7, 8, 9, 19, 11, 36, 13,
+                            37, 3, 1, 4, 6, 2, 5, 7, 8, 9, 10, 12, 36, 14,
                         ]),
                     ),
                 './pages/settings/Profile.vue': () =>
                     Tt(
-                        () => import(`./Profile-DdRnkoPU.js`),
-                        __vite__mapDeps([38, 1, 17, 4, 7, 19, 20]),
+                        () => import(`./Profile-CblvxA76.js`),
+                        __vite__mapDeps([38, 1, 18, 4, 7, 8, 20]),
                     ),
                 './pages/settings/Security.vue': () =>
                     Tt(
-                        () => import(`./Security-BYCjEFf3.js`),
+                        () => import(`./Security-CdcqsQCx.js`),
                         __vite__mapDeps([
-                            39, 1, 17, 4, 7, 9, 24, 18, 19, 12, 20, 21, 26, 6,
+                            39, 1, 18, 4, 7, 10, 24, 19, 8, 13, 20, 21, 26, 6,
                             32, 33, 3, 5,
                         ]),
                     ),
                 './pages/staff/Create.vue': () =>
                     Tt(
-                        () => import(`./Create-C8bG4xdk.js`),
+                        () => import(`./Create--p8PxsSV.js`),
                         __vite__mapDeps([
-                            40, 1, 17, 4, 7, 18, 9, 19, 15, 20, 21, 41,
+                            40, 1, 18, 4, 7, 19, 10, 8, 16, 20, 21, 41,
                         ]),
                     ),
                 './pages/staff/Edit.vue': () =>
                     Tt(
-                        () => import(`./Edit-D82IiM2q.js`),
+                        () => import(`./Edit-CmeiRGSR.js`),
                         __vite__mapDeps([
-                            42, 1, 17, 4, 7, 18, 9, 19, 15, 20, 21, 41,
+                            42, 1, 18, 4, 7, 19, 10, 8, 16, 20, 21, 41,
                         ]),
                     ),
                 './pages/staff/Index.vue': () =>
                     Tt(
-                        () => import(`./Index-DoMjvqkQ.js`),
+                        () => import(`./Index-CWTaiqru.js`),
                         __vite__mapDeps([
-                            43, 1, 35, 9, 8, 11, 7, 36, 14, 15, 21, 32, 6, 33,
+                            43, 1, 35, 10, 9, 12, 7, 36, 15, 16, 21, 32, 6, 33,
                             3, 4, 5,
                         ]),
                     ),

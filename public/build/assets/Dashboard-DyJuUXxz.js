@@ -8,38 +8,45 @@ import {
     gt as o,
     hr as s,
     it as c,
-    mt as l,
-    ot as u,
-    p as d,
-    pt as f,
-    q as p,
-    r as m,
-    rt as h,
-    sn as g,
-    st as _,
-    tn as v,
-    vr as y,
-    xr as b,
+    kn as l,
+    mt as u,
+    ot as d,
+    p as f,
+    pt as p,
+    q as m,
+    r as h,
+    rt as g,
+    sn as _,
+    st as v,
+    tn as y,
+    vr as b,
+    xr as x,
 } from './wayfinder-CkT5m4Ms.js';
-import { n as x, r as S, t as C } from './formatPercent-u_v9yygN.js';
-import { t as w } from './createLucideIcon-CkBIJ9Jv.js';
-import { t as T } from './inbox-BRE-Yt-e.js';
-import { d as E, s as D, w as ee } from './app-BrdL2qyl.js';
-import { a as O } from './formatRelative-D5ZqLc5-.js';
 import {
-    a as k,
-    i as A,
-    n as j,
-    o as M,
-    r as N,
-    s as P,
-    t as F,
+    a as S,
+    i as C,
+    n as w,
+    r as T,
+    t as E,
+} from './formatWindowRange-D2JflGqP.js';
+import { t as D } from './createLucideIcon-CkBIJ9Jv.js';
+import { t as O } from './inbox-BRE-Yt-e.js';
+import { d as k, s as A, w as j } from './app-CCJH0x34.js';
+import { a as M } from './formatRelative-D5ZqLc5-.js';
+import {
+    a as N,
+    i as P,
+    n as ee,
+    o as te,
+    r as F,
+    s as I,
+    t as L,
 } from './TableRow-BmD8ouLp.js';
-import { t as I } from './Card-De7WUv9d.js';
-import { n as L, t as R } from './deploymentStatus-DAZueO0e.js';
-import { t as z } from './EmptyState-BnSisYvS.js';
-import { t as B } from './PageHeader-CjPYCPzI.js';
-var V = w({
+import { t as R } from './Card-De7WUv9d.js';
+import { n as z, t as B } from './deploymentStatus-DAZueO0e.js';
+import { t as V } from './EmptyState-BnSisYvS.js';
+import { t as H } from './PageHeader-CjPYCPzI.js';
+var U = D({
     name: `arrow-right`,
     size: 24,
     node: [
@@ -47,60 +54,64 @@ var V = w({
         [`path`, { d: `m12 5 7 7-7 7`, key: `xquz4c` }],
     ],
 });
-function H({ links: e }) {
+function W({ links: e }) {
     let t = [];
     return (
         e.failed >= 3 &&
             e.failed >= e.total * 0.05 &&
-            t.push(`${C(e.failed, e.total)} of links failed`),
+            t.push(`${T(e.failed, e.total)} of links failed`),
         e.expired >= 3 &&
             e.expired >= e.pending * 0.25 &&
             t.push(`${e.expired} of ${e.pending} pending links expired`),
         t
     );
 }
-var U = { class: `flex items-center gap-3` },
-    W = { class: `min-w-0 flex-1` },
-    G = { class: `text-lg font-semibold tracking-tight break-words` },
-    K = {
+var G = { class: `flex items-center gap-3` },
+    K = { class: `min-w-0 flex-1` },
+    q = { class: `text-lg font-semibold tracking-tight break-words` },
+    J = {
         class: `grid size-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-brand group-hover:text-white`,
         'aria-hidden': `true`,
     },
-    q = {
+    Y = {
         key: 0,
         class: `rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground`,
     },
-    J = { class: `grid grid-cols-2 gap-2 xl:grid-cols-4` },
-    Y = {
+    X = { class: `grid grid-cols-2 gap-2 xl:grid-cols-4` },
+    Z = {
         class: `text-2xl leading-tight font-bold tracking-tight tabular-nums`,
     },
-    X = {
+    Q = {
         class: `text-[11px] font-semibold tracking-widest uppercase opacity-85`,
     },
-    te = { key: 0, class: `text-xs opacity-85` },
-    Z = {
+    ne = { key: 0, class: `text-xs opacity-85` },
+    re = {
         key: 1,
         class: `rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground`,
     },
-    Q = { key: 2, class: `overflow-hidden rounded-xl border border-border` },
-    ne = {
+    ie = { key: 2, class: `overflow-hidden rounded-xl border border-border` },
+    ae = {
         class: `rounded-md bg-muted px-2 py-0.5 text-xs font-bold tracking-wider`,
     },
-    re = { key: 2, class: `space-y-2 text-xs text-muted-foreground` },
-    ie = {
+    oe = { key: 2, class: `space-y-2 text-xs text-muted-foreground` },
+    se = {
         key: 0,
         class: `flex flex-wrap items-center justify-between gap-x-4`,
     },
-    ae = { key: 1, class: `flex flex-wrap gap-2` },
-    oe = o({
+    ce = { key: 1, class: `flex flex-wrap gap-2` },
+    le = o({
         __name: `DeploymentCard`,
         props: { card: {}, period: {}, periodLabel: {}, emptyLine: {} },
         setup(t) {
             let n = t,
-                i = h(() => R(n.card.state)),
-                a = h(() => n.card.periods?.[n.period] ?? null),
-                o = h(() => (a.value ? H(a.value) : [])),
-                m = h(() =>
+                i = g(() => B(n.card.state)),
+                a = g(() =>
+                    n.period === `custom`
+                        ? n.card.custom
+                        : (n.card.periods?.[n.period] ?? null),
+                ),
+                o = g(() => (a.value ? W(a.value) : [])),
+                l = g(() =>
                     a.value
                         ? [
                               ...new Set([
@@ -118,15 +129,15 @@ var U = { class: `flex items-center gap-3` },
                               )
                               .map((e) => ({
                                   code: e.code,
-                                  paid: O(e.paidCents, e.code),
-                                  pending: O(e.pendingCents, e.code),
+                                  paid: M(e.paidCents, e.code),
+                                  pending: M(e.pendingCents, e.code),
                               }))
                               .sort((e, t) =>
                                   e.paid.code.localeCompare(t.paid.code),
                               )
                         : [],
                 ),
-                w = h(() => {
+                h = g(() => {
                     if (!a.value) return [];
                     let { links: e } = a.value;
                     return [
@@ -139,7 +150,7 @@ var U = { class: `flex items-center gap-3` },
                         {
                             label: `Completed`,
                             value: e.completed,
-                            hint: `${C(e.completed, e.total)} of links`,
+                            hint: `${T(e.completed, e.total)} of links`,
                             tone: `bg-success-soft text-success`,
                         },
                         {
@@ -154,37 +165,37 @@ var U = { class: `flex items-center gap-3` },
                         {
                             label: `Failed`,
                             value: e.failed,
-                            hint: `${C(e.failed, e.total)} of links`,
+                            hint: `${T(e.failed, e.total)} of links`,
                             tone: `bg-danger-soft text-danger`,
                         },
                     ];
                 }),
-                T = h(() => {
+                w = g(() => {
                     let e = a.value?.paidCount ?? 0;
                     return `${e} ${e === 1 ? `payment` : `payments`}`;
                 }),
-                E = h(() => L(n.card.state, n.card.reason, a.value !== null));
-            return (n, h) => (
-                v(),
+                E = g(() => z(n.card.state, n.card.reason, a.value !== null));
+            return (n, g) => (
+                y(),
                 r(
-                    s(I),
+                    s(R),
                     {
                         class: `group relative gap-3.5 rounded-2xl border-border/70 p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0`,
                     },
                     {
                         default: e(() => [
-                            c(`div`, U, [
-                                c(`div`, W, [
-                                    c(`h2`, G, [
-                                        l(
-                                            s(d),
+                            c(`div`, G, [
+                                c(`div`, K, [
+                                    c(`h2`, q, [
+                                        u(
+                                            s(f),
                                             {
                                                 href: t.card.href,
                                                 class: `rounded-sm after:absolute after:inset-0 after:z-10 after:rounded-2xl after:content-[''] focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none`,
                                             },
                                             {
                                                 default: e(() => [
-                                                    f(b(t.card.name), 1),
+                                                    p(x(t.card.name), 1),
                                                 ]),
                                                 _: 1,
                                             },
@@ -192,7 +203,7 @@ var U = { class: `flex items-center gap-3` },
                                             [`href`],
                                         ),
                                     ]),
-                                    (h[0] ||= c(
+                                    (g[0] ||= c(
                                         `p`,
                                         {
                                             class: `text-xs text-muted-foreground`,
@@ -202,46 +213,46 @@ var U = { class: `flex items-center gap-3` },
                                     )),
                                 ]),
                                 i.value
-                                    ? (v(),
+                                    ? (y(),
                                       r(
-                                          s(P),
+                                          s(I),
                                           { key: 0, variant: i.value.variant },
                                           {
                                               default: e(() => [
-                                                  f(b(i.value.label), 1),
+                                                  p(x(i.value.label), 1),
                                               ]),
                                               _: 1,
                                           },
                                           8,
                                           [`variant`],
                                       ))
-                                    : u(``, !0),
-                                c(`span`, K, [
-                                    l(s(V), {
+                                    : d(``, !0),
+                                c(`span`, J, [
+                                    u(s(U), {
                                         class: `size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none`,
                                     }),
                                 ]),
                             ]),
                             a.value
-                                ? (v(),
-                                  _(
-                                      p,
+                                ? (y(),
+                                  v(
+                                      m,
                                       { key: 1 },
                                       [
-                                          c(`dl`, J, [
-                                              (v(!0),
-                                              _(
-                                                  p,
+                                          c(`dl`, X, [
+                                              (y(!0),
+                                              v(
+                                                  m,
                                                   null,
-                                                  g(
-                                                      w.value,
+                                                  _(
+                                                      h.value,
                                                       (e) => (
-                                                          v(),
-                                                          _(
+                                                          y(),
+                                                          v(
                                                               `div`,
                                                               {
                                                                   key: e.label,
-                                                                  class: y([
+                                                                  class: b([
                                                                       `rounded-xl px-3 py-2.5`,
                                                                       e.tone,
                                                                   ]),
@@ -249,31 +260,31 @@ var U = { class: `flex items-center gap-3` },
                                                               [
                                                                   c(
                                                                       `dd`,
-                                                                      Y,
-                                                                      b(
+                                                                      Z,
+                                                                      x(
                                                                           e.value,
                                                                       ),
                                                                       1,
                                                                   ),
                                                                   c(
                                                                       `dt`,
-                                                                      X,
-                                                                      b(
+                                                                      Q,
+                                                                      x(
                                                                           e.label,
                                                                       ),
                                                                       1,
                                                                   ),
                                                                   e.hint
-                                                                      ? (v(),
-                                                                        _(
+                                                                      ? (y(),
+                                                                        v(
                                                                             `p`,
-                                                                            te,
-                                                                            b(
+                                                                            ne,
+                                                                            x(
                                                                                 e.hint,
                                                                             ),
                                                                             1,
                                                                         ))
-                                                                      : u(
+                                                                      : d(
                                                                             ``,
                                                                             !0,
                                                                         ),
@@ -286,7 +297,7 @@ var U = { class: `flex items-center gap-3` },
                                               )),
                                           ]),
                                           a.value.customers
-                                              ? (v(),
+                                              ? (y(),
                                                 r(
                                                     S,
                                                     {
@@ -298,29 +309,29 @@ var U = { class: `flex items-center gap-3` },
                                                     8,
                                                     [`customers`],
                                                 ))
-                                              : u(``, !0),
-                                          m.value.length === 0
-                                              ? (v(),
-                                                _(`p`, Z, b(t.emptyLine), 1))
-                                              : (v(),
-                                                _(`div`, Q, [
-                                                    l(s(M), null, {
+                                              : d(``, !0),
+                                          l.value.length === 0
+                                              ? (y(),
+                                                v(`p`, re, x(t.emptyLine), 1))
+                                              : (y(),
+                                                v(`div`, ie, [
+                                                    u(s(te), null, {
                                                         default: e(() => [
-                                                            l(s(j), null, {
+                                                            u(s(ee), null, {
                                                                 default: e(
                                                                     () => [
-                                                                        l(
+                                                                        u(
                                                                             s(
-                                                                                F,
+                                                                                L,
                                                                             ),
                                                                             null,
                                                                             {
                                                                                 default:
                                                                                     e(
                                                                                         () => [
-                                                                                            l(
+                                                                                            u(
                                                                                                 s(
-                                                                                                    N,
+                                                                                                    F,
                                                                                                 ),
                                                                                                 {
                                                                                                     class: `pl-4`,
@@ -329,8 +340,8 @@ var U = { class: `flex items-center gap-3` },
                                                                                                     default:
                                                                                                         e(
                                                                                                             () => [
-                                                                                                                f(
-                                                                                                                    b(
+                                                                                                                p(
+                                                                                                                    x(
                                                                                                                         t.periodLabel,
                                                                                                                     ),
                                                                                                                     1,
@@ -340,9 +351,9 @@ var U = { class: `flex items-center gap-3` },
                                                                                                     _: 1,
                                                                                                 },
                                                                                             ),
-                                                                                            l(
+                                                                                            u(
                                                                                                 s(
-                                                                                                    N,
+                                                                                                    F,
                                                                                                 ),
                                                                                                 {
                                                                                                     class: `text-right`,
@@ -351,9 +362,9 @@ var U = { class: `flex items-center gap-3` },
                                                                                                     default:
                                                                                                         e(
                                                                                                             () => [
-                                                                                                                ...(h[1] ||=
+                                                                                                                ...(g[1] ||=
                                                                                                                     [
-                                                                                                                        f(
+                                                                                                                        p(
                                                                                                                             `Paid`,
                                                                                                                             -1,
                                                                                                                         ),
@@ -363,9 +374,9 @@ var U = { class: `flex items-center gap-3` },
                                                                                                     _: 1,
                                                                                                 },
                                                                                             ),
-                                                                                            l(
+                                                                                            u(
                                                                                                 s(
-                                                                                                    N,
+                                                                                                    F,
                                                                                                 ),
                                                                                                 {
                                                                                                     class: `pr-4 text-right`,
@@ -374,9 +385,9 @@ var U = { class: `flex items-center gap-3` },
                                                                                                     default:
                                                                                                         e(
                                                                                                             () => [
-                                                                                                                ...(h[2] ||=
+                                                                                                                ...(g[2] ||=
                                                                                                                     [
-                                                                                                                        f(
+                                                                                                                        p(
                                                                                                                             ` Pending `,
                                                                                                                             -1,
                                                                                                                         ),
@@ -395,22 +406,22 @@ var U = { class: `flex items-center gap-3` },
                                                                 ),
                                                                 _: 1,
                                                             }),
-                                                            l(s(k), null, {
+                                                            u(s(N), null, {
                                                                 default: e(
                                                                     () => [
-                                                                        (v(!0),
-                                                                        _(
-                                                                            p,
+                                                                        (y(!0),
+                                                                        v(
+                                                                            m,
                                                                             null,
-                                                                            g(
-                                                                                m.value,
+                                                                            _(
+                                                                                l.value,
                                                                                 (
                                                                                     t,
                                                                                 ) => (
-                                                                                    v(),
+                                                                                    y(),
                                                                                     r(
                                                                                         s(
-                                                                                            F,
+                                                                                            L,
                                                                                         ),
                                                                                         {
                                                                                             key: t.code,
@@ -419,9 +430,9 @@ var U = { class: `flex items-center gap-3` },
                                                                                             default:
                                                                                                 e(
                                                                                                     () => [
-                                                                                                        l(
+                                                                                                        u(
                                                                                                             s(
-                                                                                                                A,
+                                                                                                                P,
                                                                                                             ),
                                                                                                             {
                                                                                                                 class: `pl-4`,
@@ -432,8 +443,8 @@ var U = { class: `flex items-center gap-3` },
                                                                                                                         () => [
                                                                                                                             c(
                                                                                                                                 `span`,
-                                                                                                                                ne,
-                                                                                                                                b(
+                                                                                                                                ae,
+                                                                                                                                x(
                                                                                                                                     t
                                                                                                                                         .paid
                                                                                                                                         .code,
@@ -446,9 +457,9 @@ var U = { class: `flex items-center gap-3` },
                                                                                                             },
                                                                                                             1024,
                                                                                                         ),
-                                                                                                        l(
+                                                                                                        u(
                                                                                                             s(
-                                                                                                                A,
+                                                                                                                P,
                                                                                                             ),
                                                                                                             {
                                                                                                                 class: `text-right text-sm font-medium tabular-nums`,
@@ -457,8 +468,8 @@ var U = { class: `flex items-center gap-3` },
                                                                                                                 default:
                                                                                                                     e(
                                                                                                                         () => [
-                                                                                                                            f(
-                                                                                                                                b(
+                                                                                                                            p(
+                                                                                                                                x(
                                                                                                                                     t
                                                                                                                                         .paid
                                                                                                                                         .amount,
@@ -471,9 +482,9 @@ var U = { class: `flex items-center gap-3` },
                                                                                                             },
                                                                                                             1024,
                                                                                                         ),
-                                                                                                        l(
+                                                                                                        u(
                                                                                                             s(
-                                                                                                                A,
+                                                                                                                P,
                                                                                                             ),
                                                                                                             {
                                                                                                                 class: `pr-4 text-right text-sm tabular-nums`,
@@ -482,8 +493,8 @@ var U = { class: `flex items-center gap-3` },
                                                                                                                 default:
                                                                                                                     e(
                                                                                                                         () => [
-                                                                                                                            f(
-                                                                                                                                b(
+                                                                                                                            p(
+                                                                                                                                x(
                                                                                                                                     t
                                                                                                                                         .pending
                                                                                                                                         .amount,
@@ -517,20 +528,30 @@ var U = { class: `flex items-center gap-3` },
                                       ],
                                       64,
                                   ))
-                                : (v(), _(`p`, q, ` No data yet `)),
+                                : (y(),
+                                  v(
+                                      `p`,
+                                      Y,
+                                      x(
+                                          t.period === `custom`
+                                              ? `No live numbers for this range`
+                                              : `No data yet`,
+                                      ),
+                                      1,
+                                  )),
                             t.card.updatedAt || o.value.length || E.value.length
-                                ? (v(),
-                                  _(`div`, re, [
+                                ? (y(),
+                                  v(`div`, oe, [
                                       t.card.updatedAt
-                                          ? (v(),
-                                            _(`div`, ie, [
+                                          ? (y(),
+                                            v(`div`, se, [
                                                 c(`p`, null, [
-                                                    (h[3] ||= f(
+                                                    (g[3] ||= p(
                                                         ` Last updated `,
                                                         -1,
                                                     )),
-                                                    l(
-                                                        x,
+                                                    u(
+                                                        C,
                                                         {
                                                             at: t.card
                                                                 .updatedAt,
@@ -542,34 +563,34 @@ var U = { class: `flex items-center gap-3` },
                                                         [`at`, `timezone`],
                                                     ),
                                                 ]),
-                                                c(`p`, null, b(T.value), 1),
+                                                c(`p`, null, x(w.value), 1),
                                             ]))
-                                          : u(``, !0),
+                                          : d(``, !0),
                                       o.value.length
-                                          ? (v(),
-                                            _(`ul`, ae, [
-                                                (v(!0),
-                                                _(
-                                                    p,
+                                          ? (y(),
+                                            v(`ul`, ce, [
+                                                (y(!0),
+                                                v(
+                                                    m,
                                                     null,
-                                                    g(
+                                                    _(
                                                         o.value,
                                                         (e) => (
-                                                            v(),
-                                                            _(
+                                                            y(),
+                                                            v(
                                                                 `li`,
                                                                 {
                                                                     key: e,
                                                                     class: `inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 font-medium text-warning ring-1 ring-warning-border ring-inset`,
                                                                 },
                                                                 [
-                                                                    l(s(ee), {
+                                                                    u(s(j), {
                                                                         class: `size-3`,
                                                                         'aria-hidden': `true`,
                                                                     }),
-                                                                    f(
+                                                                    p(
                                                                         ` ` +
-                                                                            b(
+                                                                            x(
                                                                                 e,
                                                                             ),
                                                                         1,
@@ -581,22 +602,22 @@ var U = { class: `flex items-center gap-3` },
                                                     128,
                                                 )),
                                             ]))
-                                          : u(``, !0),
-                                      (v(!0),
-                                      _(
-                                          p,
+                                          : d(``, !0),
+                                      (y(!0),
+                                      v(
+                                          m,
                                           null,
-                                          g(
+                                          _(
                                               E.value,
                                               (e) => (
-                                                  v(),
-                                                  _(`p`, { key: e }, b(e), 1)
+                                                  y(),
+                                                  v(`p`, { key: e }, x(e), 1)
                                               ),
                                           ),
                                           128,
                                       )),
                                   ]))
-                                : u(``, !0),
+                                : d(``, !0),
                         ]),
                         _: 1,
                     },
@@ -604,38 +625,43 @@ var U = { class: `flex items-center gap-3` },
             );
         },
     }),
-    se = { class: `mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6` },
-    ce = {
+    ue = { class: `mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6` },
+    de = {
         role: `group`,
         'aria-label': `Period`,
         class: `inline-flex w-full gap-0.5 rounded-xl border border-border bg-card p-1 shadow-sm sm:w-auto`,
     },
-    le = [`aria-pressed`, `onClick`],
-    ue = {
+    fe = [`aria-pressed`, `onClick`],
+    pe = {
         class: `grid grid-cols-1 gap-3.5 sm:grid-cols-[repeat(auto-fit,minmax(14rem,1fr))]`,
     },
-    de = {
-        class: `grid size-10 shrink-0 place-items-center rounded-xl bg-info-soft text-xs font-bold text-info`,
-    },
-    fe = { class: `min-w-0` },
-    pe = {
-        class: `text-2xl leading-tight font-bold tracking-tight tabular-nums`,
-    },
     $ = {
-        class: `flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 shadow-sm`,
+        class: `grid size-10 shrink-0 place-items-center rounded-xl bg-info-soft text-xs font-bold text-info`,
     },
     me = { class: `min-w-0` },
     he = {
         class: `text-2xl leading-tight font-bold tracking-tight tabular-nums`,
     },
-    ge = { class: `grid grid-cols-1 gap-4 lg:grid-cols-2` },
-    _e = o({
-        layout: { breadcrumbs: [{ title: `Dashboard`, href: E() }] },
+    ge = {
+        class: `flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 shadow-sm`,
+    },
+    _e = { class: `min-w-0` },
+    ve = {
+        class: `text-2xl leading-tight font-bold tracking-tight tabular-nums`,
+    },
+    ye = {
+        key: 0,
+        class: `rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground`,
+        role: `status`,
+    },
+    be = { class: `grid grid-cols-1 gap-4 lg:grid-cols-2` },
+    xe = o({
+        layout: { breadcrumbs: [{ title: `Dashboard`, href: k() }] },
         __name: `Dashboard`,
-        props: { deployments: {} },
+        props: { deployments: {}, range: {} },
         setup(o) {
-            let u = o,
-                y = [
+            let b = o,
+                S = [
                     {
                         key: `today`,
                         label: `Today`,
@@ -652,13 +678,42 @@ var U = { class: `flex items-center gap-3` },
                         empty: `No payments in the last 30 days`,
                     },
                 ],
-                x = n(`today`),
-                S = h(() => y.find((e) => e.key === x.value) ?? y[0]),
-                C = h(() => {
+                C = g(() =>
+                    b.range
+                        ? [
+                              ...S,
+                              {
+                                  key: `custom`,
+                                  label:
+                                      E(b.range.from, b.range.to) ?? `Custom`,
+                                  empty: `No payments in this range`,
+                              },
+                          ]
+                        : S,
+                ),
+                T = n(b.range ? `custom` : `today`);
+            l(
+                () => b.range,
+                (e) => {
+                    T.value = e ? `custom` : `today`;
+                },
+            );
+            let D = g(
+                () => C.value.find((e) => e.key === T.value) ?? C.value[0],
+            );
+            function k(e, t) {
+                return t === `custom` ? e.custom : (e.periods?.[t] ?? null);
+            }
+            let j = g(() =>
+                    T.value === `custom`
+                        ? b.deployments.filter((e) => e.custom === null).length
+                        : 0,
+                ),
+                N = g(() => {
                     let e = {},
                         t = 0;
-                    for (let n of u.deployments) {
-                        let r = n.periods?.[x.value];
+                    for (let n of b.deployments) {
+                        let r = k(n, T.value);
                         if (r) {
                             t += r.paidCount;
                             for (let [t, n] of Object.entries(r.completed))
@@ -668,58 +723,62 @@ var U = { class: `flex items-center gap-3` },
                     return {
                         payments: t,
                         paid: Object.entries(e)
-                            .map(([e, t]) => O(t, e))
+                            .map(([e, t]) => M(t, e))
                             .sort((e, t) => e.code.localeCompare(t.code)),
                     };
                 });
             return (
                 t(6e4, { only: [`deployments`] }),
                 (t, n) => (
-                    v(),
-                    _(
-                        p,
+                    y(),
+                    v(
+                        m,
                         null,
                         [
-                            l(s(a), { title: `Dashboard` }),
-                            c(`div`, se, [
-                                l(
-                                    B,
+                            u(s(a), { title: `Dashboard` }),
+                            c(`div`, ue, [
+                                u(
+                                    H,
                                     { title: `Dashboard` },
                                     i({ _: 2 }, [
                                         o.deployments.length > 0
                                             ? {
                                                   name: `actions`,
                                                   fn: e(() => [
-                                                      c(`div`, ce, [
-                                                          (v(),
-                                                          _(
-                                                              p,
+                                                      c(`div`, de, [
+                                                          (y(!0),
+                                                          v(
+                                                              m,
                                                               null,
-                                                              g(y, (e) =>
-                                                                  c(
-                                                                      `button`,
-                                                                      {
-                                                                          key: e.key,
-                                                                          type: `button`,
-                                                                          'aria-pressed':
-                                                                              x.value ===
-                                                                              e.key,
-                                                                          class: `flex-1 rounded-lg px-4 py-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:bg-linear-to-br aria-pressed:from-brand-from aria-pressed:to-brand-to aria-pressed:text-white aria-pressed:shadow-sm sm:flex-none`,
-                                                                          onClick:
-                                                                              (
-                                                                                  t,
-                                                                              ) =>
-                                                                                  (x.value =
-                                                                                      e.key),
-                                                                      },
-                                                                      b(
-                                                                          e.label,
-                                                                      ),
-                                                                      9,
-                                                                      le,
+                                                              _(
+                                                                  C.value,
+                                                                  (e) => (
+                                                                      y(),
+                                                                      v(
+                                                                          `button`,
+                                                                          {
+                                                                              key: e.key,
+                                                                              type: `button`,
+                                                                              'aria-pressed':
+                                                                                  T.value ===
+                                                                                  e.key,
+                                                                              class: `flex-1 rounded-lg px-4 py-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none aria-pressed:bg-linear-to-br aria-pressed:from-brand-from aria-pressed:to-brand-to aria-pressed:text-white aria-pressed:shadow-sm sm:flex-none`,
+                                                                              onClick:
+                                                                                  (
+                                                                                      t,
+                                                                                  ) =>
+                                                                                      (T.value =
+                                                                                          e.key),
+                                                                          },
+                                                                          x(
+                                                                              e.label,
+                                                                          ),
+                                                                          9,
+                                                                          fe,
+                                                                      )
                                                                   ),
                                                               ),
-                                                              64,
+                                                              128,
                                                           )),
                                                       ]),
                                                   ]),
@@ -729,28 +788,38 @@ var U = { class: `flex items-center gap-3` },
                                     ]),
                                     1024,
                                 ),
-                                o.deployments.length === 0
-                                    ? (v(),
+                                o.deployments.length > 0
+                                    ? (y(),
                                       r(
-                                          z,
+                                          w,
+                                          { key: 0, range: o.range },
+                                          null,
+                                          8,
+                                          [`range`],
+                                      ))
+                                    : d(``, !0),
+                                o.deployments.length === 0
+                                    ? (y(),
+                                      r(
+                                          V,
                                           {
-                                              key: 0,
-                                              icon: s(T),
+                                              key: 1,
+                                              icon: s(O),
                                               title: `No deployments yet`,
                                               description: `Once a PayHub deployment is added, its payment numbers will show up here.`,
                                           },
                                           {
                                               actions: e(() => [
-                                                  l(
-                                                      s(m),
+                                                  u(
+                                                      s(h),
                                                       { 'as-child': `` },
                                                       {
                                                           default: e(() => [
-                                                              l(
-                                                                  s(d),
+                                                              u(
+                                                                  s(f),
                                                                   {
                                                                       href: s(
-                                                                          D,
+                                                                          A,
                                                                       )(),
                                                                   },
                                                                   {
@@ -759,7 +828,7 @@ var U = { class: `flex items-center gap-3` },
                                                                               () => [
                                                                                   ...(n[0] ||=
                                                                                       [
-                                                                                          f(
+                                                                                          p(
                                                                                               `Add deployment`,
                                                                                               -1,
                                                                                           ),
@@ -781,21 +850,21 @@ var U = { class: `flex items-center gap-3` },
                                           8,
                                           [`icon`],
                                       ))
-                                    : (v(),
-                                      _(
-                                          p,
-                                          { key: 1 },
+                                    : (y(),
+                                      v(
+                                          m,
+                                          { key: 2 },
                                           [
-                                              c(`div`, ue, [
-                                                  (v(!0),
-                                                  _(
-                                                      p,
+                                              c(`div`, pe, [
+                                                  (y(!0),
+                                                  v(
+                                                      m,
                                                       null,
-                                                      g(
-                                                          C.value.paid,
+                                                      _(
+                                                          N.value.paid,
                                                           (e) => (
-                                                              v(),
-                                                              _(
+                                                              y(),
+                                                              v(
                                                                   `div`,
                                                                   {
                                                                       key: e.code,
@@ -804,15 +873,15 @@ var U = { class: `flex items-center gap-3` },
                                                                   [
                                                                       c(
                                                                           `span`,
-                                                                          de,
-                                                                          b(
+                                                                          $,
+                                                                          x(
                                                                               e.code,
                                                                           ),
                                                                           1,
                                                                       ),
                                                                       c(
                                                                           `div`,
-                                                                          fe,
+                                                                          me,
                                                                           [
                                                                               (n[1] ||=
                                                                                   c(
@@ -825,8 +894,8 @@ var U = { class: `flex items-center gap-3` },
                                                                                   )),
                                                                               c(
                                                                                   `p`,
-                                                                                  pe,
-                                                                                  b(
+                                                                                  he,
+                                                                                  x(
                                                                                       e.amount,
                                                                                   ),
                                                                                   1,
@@ -839,7 +908,7 @@ var U = { class: `flex items-center gap-3` },
                                                       ),
                                                       128,
                                                   )),
-                                                  c(`div`, $, [
+                                                  c(`div`, ge, [
                                                       (n[3] ||= c(
                                                           `span`,
                                                           {
@@ -848,7 +917,7 @@ var U = { class: `flex items-center gap-3` },
                                                           ` # `,
                                                           -1,
                                                       )),
-                                                      c(`div`, me, [
+                                                      c(`div`, _e, [
                                                           (n[2] ||= c(
                                                               `p`,
                                                               {
@@ -859,9 +928,9 @@ var U = { class: `flex items-center gap-3` },
                                                           )),
                                                           c(
                                                               `p`,
-                                                              he,
-                                                              b(
-                                                                  C.value
+                                                              ve,
+                                                              x(
+                                                                  N.value
                                                                       .payments,
                                                               ),
                                                               1,
@@ -869,27 +938,49 @@ var U = { class: `flex items-center gap-3` },
                                                       ]),
                                                   ]),
                                               ]),
-                                              c(`div`, ge, [
-                                                  (v(!0),
-                                                  _(
-                                                      p,
+                                              j.value > 0
+                                                  ? (y(),
+                                                    v(
+                                                        `p`,
+                                                        ye,
+                                                        x(j.value) +
+                                                            ` ` +
+                                                            x(
+                                                                j.value === 1
+                                                                    ? `deployment has`
+                                                                    : `deployments have`,
+                                                            ) +
+                                                            ` no live numbers for this range (paused or not answering). The totals above leave ` +
+                                                            x(
+                                                                j.value === 1
+                                                                    ? `it`
+                                                                    : `them`,
+                                                            ) +
+                                                            ` out. `,
+                                                        1,
+                                                    ))
+                                                  : d(``, !0),
+                                              c(`div`, be, [
+                                                  (y(!0),
+                                                  v(
+                                                      m,
                                                       null,
-                                                      g(
+                                                      _(
                                                           o.deployments,
                                                           (e) => (
-                                                              v(),
+                                                              y(),
                                                               r(
-                                                                  oe,
+                                                                  le,
                                                                   {
                                                                       key: e.id,
                                                                       card: e,
-                                                                      period: x.value,
+                                                                      period: T.value,
                                                                       'period-label':
-                                                                          S
+                                                                          D
                                                                               .value
                                                                               .label,
                                                                       'empty-line':
-                                                                          S
+                                                                          D
                                                                               .value
                                                                               .empty,
                                                                   },
@@ -926,4 +1017,4 @@ var U = { class: `flex items-center gap-3` },
             );
         },
     });
-export { _e as default };
+export { xe as default };
