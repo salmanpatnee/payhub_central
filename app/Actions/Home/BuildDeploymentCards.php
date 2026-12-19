@@ -79,8 +79,8 @@ class BuildDeploymentCards
             return [
                 'id' => $deployment->id,
                 'name' => $deployment->name,
-                // The slug leaves PHP only here, as a ready made path (spec 0009).
-                'href' => route('deployments.show', $deployment->slug, false),
+                // The slug leaves PHP only here, as a ready made path, carrying the picked range as ?from=&to= (spec 0009).
+                'href' => route('deployments.show', ['deployment' => $deployment->slug] + ($range ?? []), false),
                 'domain' => $this->status->domain($deployment->base_url),
                 'state' => $state,
                 'reason' => $this->status->reason($state, $latest),
