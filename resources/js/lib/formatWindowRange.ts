@@ -107,3 +107,14 @@ export function formatDayRange(from: string, to: string): string | null {
 
     return `${label(start.at, withYear)} to ${label(end.at, withYear)}`;
 }
+
+/**
+ * Today's day as `YYYY-MM-DD` on this device, for the `max` of a date input.
+ */
+export function todayInputValue(): string {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+
+    return `${now.getFullYear()}-${month}-${day}`;
+}

@@ -3,6 +3,7 @@ import { router, usePage } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { todayInputValue } from '@/lib/formatWindowRange';
 import type { DateRange } from '@/types';
 
 const props = defineProps<{
@@ -10,6 +11,18 @@ const props = defineProps<{
 }>();
 
 const page = usePage();
+
+const today = todayInputValue();
+
+const toInput = ref<InstanceType<typeof Input> | null>(null);
+
+// Once a full start day is set, move on to the end day. Years under 2000 are
+// skipped so typing "2026" does not jump away after the first digit.
+function startPicked(): void {
+    if (from.value >= '2000-01-01') {
+        (toInput.value?.$el as HTMLInputElement | undefined)?.focus();
+    }
+}
 
 const from = ref(props.range?.from ?? '');
 const to = ref(props.range?.to ?? '');
@@ -52,11 +65,26 @@ function clear(): void {
     >
         <label class="space-y-1 text-xs font-medium text-muted-foreground">
             From
-            <Input v-model="from" type="date" required class="w-40 bg-card" />
+            <Input
+                v-model="from"
+                type="date"
+                required
+                :max="to || today"
+                @change="startPicked"
+                class="w-40 bg-card"
+            />
         </label>
         <label class="space-y-1 text-xs font-medium text-muted-foreground">
             To
-            <Input v-model="to" type="date" required class="w-40 bg-card" />
+            <Input
+                ref="toInput"
+                v-model="to"
+                type="date"
+                required
+                :min="from || undefined"
+                :max="today"
+                class="w-40 bg-card"
+            />
         </label>
         <Button type="submit" :disabled="!from || !to">Apply</Button>
         <Button v-if="range" type="button" variant="outline" @click="clear">
