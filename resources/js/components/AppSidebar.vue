@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { LayoutGrid, List, Users } from '@lucide/vue';
+import { LayoutGrid, List, Palette, Users } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -14,6 +14,7 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
+import { index as brandsIndex } from '@/routes/brands';
 import { index } from '@/routes/deployments';
 import { index as staffIndex } from '@/routes/staff';
 import type { NavItem } from '@/types';
@@ -28,6 +29,11 @@ const mainNavItems: NavItem[] = [
         title: 'Deployments',
         href: index(),
         icon: List,
+    },
+    {
+        title: 'Brands',
+        href: brandsIndex(),
+        icon: Palette,
     },
     {
         title: 'Staff',

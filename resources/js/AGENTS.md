@@ -18,6 +18,8 @@ The Vue 3 and Inertia front end. It follows the Laravel Vue starter kit layout, 
 | `pages/deployments/Show.vue` | The Deployment page, Focus view: period switch, three summary cards, link outcomes, an all periods table, then a collapsible Recent pulls table (closed by default, from the lazy `pulls` prop, spec 0010). The breadcrumb is set with `setLayoutProps` so a rename shows after a poll (spec 0009) |
 | `pages/deployments/Index.vue`, `Create.vue`, `Edit.vue`, `components/RemoveDeploymentDialog.vue` | The Deployments list (status plus Edit, Pause or Resume, Remove per row), the add form, the edit form and the remove dialog (specs 0011, 0012) |
 | `components/customers/CustomersCard.vue`, `CustomerHistorySheet.vue` | The Customers card on the Deployment page (open by default, so it asks PayHub when the page opens, and again when the new / existing chip is clicked) and the history drawer. It takes the page's `range` prop and adds a Custom window button (`useCustomerList` sends `from` and `to` instead of `window`). Logic lives in `composables/useCustomerRequest.ts`, `useCustomerList.ts`, `useCustomerHistory.ts` and `lib/customerApi.ts` (one call to our server, 429 waits `retryAfter` then retries once), so it is unit tested without a DOM. Labels in `lib/customerLabels.ts` |
+| `pages/brands/Index.vue`, `Create.vue`, `Edit.vue`, `components/BrandForm.vue`, `ArchiveBrandDialog.vue` | Brands (spec 0014). The list shows 15 brands a page with a name search, and hides the Website column below `md` so Edit and Archive stay visible at 375 px. Archive asks first, Restore does not. `BrandForm` is shared by add and edit (colors as text plus a swatch, optional logo) and has a Preview button |
+| `components/BrandPaymentPreview.vue`, `PaymentLayout.vue` | A trimmed copy of PayHub's client payment page, built from the unsaved form values (the chosen logo is a browser object URL, revoked on change). The amount comes from `formatMoney(9999, 'usd')`. A half typed color falls back to slate |
 | `lib/flashToast.ts` | Turns the server's `Inertia::flash('toast', ...)` into a `vue-sonner` toast. The place to change toast behaviour |
 | `pages/staff/Index.vue`, `Create.vue`, `Edit.vue`, `components/RemoveStaffDialog.vue` | Staff logins (spec 0013). Your own row shows a "You" badge and no actions. Edit has two forms (details, and set new password) and sets its breadcrumb with `setLayoutProps` |
 | `composables/useNow.ts` | One shared clock (30 second tick) for every relative time |
@@ -58,6 +60,7 @@ npm run build        # also regenerates the Wayfinder routes
 - The Inertia `Form` keeps page state after a PATCH or PUT, so `setLayoutProps` breadcrumbs from the old page stay (a stale name). Pass `:options="{ preserveState: 'errors' }"` to the form; `Form` has no `preserve-state` prop, and an unknown attribute falls through to the HTML `<form>`.
 - Customer data is never kept: it lives in refs only, history opens by POST with the email in the body, and the Customers card paths come from the page's `customersHref` (Wayfinder routes are not used, so no build is needed). On `unavailable` or `rate_limited` the last good data stays and shows a stale bar. `formatDateTime` in `lib/formatRelative.ts` is the compact time for tables.
 - `lib/formatRelative.ts` also holds `formatDate` (the "Date added" text). Use it, not an inline `Intl.DateTimeFormat`.
+- `PaymentLayout.vue` and `BrandPaymentPreview.vue` keep PayHub's slate and white colours on purpose: they show what a client sees, so the "no hard coded colours" rule does not apply to them. Everywhere else it still does.
 - The kit's own focus rings are full strength orange. Do not weaken them back to `ring-ring/50`.
 
 ## Related specs
@@ -67,5 +70,6 @@ npm run build        # also regenerates the Wayfinder routes
 - [0009 Deployment page](../../docs/specs/0009-deployment-page/index.md)
 - [0010 Recent pull history](../../docs/specs/0010-recent-pull-history.md)
 - [0013 Manage staff logins](../../docs/specs/0013-manage-staff-logins.md)
+- [0014 Central owned brands](../../docs/specs/0014-central-owned-brands/index.md)
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

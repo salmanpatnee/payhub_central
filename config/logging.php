@@ -52,6 +52,15 @@ return [
 
     'channels' => [
 
+        // One line per call to the brands API: result, deployment slug, ip, timing. Never the token.
+        'brands_audit' => [
+            'driver' => 'daily',
+            'path' => storage_path('logs/brands-audit.log'),
+            'level' => 'info',
+            'days' => 14,
+            'replace_placeholders' => true,
+        ],
+
         'stack' => [
             'driver' => 'stack',
             'channels' => explode(',', (string) env('LOG_STACK', 'single')),
