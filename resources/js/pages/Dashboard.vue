@@ -70,6 +70,21 @@ function statsFor(card: DeploymentCardData, key: PeriodChoice) {
     return key === 'custom' ? card.custom : (card.periods?.[key] ?? null);
 }
 
+// Most links first for the chosen period. Cards with no numbers go last,
+// never counted as zero. Ties keep the server's name order (sort is stable).
+const sortedDeployments = computed(() =>
+    [...props.deployments].sort((a, b) => {
+        const linksA = statsFor(a, period.value)?.links.total ?? null;
+        const linksB = statsFor(b, period.value)?.links.total ?? null;
+
+        if (linksA === null || linksB === null) {
+            return (linksA === null ? 1 : 0) - (linksB === null ? 1 : 0);
+        }
+
+        return linksB - linksA;
+    }),
+);
+
 // Cards with no live numbers for the range are left out of the totals, never counted as zero.
 const missingCount = computed(() =>
     period.value === 'custom'
@@ -217,7 +232,7 @@ defineOptions({
 
             <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <DeploymentCard
-                    v-for="card in deployments"
+                    v-for="card in sortedDeployments"
                     :key="card.id"
                     :card="card"
                     :period="period"
