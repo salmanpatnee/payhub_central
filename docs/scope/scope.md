@@ -35,6 +35,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 12 | Edit, pause and remove deployments | Slice 3 | done |
 | 13 | Manage staff logins | Slice 3 | done |
 | 14 | Deployments list page | Slice 3 | done |
+| 15 | Central owned brands | Slice 4 | in-progress |
 
 ## Foundations
 
@@ -229,6 +230,22 @@ A Deployments page in the sidebar lists every deployment in a table with its sta
 - [x] Verify it: `/check verify deployments list page`
 - [x] Test it: `/test deployments list page`
 Spec [0012](../specs/0012-deployments-list-page/index.md) - code in `app/Actions/Deployments/BuildDeploymentList.php`, `resources/js/pages/deployments/Index.vue`, `resources/js/components/RemoveDeploymentDialog.vue`
+
+## Slice 4: Brands in Central
+
+### 15. Central owned brands
+Brands (name, logo, colors, website) move out of every PayHub and into Central. Staff manage one shared list in Central with a payment page preview, archive instead of delete. Each PayHub pulls the list every 5 minutes with its existing token and keeps a saved copy. A one time import copies the brands that already exist in each PayHub. The PayHub changes are a handoff list in the spec.
+**Done when:** staff can add, edit, archive and restore a brand in Central, a deployment token fetches the full list from `/api/payhub/v1/brands`, logos are served by a public route, and `brands:import` copies a deployment's existing brands without overwriting any.
+- [x] Design it (spec): `/architect central owned brands`
+- [ ] Build it: `/develop central owned brands`
+  - [ ] Thin thread: migration, model, Brands list page and sidebar item (AC-1)
+  - [ ] Add a brand, then the API thin thread with the token match (AC-2, AC-6)
+  - [ ] Logos and the public logo route (AC-2, AC-8)
+  - [ ] Edit, archive and restore, then the payment page preview (AC-3, AC-4, AC-5)
+  - [ ] Harden the API, the import command, the contract doc and the phone and keyboard pass (AC-7, AC-9, AC-10, AC-11)
+- [ ] Verify it: `/check verify central owned brands`
+- [ ] Test it: `/test central owned brands`
+Spec [0014](../specs/0014-central-owned-brands/index.md)
 
 ## Deferred
 
