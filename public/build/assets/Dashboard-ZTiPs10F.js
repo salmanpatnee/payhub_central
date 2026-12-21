@@ -28,10 +28,10 @@ import {
     n as w,
     r as T,
     t as E,
-} from './DateRangePicker-CstuVMU5.js';
+} from './DateRangePicker-CjNxfYzh.js';
 import { t as D } from './createLucideIcon-CkBIJ9Jv.js';
 import { t as O } from './inbox-BRE-Yt-e.js';
-import { d as k, s as A, w as j } from './app-CFodRobh.js';
+import { d as k, s as A, w as j } from './app-CHKogh-B.js';
 import { a as M } from './formatRelative-D5ZqLc5-.js';
 import {
     a as N,
@@ -705,11 +705,20 @@ var G = { class: `flex items-center gap-3` },
                 return t === `custom` ? e.custom : (e.periods?.[t] ?? null);
             }
             let j = g(() =>
+                    [...b.deployments].sort((e, t) => {
+                        let n = k(e, T.value)?.links.total ?? null,
+                            r = k(t, T.value)?.links.total ?? null;
+                        return n === null || r === null
+                            ? (n === null) - +(r === null)
+                            : r - n;
+                    }),
+                ),
+                N = g(() =>
                     T.value === `custom`
                         ? b.deployments.filter((e) => e.custom === null).length
                         : 0,
                 ),
-                N = g(() => {
+                P = g(() => {
                     let e = {},
                         t = 0;
                     for (let n of b.deployments) {
@@ -861,7 +870,7 @@ var G = { class: `flex items-center gap-3` },
                                                       m,
                                                       null,
                                                       _(
-                                                          N.value.paid,
+                                                          P.value.paid,
                                                           (e) => (
                                                               y(),
                                                               v(
@@ -930,7 +939,7 @@ var G = { class: `flex items-center gap-3` },
                                                               `p`,
                                                               ve,
                                                               x(
-                                                                  N.value
+                                                                  P.value
                                                                       .payments,
                                                               ),
                                                               1,
@@ -938,21 +947,21 @@ var G = { class: `flex items-center gap-3` },
                                                       ]),
                                                   ]),
                                               ]),
-                                              j.value > 0
+                                              N.value > 0
                                                   ? (y(),
                                                     v(
                                                         `p`,
                                                         ye,
-                                                        x(j.value) +
+                                                        x(N.value) +
                                                             ` ` +
                                                             x(
-                                                                j.value === 1
+                                                                N.value === 1
                                                                     ? `deployment has`
                                                                     : `deployments have`,
                                                             ) +
                                                             ` no live numbers for this range (paused or not answering). The totals above leave ` +
                                                             x(
-                                                                j.value === 1
+                                                                N.value === 1
                                                                     ? `it`
                                                                     : `them`,
                                                             ) +
@@ -966,7 +975,7 @@ var G = { class: `flex items-center gap-3` },
                                                       m,
                                                       null,
                                                       _(
-                                                          o.deployments,
+                                                          j.value,
                                                           (e) => (
                                                               y(),
                                                               r(
