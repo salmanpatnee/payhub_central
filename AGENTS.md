@@ -38,6 +38,7 @@ npm run check                     # Front end lint and format (vp check, --fix v
 npm run types:check               # vue-tsc
 npm test                          # Front end unit tests (vp test)
 php artisan pulls:run {key}       # Pull one deployment's summary by hand (spec 0006)
+php artisan brands:import {key}   # One time copy of a PayHub's existing brands into Central (spec 0014)
 php artisan db:seed               # Create the first admin (see database/seeders/DatabaseSeeder.php). Its password is `password`, so change it after any production seed
 ```
 
@@ -52,6 +53,8 @@ Stored in `docs/specs/`. Scope in `docs/scope/scope.md`.
 - Layout follows the starter kit's Laravel layout. Add feature folders only where files cluster.
 - Money is whole cents (integers), never floats. Never add different currencies together.
 - Tokens are encrypted, hidden from serialization, never sent to the browser, never logged, and never passed to a job (pass the deployment id).
+- A picked date range is fetched live from PayHub (cached 60 seconds) and never saved. If it cannot be fetched, say so; never show zero or another window's numbers.
+- Brands (spec 0014) are the one thing Central owns and serves. Staff manage them in Central, and each PayHub pulls `GET /api/payhub/v1/brands` with the same token Central holds for it (contract `docs/central-brands-api.md`). Brands are archived, never deleted. Accepted exception to the token rule: the plain token also sits in each PayHub's `CENTRAL_BRANDS_TOKEN`, and a token change in Central stops brand sync until that value is updated.
 - Any non 200 reply from PayHub means "unavailable": keep the last good reply and mark it stale. Never show zero.
 - Login is invite only: no sign up, no forgot password, no self service delete account, and users cannot edit their own login email. Only an admin (feature 13) creates or changes logins. Every logged in user is an admin.
 - Light only, no dark mode. Money and time are formatted only by the helpers in `resources/js/lib`.

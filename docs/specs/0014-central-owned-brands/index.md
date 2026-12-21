@@ -1,7 +1,7 @@
 # 0014. Central owned brands
 
 **Date**: 2026-12-21
-**Status**: Proposed
+**Status**: Accepted
 
 ## Summary
 
