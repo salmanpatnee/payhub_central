@@ -10,8 +10,8 @@ import {
     st as c,
     tn as l,
 } from './wayfinder-CkT5m4Ms.js';
-import { n as u, t as d } from './BrandForm-CIEfnuVH.js';
-import { f, h as p, p as m } from './app-Dm5_cUp3.js';
+import { n as u, t as d } from './BrandForm-FpDbM8Ef.js';
+import { f, h as p, p as m } from './app-Dj6f1_l0.js';
 import { t as h } from './PageHeader-CjPYCPzI.js';
 var g = { class: `mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6` },
     _ = n({

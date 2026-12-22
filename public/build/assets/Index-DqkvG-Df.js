@@ -24,7 +24,7 @@ import {
 } from './wayfinder-CkT5m4Ms.js';
 import { t as S } from './createLucideIcon-CkBIJ9Jv.js';
 import { t as C } from './pencil-gx26Viai.js';
-import { t as w } from './Input-pFCYUc4I.js';
+import { t as w } from './Input-DRNIlpOB.js';
 import {
     A as T,
     d as E,
@@ -32,7 +32,7 @@ import {
     h as O,
     p as k,
     u as A,
-} from './app-Dm5_cUp3.js';
+} from './app-Dj6f1_l0.js';
 import {
     a as j,
     i as M,
@@ -45,53 +45,25 @@ import {
 import { t as R } from './TableCaption-DB8rAnfK.js';
 import { t as z } from './EmptyState-BnSisYvS.js';
 import { t as B } from './PageHeader-CjPYCPzI.js';
-import { t as V } from './Spinner-DkFU0g0q.js';
+import { t as V } from './Spinner-D4RS7SJf.js';
 import { i as H, n as U, r as W, t as G } from './dialog-Bh_MUIF7.js';
 import { n as K, t as q } from './DialogHeader-Uq3UwJWR.js';
 var J = S({
-        name: `archive-restore`,
+        name: `power-off`,
         size: 24,
         node: [
-            [
-                `rect`,
-                {
-                    width: `20`,
-                    height: `5`,
-                    x: `2`,
-                    y: `3`,
-                    rx: `1`,
-                    key: `1wp1u1`,
-                },
-            ],
-            [`path`, { d: `M4 8v11a2 2 0 0 0 2 2h2`, key: `tvwodi` }],
-            [`path`, { d: `M20 8v11a2 2 0 0 1-2 2h-2`, key: `1gkqxj` }],
-            [`path`, { d: `m9 15 3-3 3 3`, key: `1pd0qc` }],
-            [`path`, { d: `M12 12v9`, key: `192myk` }],
+            [`path`, { d: `M18.36 6.64A9 9 0 0 1 20.77 15`, key: `dxknvb` }],
+            [`path`, { d: `M6.16 6.16a9 9 0 1 0 12.68 12.68`, key: `1x7qb5` }],
+            [`path`, { d: `M12 2v4`, key: `3427ic` }],
+            [`path`, { d: `m2 2 20 20`, key: `1ooewy` }],
         ],
     }),
     Y = S({
-        name: `archive`,
+        name: `power`,
         size: 24,
         node: [
-            [
-                `rect`,
-                {
-                    width: `20`,
-                    height: `5`,
-                    x: `2`,
-                    y: `3`,
-                    rx: `1`,
-                    key: `1wp1u1`,
-                },
-            ],
-            [
-                `path`,
-                {
-                    d: `M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8`,
-                    key: `1s80jp`,
-                },
-            ],
-            [`path`, { d: `M10 12h4`, key: `a56b0p` }],
+            [`path`, { d: `M12 2v10`, key: `mnfbl` }],
+            [`path`, { d: `M18.4 6.6a9 9 0 1 1-12.77.04`, key: `obofu9` }],
         ],
     }),
     X = l({
@@ -135,9 +107,9 @@ var J = S({
                                             f(u(G), null, {
                                                 default: n(() => [
                                                     h(
-                                                        `Archive ` +
+                                                        `Make ` +
                                                             x(e.name) +
-                                                            `?`,
+                                                            ` inactive?`,
                                                         1,
                                                     ),
                                                 ]),
@@ -158,7 +130,7 @@ var J = S({
                                                                     d(
                                                                         `li`,
                                                                         null,
-                                                                        ` It stays in the list marked Archived, and you can restore it any time. `,
+                                                                        ` It stays in the list marked Inactive, and you can make it active again any time. `,
                                                                     ),
                                                                     d(
                                                                         `li`,
@@ -212,7 +184,7 @@ var J = S({
                                                               }))
                                                             : p(``, !0),
                                                         (r[4] ||= h(
-                                                            ` Archive `,
+                                                            ` Make inactive `,
                                                             -1,
                                                         )),
                                                     ]),
@@ -755,7 +727,7 @@ var J = S({
                                                                                                                                   h(
                                                                                                                                       x(
                                                                                                                                           e.archived
-                                                                                                                                              ? `Archived`
+                                                                                                                                              ? `Inactive`
                                                                                                                                               : `Active`,
                                                                                                                                       ),
                                                                                                                                       1,
@@ -851,8 +823,8 @@ var J = S({
                                                                                                                                     key: 0,
                                                                                                                                     variant: `outline`,
                                                                                                                                     size: `icon-sm`,
-                                                                                                                                    'aria-label': `Restore ${e.name}`,
-                                                                                                                                    title: `Restore`,
+                                                                                                                                    'aria-label': `Make ${e.name} active`,
+                                                                                                                                    title: `Make active`,
                                                                                                                                     onClick:
                                                                                                                                         (
                                                                                                                                             t,
@@ -867,7 +839,7 @@ var J = S({
                                                                                                                                             () => [
                                                                                                                                                 f(
                                                                                                                                                     u(
-                                                                                                                                                        J,
+                                                                                                                                                        Y,
                                                                                                                                                     ),
                                                                                                                                                 ),
                                                                                                                                             ],
@@ -889,8 +861,8 @@ var J = S({
                                                                                                                                     key: 1,
                                                                                                                                     variant: `outline`,
                                                                                                                                     size: `icon-sm`,
-                                                                                                                                    'aria-label': `Archive ${e.name}`,
-                                                                                                                                    title: `Archive`,
+                                                                                                                                    'aria-label': `Make ${e.name} inactive`,
+                                                                                                                                    title: `Make inactive`,
                                                                                                                                     onClick:
                                                                                                                                         (
                                                                                                                                             t,
@@ -905,7 +877,7 @@ var J = S({
                                                                                                                                             () => [
                                                                                                                                                 f(
                                                                                                                                                     u(
-                                                                                                                                                        Y,
+                                                                                                                                                        J,
                                                                                                                                                     ),
                                                                                                                                                 ),
                                                                                                                                             ],
