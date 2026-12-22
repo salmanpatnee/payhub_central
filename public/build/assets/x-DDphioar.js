@@ -506,28 +506,6 @@ var J = m({
         },
     }),
     Q = m({
-        __name: `DialogDescription`,
-        props: {
-            asChild: { type: Boolean, required: !1 },
-            as: { type: null, required: !1, default: `p` },
-        },
-        setup(e) {
-            let t = e;
-            A();
-            let n = N();
-            return (e, r) => (
-                x(),
-                d(
-                    h(g),
-                    c(t, { id: h(n).descriptionId }),
-                    { default: o(() => [f(e.$slots, `default`)]), _: 3 },
-                    16,
-                    [`id`],
-                )
-            );
-        },
-    }),
-    $ = m({
         __name: `DialogOverlayImpl`,
         props: {
             asChild: { type: Boolean, required: !1 },
@@ -567,7 +545,7 @@ var J = m({
             );
         },
     }),
-    ee = m({
+    $ = m({
         __name: `DialogOverlay`,
         props: {
             forceMount: { type: Boolean, required: !1 },
@@ -593,7 +571,7 @@ var J = m({
                               default: o(({ present: r }) => [
                                   a(
                                       v(
-                                          $,
+                                          Q,
                                           c(t.$attrs, {
                                               ref: h(i),
                                               as: e.as,
@@ -627,7 +605,7 @@ var J = m({
                     : y(`v-if`, !0);
         },
     }),
-    te = m({
+    ee = m({
         __name: `DialogPortal`,
         props: {
             to: { type: null, required: !1 },
@@ -648,7 +626,7 @@ var J = m({
             );
         },
     }),
-    ne = m({
+    te = m({
         __name: `DialogTitle`,
         props: {
             asChild: { type: Boolean, required: !1 },
@@ -672,7 +650,7 @@ var J = m({
             );
         },
     }),
-    re = M({
+    ne = M({
         name: `x`,
         size: 24,
         node: [
@@ -681,21 +659,21 @@ var J = m({
         ],
     });
 export {
-    F as _,
-    Q as a,
-    L as c,
-    W as d,
-    H as f,
-    I as g,
-    U as h,
-    ee as i,
-    B as l,
-    K as m,
-    ne as n,
-    Z as o,
-    q as p,
-    te as r,
-    V as s,
-    re as t,
-    R as u,
+    N as _,
+    Z as a,
+    B as c,
+    H as d,
+    q as f,
+    F as g,
+    I as h,
+    $ as i,
+    R as l,
+    U as m,
+    te as n,
+    V as o,
+    K as p,
+    ee as r,
+    L as s,
+    ne as t,
+    W as u,
 };

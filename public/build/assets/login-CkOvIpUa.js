@@ -33,8 +33,8 @@ import {
 } from './wayfinder-CkT5m4Ms.js';
 import { n as j, t as M } from './useForwardPropsEmits-DkjsKK2s.js';
 import { s as N } from './shared-DvgdDRCz.js';
-import { _ as P, b as ee, v as F, x as I } from './app-CHKogh-B.js';
-var L = `
+import { C as ee, E as te, S as P, T as F } from './app-Dm5_cUp3.js';
+var I = `
 [data-input-otp] {
   --nojs-bg: white !important;
   --nojs-fg: black !important;
@@ -54,22 +54,22 @@ var L = `
     --nojs-fg: white !important;
   }
 }`,
-    R = h({
+    L = h({
         props: { fallback: { type: String, required: !0 } },
         setup(e) {
             return () =>
                 r(`noscript`, { innerHTML: `<style>${e.fallback}</style>` });
         },
     }),
-    z = Symbol(`vue-otp-context`);
-function B(e) {
+    R = Symbol(`vue-otp-context`);
+function z(e) {
     return [setTimeout(e, 0), setTimeout(e, 10), setTimeout(e, 50)];
 }
-var V = 18,
-    H = 40,
-    U = `${H}px`,
-    W = `[data-lastpass-icon-root],com-1password-button,[data-dashlanecreated],[style$="2147483647 !important;"]`;
-function te({
+var B = 18,
+    V = 40,
+    H = `${V}px`,
+    U = `[data-lastpass-icon-root],com-1password-button,[data-dashlanecreated],[style$="2147483647 !important;"]`;
+function W({
     containerRef: t,
     inputRef: n,
     pushPasswordManagerStrategy: r,
@@ -94,10 +94,10 @@ function te({
             let s = e,
                 l = s.getBoundingClientRect().left + s.offsetWidth,
                 u = s.getBoundingClientRect().top + s.offsetHeight / 2,
-                d = l - V,
+                d = l - B,
                 f = u;
             if (
-                (document.querySelectorAll(W).length !== 0 ||
+                (document.querySelectorAll(U).length !== 0 ||
                     document.elementFromPoint(d, f) !== e) &&
                 ((o.value = !0),
                 (c.value = !0),
@@ -115,7 +115,7 @@ function te({
             e &&
                 r !== `none` &&
                 (s.value =
-                    window.innerWidth - e.getBoundingClientRect().right >= H);
+                    window.innerWidth - e.getBoundingClientRect().right >= V);
         },
         m;
     return (
@@ -142,7 +142,7 @@ function te({
                     clearTimeout(d));
             });
         }),
-        { hasPWMBadge: o, willPushPWMBadge: d, PWM_BADGE_SPACE_WIDTH: U }
+        { hasPWMBadge: o, willPushPWMBadge: d, PWM_BADGE_SPACE_WIDTH: H }
     );
 }
 var ne = {
@@ -167,7 +167,7 @@ var ne = {
                 inputmode: { default: `numeric` },
                 containerClass: {},
                 pushPasswordManagerStrategy: { default: `increase-width` },
-                noScriptCssFallback: { default: L },
+                noScriptCssFallback: { default: I },
                 defaultValue: { default: `` },
                 pasteTransformer: {},
                 accept: {},
@@ -231,7 +231,7 @@ var ne = {
             let a = n,
                 o = i,
                 [u] = s(n, `modelValue`),
-                h = I(u),
+                h = te(u),
                 y = w(() =>
                     a.pattern
                         ? typeof a.pattern == `string`
@@ -244,16 +244,16 @@ var ne = {
                 k = m(null),
                 A = m(null),
                 M = m(null),
-                L = m(null),
-                V = F?.CSS?.supports?.(`-webkit-touch-callout`, `none`),
-                H = {
+                I = m(null),
+                B = ee?.CSS?.supports?.(`-webkit-touch-callout`, `none`),
+                V = {
                     prev: [
                         M.value?.selectionStart,
                         M.value?.selectionEnd,
                         M.value?.selectionDirection,
                     ],
                 };
-            function U(e, t) {
+            function H(e, t) {
                 try {
                     e.insertRule(t);
                 } catch {
@@ -262,14 +262,14 @@ var ne = {
             }
             (l(() => {
                 let t = M.value,
-                    n = L.value;
+                    n = I.value;
                 if (!t || !n) return;
-                H.prev = [
+                V.prev = [
                     t.selectionStart,
                     t.selectionEnd,
                     t.selectionDirection ?? `none`,
                 ];
-                let r = ee(P, `selectionchange`, i, { capture: !0 });
+                let r = F(P, `selectionchange`, i, { capture: !0 });
                 function i() {
                     if (!t) return;
                     if (P?.activeElement !== t) {
@@ -281,7 +281,7 @@ var ne = {
                         r = t.selectionDirection,
                         i = t.maxLength,
                         a = t.value,
-                        o = H.prev,
+                        o = V.prev,
                         s = -1,
                         c = -1,
                         l;
@@ -311,7 +311,7 @@ var ne = {
                     let u = s === -1 ? e : s,
                         d = c === -1 ? n : c,
                         f = l ?? r;
-                    ((k.value = u), (A.value = d), (H.prev = [u, d, f]));
+                    ((k.value = u), (A.value = d), (V.prev = [u, d, f]));
                 }
                 if (
                     (i(),
@@ -325,20 +325,20 @@ var ne = {
                         e.sheet)
                     ) {
                         let t = `background: transparent !important; color: transparent !important; border-color: transparent !important; opacity: 0 !important; box-shadow: none !important; -webkit-box-shadow: none !important; -webkit-text-fill-color: transparent !important;`;
-                        (U(
+                        (H(
                             e.sheet,
                             `[data-input-otp]::selection { background: transparent !important; color: transparent !important; }`,
                         ),
-                            U(e.sheet, `[data-input-otp]:autofill { ${t} }`),
-                            U(
+                            H(e.sheet, `[data-input-otp]:autofill { ${t} }`),
+                            H(
                                 e.sheet,
                                 `[data-input-otp]:-webkit-autofill { ${t} }`,
                             ),
-                            U(
+                            H(
                                 e.sheet,
                                 `@supports (-webkit-touch-callout: none) { [data-input-otp] { letter-spacing: -.6em !important; font-weight: 100 !important; font-stretch: ultra-condensed; font-optical-sizing: none !important; left: -1px !important; right: 1px !important; } }`,
                             ),
-                            U(
+                            H(
                                 e.sheet,
                                 `[data-input-otp] + * { pointer-events: all !important; }`,
                             ));
@@ -361,7 +361,7 @@ var ne = {
                 v(
                     [u],
                     () => {
-                        B(() => {
+                        z(() => {
                             if (!M.value) return;
                             M.value?.dispatchEvent(new Event(`input`));
                             let e = M.value?.selectionStart,
@@ -371,7 +371,7 @@ var ne = {
                                 t !== null &&
                                 ((k.value = e ?? null),
                                 (A.value = t ?? null),
-                                (H.prev = [e, t, n]));
+                                (V.prev = [e, t, n]));
                         });
                     },
                     { immediate: !0 },
@@ -383,8 +383,8 @@ var ne = {
                         u.value.length === a.maxlength &&
                         o(`complete`, u.value);
                 }));
-            let W = te({
-                containerRef: L,
+            let U = W({
+                containerRef: I,
                 inputRef: M,
                 pushPasswordManagerStrategy: a.pushPasswordManagerStrategy,
                 isFocused: T,
@@ -429,7 +429,7 @@ var ne = {
                 let t = M.value;
                 if (
                     !t ||
-                    (!a.pasteTransformer && (!V || !e.clipboardData || !t))
+                    (!a.pasteTransformer && (!B || !e.clipboardData || !t))
                 )
                     return;
                 let n = e?.clipboardData?.getData(`text/plain`),
@@ -470,11 +470,11 @@ var ne = {
                 Z = w(() => ({
                     position: `absolute`,
                     inset: 0,
-                    width: W.willPushPWMBadge.value
-                        ? `calc(100% + ${W.PWM_BADGE_SPACE_WIDTH})`
+                    width: U.willPushPWMBadge.value
+                        ? `calc(100% + ${U.PWM_BADGE_SPACE_WIDTH})`
                         : `100%`,
-                    clipPath: W.willPushPWMBadge.value
-                        ? `inset(0 ${W.PWM_BADGE_SPACE_WIDTH} 0 0)`
+                    clipPath: U.willPushPWMBadge.value
+                        ? `inset(0 ${U.PWM_BADGE_SPACE_WIDTH} 0 0)`
                         : void 0,
                     height: `100%`,
                     display: `flex`,
@@ -516,7 +516,7 @@ var ne = {
                     isHovering: !a.disabled && x.value,
                 }));
             return (
-                C(z, Q),
+                C(R, Q),
                 r(
                     Object.defineProperty({}, '$el', {
                         enumerable: !0,
@@ -534,7 +534,7 @@ var ne = {
                                 ? b(`v-if`, !0)
                                 : (D(),
                                   d(
-                                      g(R),
+                                      g(L),
                                       {
                                           key: 0,
                                           fallback: n.noScriptCssFallback,
@@ -547,7 +547,7 @@ var ne = {
                                 `div`,
                                 {
                                     ref_key: `containerRef`,
-                                    ref: L,
+                                    ref: I,
                                     'data-input-otp-container': ``,
                                     style: f(X.value),
                                     class: O(n.containerClass),
@@ -623,7 +623,7 @@ var ne = {
         },
     });
 function K() {
-    return a(z);
+    return a(R);
 }
 var q = h({
         __name: `InputOTP`,

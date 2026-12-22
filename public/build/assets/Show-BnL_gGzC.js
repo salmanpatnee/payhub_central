@@ -46,21 +46,22 @@ import {
     n as se,
     r as ce,
     t as le,
-} from './DateRangePicker-CjNxfYzh.js';
+} from './DateRangePicker-B2JXxQ5g.js';
 import { t as ue } from './createLucideIcon-CkBIJ9Jv.js';
-import { t as de } from './Input-BHxLfdC3.js';
+import { t as de } from './Input-pFCYUc4I.js';
 import {
-    D as fe,
-    E as pe,
-    c as me,
-    d as he,
-    g as ge,
-    h as _e,
-    m as ve,
-    p as ye,
-    w as be,
-} from './app-CHKogh-B.js';
-import { a as z, n as B } from './formatRelative-D5ZqLc5-.js';
+    M as fe,
+    N as pe,
+    b as me,
+    c as he,
+    h as ge,
+    k as _e,
+    v as ve,
+    x as ye,
+    y as be,
+} from './app-Dm5_cUp3.js';
+import { t as z } from './formatMoney-CEozDkdg.js';
+import { n as B } from './formatRelative-NlumQrE0.js';
 import {
     a as V,
     i as H,
@@ -718,7 +719,7 @@ var $e = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
             return (t, n) => (
                 F(),
                 m(
-                    S(fe),
+                    S(pe),
                     {
                         open: e.email !== null,
                         'onUpdate:open': (n[2] ||= (e) => !e && r(`close`)),
@@ -726,7 +727,7 @@ var $e = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                     {
                         default: c(() => [
                             E(
-                                S(ge),
+                                S(ye),
                                 {
                                     side: `right`,
                                     class: `w-full gap-0 overflow-y-auto sm:max-w-xl`,
@@ -734,14 +735,14 @@ var $e = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                 {
                                     default: c(() => [
                                         E(
-                                            S(ve),
+                                            S(be),
                                             {
                                                 class: `gap-0 border-b border-border/60 bg-gradient-to-b from-brand-from/10 to-transparent p-5 pr-12`,
                                             },
                                             {
                                                 default: c(() => [
                                                     E(
-                                                        S(ye),
+                                                        S(ve),
                                                         {
                                                             class: `text-[22px] leading-tight font-bold break-words`,
                                                         },
@@ -761,7 +762,7 @@ var $e = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                         },
                                                     ),
                                                     E(
-                                                        S(_e),
+                                                        S(me),
                                                         { class: `break-all` },
                                                         {
                                                             default: c(() => [
@@ -939,7 +940,7 @@ var $e = { class: `mt-4 flex flex-wrap gap-2`, 'aria-label': `Paid, all time` },
                                                                             [
                                                                                 E(
                                                                                     S(
-                                                                                        be,
+                                                                                        _e,
                                                                                     ),
                                                                                     {
                                                                                         class: `size-4 shrink-0`,
@@ -3441,8 +3442,8 @@ var Gt = { id: `customers-title`, class: `m-0` },
             (r(() => {
                 ee({
                     breadcrumbs: [
-                        { title: `Dashboard`, href: he() },
-                        { title: `Deployments`, href: me() },
+                        { title: `Dashboard`, href: ge() },
+                        { title: `Deployments`, href: he() },
                         { title: t.deployment.name, href: n.url },
                     ],
                 });
@@ -3450,7 +3451,7 @@ var Gt = { id: `customers-title`, class: `m-0` },
                 f(6e4, {
                     only: [`deployment`],
                     onHttpException: (e) => {
-                        if (e.status === 404) return (i.visit(me()), !1);
+                        if (e.status === 404) return (i.visit(he()), !1);
                     },
                 }));
             let re = { scheduled: `Scheduled`, manual: `Manual` };
@@ -3868,7 +3869,7 @@ var Gt = { id: `customers-title`, class: `m-0` },
                                                       : (F(),
                                                         P(`div`, Un, [
                                                             w(`span`, Wn, [
-                                                                E(S(pe), {
+                                                                E(S(fe), {
                                                                     class: `size-6 text-success`,
                                                                     'aria-hidden': `true`,
                                                                 }),

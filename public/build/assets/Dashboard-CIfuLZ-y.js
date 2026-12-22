@@ -28,11 +28,11 @@ import {
     n as w,
     r as T,
     t as E,
-} from './DateRangePicker-CjNxfYzh.js';
+} from './DateRangePicker-B2JXxQ5g.js';
 import { t as D } from './createLucideIcon-CkBIJ9Jv.js';
 import { t as O } from './inbox-BRE-Yt-e.js';
-import { d as k, s as A, w as j } from './app-CHKogh-B.js';
-import { a as M } from './formatRelative-D5ZqLc5-.js';
+import { h as k, k as A, s as j } from './app-Dm5_cUp3.js';
+import { t as M } from './formatMoney-CEozDkdg.js';
 import {
     a as N,
     i as P,
@@ -584,7 +584,7 @@ var G = { class: `flex items-center gap-3` },
                                                                     class: `inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 font-medium text-warning ring-1 ring-warning-border ring-inset`,
                                                                 },
                                                                 [
-                                                                    u(s(j), {
+                                                                    u(s(A), {
                                                                         class: `size-3`,
                                                                         'aria-hidden': `true`,
                                                                     }),
@@ -704,7 +704,7 @@ var G = { class: `flex items-center gap-3` },
             function k(e, t) {
                 return t === `custom` ? e.custom : (e.periods?.[t] ?? null);
             }
-            let j = g(() =>
+            let A = g(() =>
                     [...b.deployments].sort((e, t) => {
                         let n = k(e, T.value)?.links.total ?? null,
                             r = k(t, T.value)?.links.total ?? null;
@@ -828,7 +828,7 @@ var G = { class: `flex items-center gap-3` },
                                                                   s(f),
                                                                   {
                                                                       href: s(
-                                                                          A,
+                                                                          j,
                                                                       )(),
                                                                   },
                                                                   {
@@ -975,7 +975,7 @@ var G = { class: `flex items-center gap-3` },
                                                       m,
                                                       null,
                                                       _(
-                                                          j.value,
+                                                          A.value,
                                                           (e) => (
                                                               y(),
                                                               r(

@@ -17,8 +17,8 @@ import {
     tn as h,
 } from './wayfinder-CkT5m4Ms.js';
 import { t as g } from './Label-BxdUhLkD.js';
-import { t as _ } from './Input-BHxLfdC3.js';
-import { n as v, u as y } from './app-CHKogh-B.js';
+import { t as _ } from './Input-pFCYUc4I.js';
+import { m as v, n as y } from './app-Dm5_cUp3.js';
 import { t as b } from './InputError-Ci-3ueyE.js';
 var x = (e) => ({ url: x.url(e), method: `get` });
 ((x.definition = { methods: [`get`, `head`], url: `/settings/profile` }),
@@ -66,11 +66,11 @@ var T = { edit: x, update: C },
     O = { class: `grid gap-2` },
     k = { class: `flex items-center gap-4` },
     A = a({
-        layout: { breadcrumbs: [{ title: `Profile settings`, href: y() }] },
+        layout: { breadcrumbs: [{ title: `Profile settings`, href: v() }] },
         __name: `Profile`,
         setup(a) {
             let l = i(),
-                y = p(() => l.props.auth.user);
+                v = p(() => l.props.auth.user);
             return (i, a) => (
                 h(),
                 m(
@@ -85,7 +85,7 @@ var T = { edit: x, update: C },
                             -1,
                         )),
                         s(`div`, E, [
-                            c(v, {
+                            c(y, {
                                 variant: `small`,
                                 title: `Profile`,
                                 description: `Update your name`,
@@ -116,7 +116,7 @@ var T = { edit: x, update: C },
                                                         class: `mt-1 block w-full`,
                                                         name: `name`,
                                                         'default-value':
-                                                            y.value.name,
+                                                            v.value.name,
                                                         required: ``,
                                                         autocomplete: `name`,
                                                         placeholder: `Full name`,
@@ -159,7 +159,7 @@ var T = { edit: x, update: C },
                                                         type: `email`,
                                                         class: `mt-1 block w-full`,
                                                         'model-value':
-                                                            y.value.email,
+                                                            v.value.email,
                                                         disabled: ``,
                                                     },
                                                     null,

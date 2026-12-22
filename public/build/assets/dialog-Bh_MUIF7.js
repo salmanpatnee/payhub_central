@@ -19,17 +19,16 @@ import {
 } from './wayfinder-CkT5m4Ms.js';
 import { n as _, t as v } from './useForwardPropsEmits-DkjsKK2s.js';
 import {
-    _ as y,
-    a as b,
-    g as x,
+    a as y,
+    g as b,
+    h as x,
     i as S,
     n as C,
-    o as w,
-    r as T,
-    t as E,
-} from './x-C3jHgHd2.js';
-import { s as D } from './shared-DvgdDRCz.js';
-var O = a({
+    r as w,
+    t as T,
+} from './x-DDphioar.js';
+import { s as E } from './shared-DvgdDRCz.js';
+var D = a({
         __name: `Dialog`,
         props: {
             open: { type: Boolean },
@@ -43,7 +42,7 @@ var O = a({
             return (a, s) => (
                 m(),
                 r(
-                    o(y),
+                    o(b),
                     n({ 'data-slot': `dialog` }, o(c)),
                     {
                         default: t((t) => [i(a.$slots, `default`, g(e(t)))]),
@@ -54,7 +53,7 @@ var O = a({
             );
         },
     }),
-    k = a({
+    O = a({
         __name: `DialogOverlay`,
         props: {
             forceMount: { type: Boolean },
@@ -64,7 +63,7 @@ var O = a({
         },
         setup(e) {
             let a = e,
-                s = D(a, `class`);
+                s = E(a, `class`);
             return (e, c) => (
                 m(),
                 r(
@@ -82,7 +81,7 @@ var O = a({
             );
         },
     }),
-    A = a({
+    k = a({
         inheritAttrs: !1,
         __name: `DialogContent`,
         props: {
@@ -104,15 +103,15 @@ var O = a({
         setup(e, { emit: a }) {
             let u = e,
                 d = a,
-                p = D(u, `class`),
+                p = E(u, `class`),
                 h = v(p, d);
             return (a, d) => (
                 m(),
-                r(o(T), null, {
+                r(o(w), null, {
                     default: t(() => [
-                        c(k),
+                        c(O),
                         c(
-                            o(w),
+                            o(y),
                             n(
                                 { 'data-slot': `dialog-content` },
                                 { ...a.$attrs, ...o(h) },
@@ -137,7 +136,7 @@ var O = a({
                                               },
                                               {
                                                   default: t(() => [
-                                                      c(o(E)),
+                                                      c(o(T)),
                                                       (d[0] ||= s(
                                                           `span`,
                                                           { class: `sr-only` },
@@ -161,32 +160,7 @@ var O = a({
             );
         },
     }),
-    j = a({
-        __name: `DialogDescription`,
-        props: {
-            asChild: { type: Boolean },
-            as: {},
-            class: { type: [Boolean, null, String, Object, Array] },
-        },
-        setup(e) {
-            let a = e,
-                s = D(a, `class`),
-                c = _(s);
-            return (e, s) => (
-                m(),
-                r(
-                    o(b),
-                    n({ 'data-slot': `dialog-description` }, o(c), {
-                        class: o(f)(`text-muted-foreground text-sm`, a.class),
-                    }),
-                    { default: t(() => [i(e.$slots, `default`)]), _: 3 },
-                    16,
-                    [`class`],
-                )
-            );
-        },
-    }),
-    M = a({
+    A = a({
         __name: `DialogFooter`,
         props: {
             class: { type: [Boolean, null, String, Object, Array] },
@@ -239,31 +213,7 @@ var O = a({
             );
         },
     }),
-    N = a({
-        __name: `DialogHeader`,
-        props: { class: { type: [Boolean, null, String, Object, Array] } },
-        setup(e) {
-            let t = e;
-            return (e, n) => (
-                m(),
-                p(
-                    `div`,
-                    {
-                        'data-slot': `dialog-header`,
-                        class: h(
-                            o(f)(
-                                `flex flex-col gap-2 text-center sm:text-left`,
-                                t.class,
-                            ),
-                        ),
-                    },
-                    [i(e.$slots, `default`)],
-                    2,
-                )
-            );
-        },
-    }),
-    P = a({
+    j = a({
         __name: `DialogTitle`,
         props: {
             asChild: { type: Boolean },
@@ -272,7 +222,7 @@ var O = a({
         },
         setup(e) {
             let a = e,
-                s = D(a, `class`),
+                s = E(a, `class`),
                 c = _(s);
             return (e, s) => (
                 m(),
@@ -291,4 +241,4 @@ var O = a({
             );
         },
     });
-export { A as a, j as i, N as n, O as o, M as r, P as t };
+export { D as i, A as n, k as r, j as t };

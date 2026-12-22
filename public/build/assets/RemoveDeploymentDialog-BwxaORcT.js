@@ -15,15 +15,9 @@ import {
     tn as p,
     xr as m,
 } from './wayfinder-CkT5m4Ms.js';
-import { t as h } from './Spinner-Cb6FLgr5.js';
-import {
-    a as g,
-    i as _,
-    n as v,
-    o as y,
-    r as b,
-    t as x,
-} from './dialog-p_7GHbwD.js';
+import { t as h } from './Spinner-DkFU0g0q.js';
+import { i as g, n as _, r as v, t as y } from './dialog-Bh_MUIF7.js';
+import { n as b, t as x } from './DialogHeader-Uq3UwJWR.js';
 var S = o({
     __name: `RemoveDeploymentDialog`,
     props: e(
@@ -60,7 +54,7 @@ var S = o({
         return (t, r) => (
             p(),
             a(
-                s(y),
+                s(g),
                 {
                     open: w.value,
                     'onUpdate:open': (r[1] ||= (e) => (w.value = e)),
@@ -68,13 +62,13 @@ var S = o({
                 {
                     default: n(() => [
                         l(
-                            s(g),
+                            s(v),
                             { onCloseAutoFocus: O },
                             {
                                 default: n(() => [
-                                    l(s(v), null, {
+                                    l(s(x), null, {
                                         default: n(() => [
-                                            l(s(x), null, {
+                                            l(s(y), null, {
                                                 default: n(() => [
                                                     d(
                                                         `Remove ` +
@@ -86,7 +80,7 @@ var S = o({
                                                 _: 1,
                                             }),
                                             l(
-                                                s(_),
+                                                s(b),
                                                 { as: `div` },
                                                 {
                                                     default: n(() => [
@@ -123,7 +117,7 @@ var S = o({
                                         ]),
                                         _: 1,
                                     }),
-                                    l(s(b), null, {
+                                    l(s(_), null, {
                                         default: n(() => [
                                             l(
                                                 s(f),

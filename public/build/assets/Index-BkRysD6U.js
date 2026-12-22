@@ -21,9 +21,17 @@ import {
     tn as y,
     xr as b,
 } from './wayfinder-CkT5m4Ms.js';
-import { n as x, t as S } from './trash-DVE9sS21.js';
-import { C, a as w, d as T, i as E, o as D, r as O } from './app-CHKogh-B.js';
-import { t as k } from './formatRelative-D5ZqLc5-.js';
+import { t as x } from './pencil-gx26Viai.js';
+import { t as S } from './trash-BIOzYxZI.js';
+import {
+    O as C,
+    a as w,
+    h as T,
+    i as E,
+    o as D,
+    r as O,
+} from './app-Dm5_cUp3.js';
+import { t as k } from './formatRelative-NlumQrE0.js';
 import {
     a as A,
     i as j,
@@ -36,15 +44,9 @@ import {
 import { t as L } from './TableCaption-DB8rAnfK.js';
 import { t as R } from './EmptyState-BnSisYvS.js';
 import { t as z } from './PageHeader-CjPYCPzI.js';
-import { t as B } from './Spinner-Cb6FLgr5.js';
-import {
-    a as V,
-    i as H,
-    n as U,
-    o as W,
-    r as G,
-    t as K,
-} from './dialog-p_7GHbwD.js';
+import { t as B } from './Spinner-DkFU0g0q.js';
+import { i as V, n as H, r as U, t as W } from './dialog-Bh_MUIF7.js';
+import { n as G, t as K } from './DialogHeader-Uq3UwJWR.js';
 var q = c({
         __name: `RemoveStaffDialog`,
         props: e(
@@ -77,7 +79,7 @@ var q = c({
             return (t, n) => (
                 y(),
                 o(
-                    l(W),
+                    l(V),
                     {
                         open: p.value,
                         'onUpdate:open': (n[1] ||= (e) => (p.value = e)),
@@ -85,13 +87,13 @@ var q = c({
                     {
                         default: r(() => [
                             d(
-                                l(V),
+                                l(U),
                                 { onCloseAutoFocus: x },
                                 {
                                     default: r(() => [
-                                        d(l(U), null, {
+                                        d(l(K), null, {
                                             default: r(() => [
-                                                d(l(K), null, {
+                                                d(l(W), null, {
                                                     default: r(() => [
                                                         m(
                                                             `Remove ` +
@@ -103,7 +105,7 @@ var q = c({
                                                     _: 1,
                                                 }),
                                                 d(
-                                                    l(H),
+                                                    l(G),
                                                     { as: `div` },
                                                     {
                                                         default: r(() => [
@@ -135,7 +137,7 @@ var q = c({
                                             ]),
                                             _: 1,
                                         }),
-                                        d(l(G), null, {
+                                        d(l(H), null, {
                                             default: r(() => [
                                                 d(
                                                     l(g),

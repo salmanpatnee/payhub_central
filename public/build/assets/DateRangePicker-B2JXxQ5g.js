@@ -41,9 +41,9 @@ import {
 import { p as oe, s as se, t as M } from './useForwardExpose-BRQ1xbkl.js';
 import { n as ce, t as N } from './useForwardPropsEmits-DkjsKK2s.js';
 import { s as le } from './shared-DvgdDRCz.js';
-import { t as P } from './Input-BHxLfdC3.js';
-import { A as F, R as I, j as L, k as R } from './app-CHKogh-B.js';
-import { i as z, r as B } from './formatRelative-D5ZqLc5-.js';
+import { t as P } from './Input-pFCYUc4I.js';
+import { F, I, L, W as R } from './app-Dm5_cUp3.js';
+import { i as z, r as B } from './formatRelative-NlumQrE0.js';
 var [V, H] = e(`PopoverRoot`),
     U = v({
         __name: `PopoverRoot`,
@@ -112,7 +112,7 @@ var [V, H] = e(`PopoverRoot`),
                 (e, n) => (
                     O(),
                     p(
-                        y(F),
+                        y(I),
                         j(a(t)),
                         { default: s(() => [m(e.$slots, `default`)]), _: 3 },
                         16,
@@ -164,7 +164,7 @@ var [V, H] = e(`PopoverRoot`),
                 { forwardRef: a } = M(),
                 o = V();
             return (
-                I(),
+                R(),
                 (t, n) => (
                     O(),
                     p(
@@ -200,7 +200,7 @@ var [V, H] = e(`PopoverRoot`),
                                     {
                                         default: s(() => [
                                             x(
-                                                y(R),
+                                                y(F),
                                                 l(y(i), {
                                                     id: y(o).contentId,
                                                     ref: y(a),
