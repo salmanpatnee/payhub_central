@@ -42,12 +42,12 @@ function archive(): void {
     <Dialog v-model:open="open">
         <DialogContent>
             <DialogHeader>
-                <DialogTitle>Archive {{ name }}?</DialogTitle>
+                <DialogTitle>Make {{ name }} inactive?</DialogTitle>
                 <DialogDescription as="div">
                     <ul class="list-disc space-y-1 pl-5">
                         <li>
-                            It stays in the list marked Archived, and you can
-                            restore it any time.
+                            It stays in the list marked Inactive, and you can
+                            make it active again any time.
                         </li>
                         <li>
                             Deployments still receive it, so old payments keep
@@ -66,7 +66,7 @@ function archive(): void {
                 </Button>
                 <Button :disabled="saving" @click="archive">
                     <Spinner v-if="saving" />
-                    Archive
+                    Make inactive
                 </Button>
             </DialogFooter>
         </DialogContent>

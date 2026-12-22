@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { ArchiveRestore, Archive, Palette, Pencil } from '@lucide/vue';
+import { Palette, Pencil, Power, PowerOff } from '@lucide/vue';
 import { ref } from 'vue';
 import ArchiveBrandDialog from '@/components/ArchiveBrandDialog.vue';
 import EmptyState from '@/components/EmptyState.vue';
@@ -195,7 +195,7 @@ function visit(page = 1): void {
                                         row.archived ? 'outline' : 'default'
                                     "
                                 >
-                                    {{ row.archived ? 'Archived' : 'Active' }}
+                                    {{ row.archived ? 'Inactive' : 'Active' }}
                                 </Badge>
                             </TableCell>
                             <TableCell class="px-1.5 py-3 sm:px-4">
@@ -219,21 +219,21 @@ function visit(page = 1): void {
                                         v-if="row.archived"
                                         variant="outline"
                                         size="icon-sm"
-                                        :aria-label="`Restore ${row.name}`"
-                                        title="Restore"
+                                        :aria-label="`Make ${row.name} active`"
+                                        title="Make active"
                                         @click="restore(row)"
                                     >
-                                        <ArchiveRestore />
+                                        <Power />
                                     </Button>
                                     <Button
                                         v-else
                                         variant="outline"
                                         size="icon-sm"
-                                        :aria-label="`Archive ${row.name}`"
-                                        title="Archive"
+                                        :aria-label="`Make ${row.name} inactive`"
+                                        title="Make inactive"
                                         @click="askArchive(row)"
                                     >
-                                        <Archive />
+                                        <PowerOff />
                                     </Button>
                                 </div>
                             </TableCell>

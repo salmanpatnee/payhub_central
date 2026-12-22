@@ -102,7 +102,7 @@ class BrandController extends Controller
 
         Inertia::flash('toast', [
             'type' => 'success',
-            'message' => $archived ? __('Brand archived.') : __('Brand restored.'),
+            'message' => $archived ? __('Brand made inactive.') : __('Brand made active.'),
         ]);
 
         return to_route('brands.index');

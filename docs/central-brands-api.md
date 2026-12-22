@@ -48,7 +48,7 @@ Each brand:
 | `secondary_color` | string or null | `#RRGGBB`, uppercase. |
 | `logo_url` | string or null | Public absolute URL of the logo. Null when there is no logo. |
 | `logo_hash` | string or null | SHA 256 (64 hex characters) of the logo file. Null when there is no logo. Download the logo only when this differs from your saved copy. |
-| `archived` | boolean | `true` means hide it from pickers for new work. Keep it for old payments. |
+| `archived` | boolean | `true` means hide it from pickers for new work. Keep it for old payments. Central's screens call this state Inactive; the field name stays `archived`. |
 | `updated_at` | string | When the brand last changed, ISO 8601 with offset. |
 
 - The list is a full snapshot with no paging on purpose: a deployment needs the whole list to stay consistent.
