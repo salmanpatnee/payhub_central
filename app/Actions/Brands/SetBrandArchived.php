@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Brands;
 
+use App\Jobs\NotifyBrandsChangedJob;
 use App\Models\Brand;
 
 /**
@@ -19,5 +20,7 @@ class SetBrandArchived
         }
 
         $brand->update(['archived_at' => $archived ? now() : null]);
+
+        NotifyBrandsChangedJob::send();
     }
 }

@@ -5,7 +5,7 @@
 **Spec**: `docs/specs/0014-central-owned-brands/index.md`
 **Sample reply**: `docs/central-brands-sample.json`
 
-Brands (name, logo, colors, website) are managed in PayHub Central. Each PayHub deployment asks Central for the full list about every 5 minutes and keeps its own saved copy, so client payment pages keep working when Central is down.
+Brands (name, logo, colors, website) are managed in PayHub Central. When a brand changes, Central sends each PayHub a small ping (`POST {base_url}/api/central/v1/brands/changed`, no body, same token) and that PayHub pulls the full list at once. Each PayHub also pulls every hour as a safety net, and keeps its own saved copy, so client payment pages keep working when Central is down.
 
 If the reply must change in a way that breaks a deployment, the version becomes v2 with a new path, and v1 keeps working until every deployment has moved.
 
@@ -86,4 +86,4 @@ Treat any non 200 reply as "unavailable": change nothing, keep your saved copy, 
 
 ## What PayHub does with it
 
-See the PayHub handoff list in the spec: a scheduled job every 5 minutes upserts brands by slug in one transaction, downloads a logo only when `logo_hash` differs, never deletes a local brand, and hides archived brands from pickers for new work.
+See the PayHub handoff list in the spec: a job (run on Central's ping and every hour) upserts brands by slug in one transaction, downloads a logo only when `logo_hash` differs, never deletes a local brand, and hides archived brands from pickers for new work.

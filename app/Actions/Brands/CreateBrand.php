@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Brands;
 
+use App\Jobs\NotifyBrandsChangedJob;
 use App\Models\Brand;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\UploadedFile;
@@ -28,7 +29,10 @@ class CreateBrand
         try {
             for ($attempt = 1; ; $attempt++) {
                 try {
-                    return Brand::create([...$data, ...$stored, 'slug' => $this->freeSlug($data['name'])]);
+                    $brand = Brand::create([...$data, ...$stored, 'slug' => $this->freeSlug($data['name'])]);
+                    NotifyBrandsChangedJob::send();
+
+                    return $brand;
                 } catch (UniqueConstraintViolationException $e) {
                     // Another save took the slug between our check and our insert: pick again.
                     if ($attempt >= self::ATTEMPTS) {

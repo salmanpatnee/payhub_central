@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Actions\Brands;
 
+use App\Jobs\NotifyBrandsChangedJob;
 use App\Models\Brand;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -35,6 +36,8 @@ class UpdateBrand
         if ($stored !== []) {
             $this->logos->delete($oldPath);
         }
+
+        NotifyBrandsChangedJob::send();
 
         return $brand;
     }
