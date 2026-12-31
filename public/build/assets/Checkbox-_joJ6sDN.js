@@ -20,45 +20,30 @@ import {
     kn as b,
     mt as x,
     ot as S,
-    pr as C,
-    q as w,
-    rt as T,
-    s as E,
-    sn as D,
-    st as O,
-    tn as k,
-    wt as A,
-    yr as j,
+    q as C,
+    rt as w,
+    s as T,
+    st as E,
+    tn as D,
+    yr as O,
 } from './wayfinder-CkT5m4Ms.js';
-import {
-    a as M,
-    i as N,
-    s as ee,
-    t as P,
-} from './useForwardExpose-BRQ1xbkl.js';
-import { t as F } from './useForwardPropsEmits-DkjsKK2s.js';
-import { t as I } from './check-C4_s3SWr.js';
-import { s as L } from './shared-DvgdDRCz.js';
-import {
-    B as R,
-    H as z,
-    P as B,
-    R as V,
-    U as H,
-    V as U,
-    z as W,
-} from './app-Dj6f1_l0.js';
-function G(e) {
-    return typeof e == `string` ? `'${e}'` : new ne().serialize(e);
+import { a as k, s as ee, t as A } from './useForwardExpose-BRQ1xbkl.js';
+import { t as j } from './useForwardPropsEmits-DkjsKK2s.js';
+import { n as M, r as N, t as P } from './VisuallyHiddenInput-BcXObtEc.js';
+import { t as F } from './check-C4_s3SWr.js';
+import { s as I } from './shared-DvgdDRCz.js';
+import { B as L, P as R, R as z, V as B, z as V } from './app-QQDliPhS.js';
+function H(e) {
+    return typeof e == `string` ? `'${e}'` : new K().serialize(e);
 }
-var te = ` _-,;:!?.'"()[]{}@*/\\&#%\`^+<=>|~$0123456789abcdefghijklmnopqrstuvwxyz`,
-    K = (function () {
+var U = ` _-,;:!?.'"()[]{}@*/\\&#%\`^+<=>|~$0123456789abcdefghijklmnopqrstuvwxyz`,
+    W = (function () {
         let e = new Uint8Array(128);
-        for (let t = 0; t < 69; t++) e[te.charCodeAt(t)] = t + 1;
+        for (let t = 0; t < 69; t++) e[U.charCodeAt(t)] = t + 1;
         for (let t = 65; t <= 90; t++) e[t] = e[t + 32];
         return e;
     })();
-function q(e, t) {
+function G(e, t) {
     if (e === t) return 0;
     let n = Math.min(e.length, t.length),
         r = 0;
@@ -66,24 +51,24 @@ function q(e, t) {
         let n = e.charCodeAt(i),
             a = t.charCodeAt(i);
         if (n === a) continue;
-        let o = n < 128 && K[n] ? K[n] : n + 128,
-            s = a < 128 && K[a] ? K[a] : a + 128;
+        let o = n < 128 && W[n] ? W[n] : n + 128,
+            s = a < 128 && W[a] ? W[a] : a + 128;
         if (o !== s) return o < s ? -1 : 1;
         r === 0 && (r = n > a ? -1 : 1);
     }
     return e.length === t.length ? r : e.length < t.length ? -1 : 1;
 }
-var ne = (function () {
+var K = (function () {
     class e {
         #e = new Map();
         compare(e, t) {
             let n = typeof e,
                 r = typeof t;
             return n === `string` && r === `string`
-                ? q(e, t)
+                ? G(e, t)
                 : n === `number` && r === `number`
                   ? e - t
-                  : q(this.serialize(e, !0), this.serialize(t, !0));
+                  : G(this.serialize(e, !0), this.serialize(t, !0));
         }
         serialize(e, t) {
             if (e === null) return `null`;
@@ -119,7 +104,7 @@ var ne = (function () {
                         : `(${this.serialize(t)})`)
                 );
             }
-            let i = Object.keys(e).sort(q),
+            let i = Object.keys(e).sort(G),
                 a = `${r}{`;
             for (let t = 0; t < i.length; t++) {
                 let n = i[t];
@@ -208,164 +193,16 @@ var ne = (function () {
         };
     return e;
 })();
-function J(e, t) {
-    return e === t || G(e) === G(t);
+function q(e, t) {
+    return e === t || H(e) === H(t);
 }
-function Y(e) {
+function J(e) {
     return e == null;
 }
-function X(e, t) {
-    return Y(e) ? !1 : Array.isArray(e) ? e.some((e) => J(e, t)) : J(e, t);
+function Y(e, t) {
+    return J(e) ? !1 : Array.isArray(e) ? e.some((e) => q(e, t)) : q(e, t);
 }
-function re(e) {
-    return T(() => !C(e) || !!N(e)?.closest(`form`));
-}
-function ie() {
-    let e = A()?.vnode?.scopeId;
-    return e ? { [e]: `` } : {};
-}
-var Z = _({
-        inheritAttrs: !1,
-        __name: `VisuallyHiddenInputBubble`,
-        props: {
-            name: { type: String, required: !0 },
-            value: { type: null, required: !0 },
-            checked: { type: Boolean, required: !1, default: void 0 },
-            required: { type: Boolean, required: !1 },
-            disabled: { type: Boolean, required: !1 },
-            feature: { type: String, required: !1, default: `fully-hidden` },
-        },
-        setup(e) {
-            let t = e,
-                { primitiveElement: n, currentElement: r } = H(),
-                i = T(() => t.checked ?? t.value);
-            return (
-                b(i, (e, t) => {
-                    if (!r.value) return;
-                    let n = r.value,
-                        i = window.HTMLInputElement.prototype,
-                        a = Object.getOwnPropertyDescriptor(i, `value`).set;
-                    if (a && e !== t) {
-                        let t = new Event(`input`, { bubbles: !0 }),
-                            r = new Event(`change`, { bubbles: !0 });
-                        (a.call(n, e), n.dispatchEvent(t), n.dispatchEvent(r));
-                    }
-                }),
-                (e, r) => (
-                    k(),
-                    f(
-                        U,
-                        u(
-                            { ref_key: `primitiveElement`, ref: n },
-                            { ...t, ...e.$attrs },
-                            { as: `input` },
-                        ),
-                        null,
-                        16,
-                    )
-                )
-            );
-        },
-    }),
-    ae = _({
-        inheritAttrs: !1,
-        __name: `VisuallyHiddenInput`,
-        props: {
-            name: { type: String, required: !0 },
-            value: { type: null, required: !0 },
-            checked: { type: Boolean, required: !1, default: void 0 },
-            required: { type: Boolean, required: !1 },
-            disabled: { type: Boolean, required: !1 },
-            feature: { type: String, required: !1, default: `fully-hidden` },
-        },
-        setup(e) {
-            let t = e,
-                n = T(
-                    () =>
-                        typeof t.value == `object` &&
-                        Array.isArray(t.value) &&
-                        t.value.length === 0 &&
-                        t.required,
-                ),
-                r = T(() =>
-                    typeof t.value == `string` ||
-                    typeof t.value == `number` ||
-                    typeof t.value == `boolean` ||
-                    t.value === null ||
-                    t.value === void 0
-                        ? [{ name: t.name, value: t.value }]
-                        : typeof t.value == `object` && Array.isArray(t.value)
-                          ? t.value.flatMap((e, n) =>
-                                typeof e == `object`
-                                    ? Object.entries(e).map(([e, r]) => ({
-                                          name: `${t.name}[${n}][${e}]`,
-                                          value: r,
-                                      }))
-                                    : { name: `${t.name}[${n}]`, value: e },
-                            )
-                          : t.value !== null &&
-                              typeof t.value == `object` &&
-                              !Array.isArray(t.value)
-                            ? Object.entries(t.value).map(([e, n]) => ({
-                                  name: `${t.name}[${e}]`,
-                                  value: n,
-                              }))
-                            : [],
-                );
-            return (i, a) => (
-                k(),
-                O(
-                    w,
-                    null,
-                    [
-                        S(` We render single input if it's required `),
-                        n.value
-                            ? (k(),
-                              f(
-                                  Z,
-                                  u(
-                                      { key: e.name },
-                                      { ...t, ...i.$attrs },
-                                      { name: e.name, value: e.value },
-                                  ),
-                                  null,
-                                  16,
-                                  [`name`, `value`],
-                              ))
-                            : (k(!0),
-                              O(
-                                  w,
-                                  { key: 1 },
-                                  D(
-                                      r.value,
-                                      (e) => (
-                                          k(),
-                                          f(
-                                              Z,
-                                              u(
-                                                  { key: e.name },
-                                                  { ref_for: !0 },
-                                                  { ...t, ...i.$attrs },
-                                                  {
-                                                      name: e.name,
-                                                      value: e.value,
-                                                  },
-                                              ),
-                                              null,
-                                              16,
-                                              [`name`, `value`],
-                                          )
-                                      ),
-                                  ),
-                                  128,
-                              )),
-                    ],
-                    2112,
-                )
-            );
-        },
-    }),
-    oe = _({
+var X = _({
         __name: `RovingFocusItem`,
         props: {
             tabStopId: { type: String, required: !1 },
@@ -377,11 +214,11 @@ var Z = _({
         },
         setup(e) {
             let n = e,
-                i = B(),
+                i = R(),
                 a = t(),
-                o = T(() => n.tabStopId || a),
-                l = T(() => i.currentTabStopId.value === o.value),
-                { getItems: u, CollectionItem: p } = z();
+                o = w(() => n.tabStopId || a),
+                l = w(() => i.currentTabStopId.value === o.value),
+                { getItems: u, CollectionItem: p } = B();
             (d(() => {
                 n.focusable && i.onFocusableItemAdd();
             }),
@@ -404,7 +241,7 @@ var Z = _({
                     return;
                 }
                 if (e.target !== e.currentTarget) return;
-                let t = W(e, i.orientation.value, i.dir.value);
+                let t = V(e, i.orientation.value, i.dir.value);
                 if (t !== void 0) {
                     if (
                         e.metaKey ||
@@ -423,12 +260,12 @@ var Z = _({
                     else if (t === `prev` || t === `next`) {
                         t === `prev` && r.reverse();
                         let n = r.indexOf(e.currentTarget);
-                        r = i.loop.value ? R(r, n + 1) : r.slice(n + 1);
+                        r = i.loop.value ? L(r, n + 1) : r.slice(n + 1);
                     }
-                    s(() => V(r));
+                    s(() => z(r));
                 }
             }
-            let { forwardRef: _, currentElement: S } = P(),
+            let { forwardRef: _, currentElement: S } = A(),
                 C = h();
             (b(
                 S,
@@ -437,12 +274,12 @@ var Z = _({
                 },
                 { immediate: !0, flush: `post` },
             ),
-                M(C, `keydown`, g));
-            function w(e) {
+                k(C, `keydown`, g));
+            function T(e) {
                 C.value = e.currentTarget;
             }
             return (t, n) => (
-                k(),
+                D(),
                 f(v(p), null, {
                     default: c(() => [
                         x(
@@ -462,7 +299,7 @@ var Z = _({
                                 }),
                                 onFocus: (n[1] ||= (e) =>
                                     v(i).onItemFocus(o.value)),
-                                onFocusin: w,
+                                onFocusin: T,
                             },
                             {
                                 default: c(() => [m(t.$slots, `default`)]),
@@ -484,16 +321,16 @@ var Z = _({
             );
         },
     }),
-    [se, ce] = e(`CheckboxGroupRoot`),
-    [le, ue] = e(`FieldRoot`);
+    [te, ne] = e(`CheckboxGroupRoot`),
+    [re, Z] = e(`FieldRoot`);
 function Q(e) {
     return e === `indeterminate`;
 }
 function $(e) {
     return Q(e) ? `indeterminate` : e ? `checked` : `unchecked`;
 }
-var [de, fe] = e(`CheckboxRoot`),
-    pe = _({
+var [ie, ae] = e(`CheckboxRoot`),
+    oe = _({
         inheritAttrs: !1,
         __name: `CheckboxRoot`,
         props: {
@@ -513,20 +350,20 @@ var [de, fe] = e(`CheckboxRoot`),
         setup(e, { emit: t }) {
             let n = e,
                 r = t,
-                { forwardRef: a, currentElement: s } = P(),
-                h = se(null),
-                _ = le(null),
+                { forwardRef: a, currentElement: s } = A(),
+                h = te(null),
+                _ = re(null),
                 x = ee(n, `modelValue`, r, {
                     defaultValue: n.defaultValue ?? n.falseValue,
                     passive: n.modelValue === void 0,
                 }),
-                C = T(() => {
+                T = w(() => {
                     let e = h?.max.value;
-                    if (Y(e)) return !1;
+                    if (J(e)) return !1;
                     let t = h.modelValue.value ?? [];
-                    return !X(t, n.value) && t.length >= e;
+                    return !Y(t, n.value) && t.length >= e;
                 }),
-                E = T(
+                O = w(
                     () =>
                         !!(
                             h?.disabled.value ||
@@ -534,104 +371,104 @@ var [de, fe] = e(`CheckboxRoot`),
                             _?.disabled.value
                         ),
                 ),
-                D = T(() => E.value || C.value),
-                A = T(() => !!_ && !h),
-                j = T(() => n.id ?? (A.value ? _?.fieldId.value : void 0)),
-                M = T(() => n.name ?? _?.name.value),
-                N = T(() => (_ ? n.required || _.required.value : n.required)),
-                F = T(() => J(x.value, n.trueValue)),
-                I = T(() =>
-                    Y(h?.modelValue.value)
+                k = w(() => O.value || T.value),
+                j = w(() => !!_ && !h),
+                F = w(() => n.id ?? (j.value ? _?.fieldId.value : void 0)),
+                I = w(() => n.name ?? _?.name.value),
+                L = w(() => (_ ? n.required || _.required.value : n.required)),
+                R = w(() => q(x.value, n.trueValue)),
+                z = w(() =>
+                    J(h?.modelValue.value)
                         ? x.value === `indeterminate`
                             ? `indeterminate`
-                            : F.value
-                        : X(h.modelValue.value, n.value),
+                            : R.value
+                        : Y(h.modelValue.value, n.value),
                 );
-            function L() {
-                if (D.value) return;
-                let e = I.value !== !0;
-                if (Y(h?.modelValue.value))
+            function B() {
+                if (k.value) return;
+                let e = z.value !== !0;
+                if (J(h?.modelValue.value))
                     x.value === `indeterminate`
                         ? (x.value = n.trueValue)
-                        : (x.value = F.value ? n.falseValue : n.trueValue);
+                        : (x.value = R.value ? n.falseValue : n.trueValue);
                 else {
                     let e = [...(h.modelValue.value || [])];
-                    if (X(e, n.value)) {
-                        let t = e.findIndex((e) => J(e, n.value));
+                    if (Y(e, n.value)) {
+                        let t = e.findIndex((e) => q(e, n.value));
                         e.splice(t, 1);
                     } else e.push(n.value);
                     h.modelValue.value = e;
                 }
-                A.value && _?.handleControlInput({ value: e });
+                j.value && _?.handleControlInput({ value: e });
             }
-            b(I, (e) => {
-                A.value && _?.reportControlState({ filled: e === !0 });
+            b(z, (e) => {
+                j.value && _?.reportControlState({ filled: e === !0 });
             });
-            let R = re(s),
-                z = ie(),
-                B = p(),
-                V = T(() => {
-                    if (!B[`aria-label`])
-                        return j.value && s.value
-                            ? document.querySelector(`[for="${j.value}"]`)
+            let V = N(s),
+                H = M(),
+                U = p(),
+                W = w(() => {
+                    if (!U[`aria-label`])
+                        return F.value && s.value
+                            ? document.querySelector(`[for="${F.value}"]`)
                                   ?.innerText
                             : void 0;
                 });
-            function H() {
+            function G() {
                 let e = (e, t) => [e, t].filter(Boolean).join(` `) || void 0;
                 return {
                     'aria-labelledby': e(
-                        B[`aria-labelledby`],
-                        A.value ? _?.labelId.value : void 0,
+                        U[`aria-labelledby`],
+                        j.value ? _?.labelId.value : void 0,
                     ),
                     'aria-describedby': e(
-                        B[`aria-describedby`],
+                        U[`aria-describedby`],
                         _?.describedBy.value,
                     ),
                     'aria-invalid':
-                        B[`aria-invalid`] ?? (_?.invalid.value || void 0),
+                        U[`aria-invalid`] ?? (_?.invalid.value || void 0),
                 };
             }
-            function U() {
+            function K() {
                 _?.handleControlFocus();
             }
-            function W() {
-                A.value
+            function ne() {
+                j.value
                     ? _?.handleControlBlur()
                     : _?.reportControlState({ focused: !1, touched: !0 });
             }
-            let G;
+            let Z;
             return (
                 d(() => {
-                    A.value &&
-                        (G = _?.registerControl({
-                            id: () => j.value,
+                    j.value &&
+                        (Z = _?.registerControl({
+                            id: () => F.value,
                             element: () => s.value,
-                            getValue: () => I.value,
+                            getValue: () => z.value,
                             required: () => n.required,
                             isFilled: (e) => e === !0,
                         }));
                 }),
-                o(() => G?.()),
-                fe({ disabled: E, state: I }),
+                o(() => Z?.()),
+                ae({ disabled: O, state: z }),
                 (t, n) => (
-                    k(),
-                    O(
-                        w,
+                    D(),
+                    E(
+                        C,
                         null,
                         [
-                            (k(),
+                            (D(),
                             f(
-                                g(v(h)?.rovingFocus.value ? v(oe) : v(y)),
+                                g(v(h)?.rovingFocus.value ? v(X) : v(y)),
                                 u(
                                     {
                                         ...v(_)?.dataAttributes.value,
                                         ...t.$attrs,
-                                        ...v(z),
-                                        ...H(),
+                                        ...v(H),
+                                        ...G(),
                                     },
                                     {
-                                        id: j.value,
+                                        id: F.value,
                                         ref: v(a),
                                         role: `checkbox`,
                                         'as-child': e.asChild,
@@ -640,35 +477,35 @@ var [de, fe] = e(`CheckboxRoot`),
                                             e.as === `button`
                                                 ? `button`
                                                 : void 0,
-                                        'aria-checked': v(Q)(I.value)
+                                        'aria-checked': v(Q)(z.value)
                                             ? `mixed`
-                                            : I.value,
-                                        'aria-required': N.value,
+                                            : z.value,
+                                        'aria-required': L.value,
                                         'aria-label':
-                                            t.$attrs[`aria-label`] || V.value,
-                                        'data-state': v($)(I.value),
-                                        'aria-disabled': D.value
+                                            t.$attrs[`aria-label`] || W.value,
+                                        'data-state': v($)(z.value),
+                                        'aria-disabled': k.value
                                             ? `true`
                                             : void 0,
-                                        'data-disabled': E.value ? `` : void 0,
-                                        disabled: E.value,
+                                        'data-disabled': O.value ? `` : void 0,
+                                        disabled: O.value,
                                         focusable: v(h)?.rovingFocus.value
-                                            ? !E.value
+                                            ? !O.value
                                             : void 0,
                                         onKeydown: i(
                                             l(() => {}, [`prevent`]),
                                             [`enter`],
                                         ),
-                                        onClick: L,
-                                        onFocus: U,
-                                        onBlur: W,
+                                        onClick: B,
+                                        onFocus: K,
+                                        onBlur: ne,
                                     },
                                 ),
                                 {
                                     default: c(() => [
                                         m(t.$slots, `default`, {
                                             modelValue: v(x),
-                                            state: I.value,
+                                            state: z.value,
                                         }),
                                     ]),
                                     _: 3,
@@ -690,21 +527,21 @@ var [de, fe] = e(`CheckboxRoot`),
                                     `onKeydown`,
                                 ],
                             )),
-                            v(R) && M.value && !v(h)
-                                ? (k(),
+                            v(V) && I.value && !v(h)
+                                ? (D(),
                                   f(
-                                      v(ae),
+                                      v(P),
                                       u(
                                           {
                                               key: 0,
                                               type: `checkbox`,
-                                              checked: !!I.value,
-                                              name: M.value,
+                                              checked: !!z.value,
+                                              name: I.value,
                                               value: e.value,
-                                              disabled: E.value,
-                                              required: N.value,
+                                              disabled: O.value,
+                                              required: L.value,
                                           },
-                                          v(z),
+                                          v(H),
                                       ),
                                       null,
                                       16,
@@ -724,7 +561,7 @@ var [de, fe] = e(`CheckboxRoot`),
             );
         },
     }),
-    me = _({
+    se = _({
         __name: `CheckboxIndicator`,
         props: {
             forceMount: { type: Boolean, required: !1 },
@@ -732,10 +569,10 @@ var [de, fe] = e(`CheckboxRoot`),
             as: { type: null, required: !1, default: `span` },
         },
         setup(e) {
-            let { forwardRef: t } = P(),
-                r = de();
+            let { forwardRef: t } = A(),
+                r = ie();
             return (i, a) => (
-                k(),
+                D(),
                 f(
                     v(n),
                     {
@@ -782,7 +619,7 @@ var [de, fe] = e(`CheckboxRoot`),
             );
         },
     }),
-    he = _({
+    ce = _({
         __name: `Checkbox`,
         props: {
             defaultValue: {},
@@ -802,14 +639,14 @@ var [de, fe] = e(`CheckboxRoot`),
         setup(e, { emit: t }) {
             let n = e,
                 r = t,
-                i = L(n, `class`),
-                o = F(i, r);
+                i = I(n, `class`),
+                o = j(i, r);
             return (e, t) => (
-                k(),
+                D(),
                 f(
-                    v(pe),
+                    v(oe),
                     u({ 'data-slot': `checkbox` }, v(o), {
-                        class: v(E)(
+                        class: v(T)(
                             `peer border-input data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:border-primary focus-visible:border-ring focus-visible:ring-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-4 shrink-0 rounded-[4px] border shadow-xs transition-shadow outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50`,
                             n.class,
                         ),
@@ -817,15 +654,15 @@ var [de, fe] = e(`CheckboxRoot`),
                     {
                         default: c((t) => [
                             x(
-                                v(me),
+                                v(se),
                                 {
                                     'data-slot': `checkbox-indicator`,
                                     class: `grid place-content-center text-current transition-none`,
                                 },
                                 {
                                     default: c(() => [
-                                        m(e.$slots, `default`, j(a(t)), () => [
-                                            x(v(I), { class: `size-3.5` }),
+                                        m(e.$slots, `default`, O(a(t)), () => [
+                                            x(v(F), { class: `size-3.5` }),
                                         ]),
                                     ]),
                                     _: 2,
@@ -841,4 +678,4 @@ var [de, fe] = e(`CheckboxRoot`),
             );
         },
     });
-export { he as t };
+export { ce as t };

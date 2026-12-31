@@ -17,9 +17,9 @@ import {
     tn as h,
 } from './wayfinder-CkT5m4Ms.js';
 import { t as g } from './Label-BxdUhLkD.js';
-import { t as _ } from './PasswordInput-MoEXHSvc.js';
+import { t as _ } from './PasswordInput-DziG33k-.js';
 import { t as v } from './InputError-Ci-3ueyE.js';
-import { t as y } from './Spinner-D4RS7SJf.js';
+import { t as y } from './Spinner-B1hx3eb6.js';
 var b = (e) => ({ url: b.url(e), method: `post` });
 ((b.definition = { methods: [`post`], url: `/user/confirm-password` }),
     (b.url = (e) => b.definition.url + l(e)),

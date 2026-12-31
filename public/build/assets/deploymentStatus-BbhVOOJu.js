@@ -1,7 +1,7 @@
 var e = {
     live: { variant: `success`, label: `Live` },
     unavailable: { variant: `danger`, label: `Unavailable` },
-    paused: { variant: `neutral`, label: `Paused` },
+    paused: { variant: `neutral`, label: `Inactive` },
 };
 function t(t) {
     return t === `new` ? null : e[t];

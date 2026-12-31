@@ -28,10 +28,10 @@ import {
     n as w,
     r as T,
     t as E,
-} from './DateRangePicker-DHVQ7gZ5.js';
+} from './DateRangePicker-CuGymn8W.js';
 import { t as D } from './createLucideIcon-CkBIJ9Jv.js';
 import { t as O } from './inbox-BRE-Yt-e.js';
-import { h as k, k as A, s as j } from './app-Dj6f1_l0.js';
+import { c as k, h as A, k as j } from './app-QQDliPhS.js';
 import { t as M } from './formatMoney-CEozDkdg.js';
 import {
     a as N,
@@ -43,7 +43,7 @@ import {
     t as L,
 } from './TableRow-BmD8ouLp.js';
 import { t as R } from './Card-De7WUv9d.js';
-import { n as z, t as B } from './deploymentStatus-DAZueO0e.js';
+import { n as z, t as B } from './deploymentStatus-BbhVOOJu.js';
 import { t as V } from './EmptyState-BnSisYvS.js';
 import { t as H } from './PageHeader-CjPYCPzI.js';
 var U = D({
@@ -584,7 +584,7 @@ var G = { class: `flex items-center gap-3` },
                                                                     class: `inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 font-medium text-warning ring-1 ring-warning-border ring-inset`,
                                                                 },
                                                                 [
-                                                                    u(s(A), {
+                                                                    u(s(j), {
                                                                         class: `size-3`,
                                                                         'aria-hidden': `true`,
                                                                     }),
@@ -656,7 +656,7 @@ var G = { class: `flex items-center gap-3` },
     },
     be = { class: `grid grid-cols-1 gap-4 lg:grid-cols-2` },
     xe = o({
-        layout: { breadcrumbs: [{ title: `Dashboard`, href: k() }] },
+        layout: { breadcrumbs: [{ title: `Dashboard`, href: A() }] },
         __name: `Dashboard`,
         props: { deployments: {}, range: {} },
         setup(o) {
@@ -701,13 +701,13 @@ var G = { class: `flex items-center gap-3` },
             let D = g(
                 () => C.value.find((e) => e.key === T.value) ?? C.value[0],
             );
-            function k(e, t) {
+            function A(e, t) {
                 return t === `custom` ? e.custom : (e.periods?.[t] ?? null);
             }
-            let A = g(() =>
+            let j = g(() =>
                     [...b.deployments].sort((e, t) => {
-                        let n = k(e, T.value)?.links.total ?? null,
-                            r = k(t, T.value)?.links.total ?? null;
+                        let n = A(e, T.value)?.links.total ?? null,
+                            r = A(t, T.value)?.links.total ?? null;
                         return n === null || r === null
                             ? (n === null) - +(r === null)
                             : r - n;
@@ -722,7 +722,7 @@ var G = { class: `flex items-center gap-3` },
                     let e = {},
                         t = 0;
                     for (let n of b.deployments) {
-                        let r = k(n, T.value);
+                        let r = A(n, T.value);
                         if (r) {
                             t += r.paidCount;
                             for (let [t, n] of Object.entries(r.completed))
@@ -814,8 +814,8 @@ var G = { class: `flex items-center gap-3` },
                                           {
                                               key: 1,
                                               icon: s(O),
-                                              title: `No deployments yet`,
-                                              description: `Once a PayHub deployment is added, its payment numbers will show up here.`,
+                                              title: `No active deployments`,
+                                              description: `Add a PayHub deployment, or switch one to active, to see its payment numbers here.`,
                                           },
                                           {
                                               actions: e(() => [
@@ -828,7 +828,7 @@ var G = { class: `flex items-center gap-3` },
                                                                   s(f),
                                                                   {
                                                                       href: s(
-                                                                          j,
+                                                                          k,
                                                                       )(),
                                                                   },
                                                                   {
@@ -838,7 +838,7 @@ var G = { class: `flex items-center gap-3` },
                                                                                   ...(n[0] ||=
                                                                                       [
                                                                                           p(
-                                                                                              `Add deployment`,
+                                                                                              `Manage deployments`,
                                                                                               -1,
                                                                                           ),
                                                                                       ]),
@@ -959,7 +959,7 @@ var G = { class: `flex items-center gap-3` },
                                                                     ? `deployment has`
                                                                     : `deployments have`,
                                                             ) +
-                                                            ` no live numbers for this range (paused or not answering). The totals above leave ` +
+                                                            ` no live numbers for this range (not answering). The totals above leave ` +
                                                             x(
                                                                 N.value === 1
                                                                     ? `it`
@@ -975,7 +975,7 @@ var G = { class: `flex items-center gap-3` },
                                                       m,
                                                       null,
                                                       _(
-                                                          A.value,
+                                                          j.value,
                                                           (e) => (
                                                               y(),
                                                               r(

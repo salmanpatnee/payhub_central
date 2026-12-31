@@ -41,8 +41,8 @@ import {
 import { p as oe, s as se, t as M } from './useForwardExpose-BRQ1xbkl.js';
 import { n as ce, t as N } from './useForwardPropsEmits-DkjsKK2s.js';
 import { s as le } from './shared-DvgdDRCz.js';
-import { t as P } from './Input-DRNIlpOB.js';
-import { F, I, L, W as R } from './app-Dj6f1_l0.js';
+import { t as P } from './Input-D_jn7OUi.js';
+import { F, H as I, I as L, L as R } from './app-QQDliPhS.js';
 import { i as z, r as B } from './formatRelative-NlumQrE0.js';
 var [V, H] = e(`PopoverRoot`),
     U = v({
@@ -78,7 +78,7 @@ var [V, H] = e(`PopoverRoot`),
                 }),
                 (e, t) => (
                     O(),
-                    p(y(L), null, {
+                    p(y(R), null, {
                         default: s(() => [
                             m(e.$slots, `default`, {
                                 open: y(a),
@@ -112,7 +112,7 @@ var [V, H] = e(`PopoverRoot`),
                 (e, n) => (
                     O(),
                     p(
-                        y(I),
+                        y(L),
                         j(a(t)),
                         { default: s(() => [m(e.$slots, `default`)]), _: 3 },
                         16,
@@ -164,7 +164,7 @@ var [V, H] = e(`PopoverRoot`),
                 { forwardRef: a } = M(),
                 o = V();
             return (
-                R(),
+                I(),
                 (t, n) => (
                     O(),
                     p(
