@@ -53,7 +53,7 @@ class PullDeploymentJob implements ShouldBeUnique, ShouldQueue
         } catch (PullRefused $refused) {
             $this->skip(match (true) {
                 str_contains($refused->getMessage(), 'already running') => 'pull already running',
-                str_contains($refused->getMessage(), 'paused') => 'deployment paused',
+                str_contains($refused->getMessage(), 'inactive') => 'deployment inactive',
                 str_contains($refused->getMessage(), 'waiting') => 'deployment waiting',
                 default => 'deployment removed',
             });

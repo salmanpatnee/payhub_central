@@ -13,7 +13,7 @@ use App\Models\Pull;
 use App\Models\PullWindow;
 
 /**
- * Turns every deployment into a small array of safe display values for the Home page.
+ * Turns every active deployment into a small array of safe display values for the Home page.
  * Only named fields are copied out, so no token, full URL or raw reply can reach the browser.
  */
 class BuildDeploymentCards
@@ -31,7 +31,7 @@ class BuildDeploymentCards
     ) {}
 
     /**
-     * @param  array{from: string, to: string}|null  $range  A custom day range, fetched live for active deployments.
+     * @param  array{from: string, to: string}|null  $range  A custom day range, fetched live.
      * @return list<array{
      *     id: int,
      *     name: string,
@@ -59,6 +59,7 @@ class BuildDeploymentCards
 
         $deployments = Deployment::query()
             ->select(['id', 'name', 'slug', 'base_url', 'is_active'])
+            ->where('is_active', true)
             ->with([
                 'latestPull' => fn ($query) => $query->select($pullColumns),
                 'latestGoodPull' => fn ($query) => $query->select($pullColumns)->with([
@@ -87,8 +88,8 @@ class BuildDeploymentCards
                 'updatedAt' => $good?->pulled_at->toIso8601String(),
                 'timezone' => $good?->timezone,
                 'periods' => $good ? $this->periods($good) : null,
-                // Null means no live numbers for the range (paused, or PayHub did not answer). Never zero.
-                'custom' => $range !== null && $deployment->is_active ? $this->range->handle($deployment->id, $range) : null,
+                // Null means no live numbers for the range (PayHub did not answer). Never zero.
+                'custom' => $range !== null ? $this->range->handle($deployment->id, $range) : null,
             ];
         })->all());
     }

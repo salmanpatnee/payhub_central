@@ -108,7 +108,7 @@ class DeploymentController extends Controller
 
         Inertia::flash('toast', [
             'type' => 'success',
-            'message' => $active ? __('Deployment resumed.') : __('Deployment paused.'),
+            'message' => $active ? __('Deployment set to active.') : __('Deployment set to inactive.'),
         ]);
 
         // Back to the list when the click came from the list, else the Deployment page. Only these two targets.

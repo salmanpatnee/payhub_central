@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { formatMoney } from '@/lib/formatMoney';
 import { formatDayRange } from '@/lib/formatWindowRange';
 import { dashboard } from '@/routes';
-import { create } from '@/routes/deployments';
+import { index } from '@/routes/deployments';
 import type {
     DateRange,
     DeploymentCard as DeploymentCardData,
@@ -164,12 +164,12 @@ defineOptions({
         <EmptyState
             v-if="deployments.length === 0"
             :icon="Inbox"
-            title="No deployments yet"
-            description="Once a PayHub deployment is added, its payment numbers will show up here."
+            title="No active deployments"
+            description="Add a PayHub deployment, or switch one to active, to see its payment numbers here."
         >
             <template #actions>
                 <Button as-child>
-                    <Link :href="create()">Add deployment</Link>
+                    <Link :href="index()">Manage deployments</Link>
                 </Button>
             </template>
         </EmptyState>
@@ -225,8 +225,8 @@ defineOptions({
             >
                 {{ missingCount }}
                 {{ missingCount === 1 ? 'deployment has' : 'deployments have' }}
-                no live numbers for this range (paused or not answering). The
-                totals above leave
+                no live numbers for this range (not answering). The totals above
+                leave
                 {{ missingCount === 1 ? 'it' : 'them' }} out.
             </p>
 

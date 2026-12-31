@@ -168,7 +168,7 @@ Last updated: 2026-10-30
 | Footer | `space-y-2 text-xs text-muted-foreground` |
 | Warning chip | `inline-flex items-center gap-1 rounded-full bg-warning-soft px-2 py-0.5 font-medium text-warning ring-1 ring-warning-border ring-inset`, `TriangleAlert size-3` |
 
-**Pattern notes:** the whole card is the link, so keep one link per card. No domain line, no avatar, no outcome bar. Grid is `grid-cols-1 lg:grid-cols-2`. Money uses the table and `formatMoney`. Tile colours are status colours (and blue `info` for the neutral Links count), always with a word. Numbers are never faded on Unavailable or Paused cards.
+**Pattern notes:** the whole card is the link, so keep one link per card. No domain line, no avatar, no outcome bar. Grid is `grid-cols-1 lg:grid-cols-2`. Money uses the table and `formatMoney`. Tile colours are status colours (and blue `info` for the neutral Links count), always with a word. Numbers are never faded on Unavailable cards. Inactive deployments have no card.
 
 ### Summary tile (Dashboard)
 
@@ -380,12 +380,29 @@ Last updated: 2026-10-30
 | --- | --- |
 | Button | kit `Button` `variant="outline" size="icon-sm"` (`size-8`) |
 | Edit | `Pencil` icon, inside a `Link` (`as-child`) |
-| Pause / Resume | `Pause` icon, `Play` when paused, `Spinner` while saving |
+| Active / Inactive | not a button: kit `Switch` in its own "Active" column with the word beside it, disabled while saving |
 | Remove | `Trash2` icon, `class="text-danger hover:text-danger"` |
 | Wrapper | `flex items-center justify-end gap-2` |
 | Labels | `title` for the hover tooltip and `aria-label` with the row name ("Edit Acme Pay") |
 
 **Pattern notes:** every icon button needs both `title` and an `aria-label` that names the row. Page level actions ("Add deployment", "Add staff") keep text.
+
+### Active switch (on / off in a list row)
+
+File: `resources/js/components/ui/switch/Switch.vue`, `resources/js/pages/deployments/Index.vue`
+Last updated: 2026-12-31
+
+| Property | Class |
+| --- | --- |
+| Track | `h-5 w-9 rounded-full border border-transparent shadow-xs` |
+| Track off / on | `bg-input`, `data-[state=checked]:bg-primary` |
+| Thumb | `size-4 rounded-full bg-background`, `data-[state=checked]:translate-x-4` |
+| Focus | `focus-visible:ring-[3px] focus-visible:ring-ring` |
+| Disabled | `disabled:cursor-not-allowed disabled:opacity-50` (while saving) |
+| Word beside it | `text-sm text-muted-foreground` ("Active" / "Inactive") |
+| Cell | `px-4 py-3`, inside `flex items-center gap-2` |
+
+**Pattern notes:** use it for a setting that saves at once, with no confirm step. Always show the word beside it, so the state never relies on colour alone, and give it an `aria-label` with the row name.
 
 ### Deployment page header (Split Toolbar)
 

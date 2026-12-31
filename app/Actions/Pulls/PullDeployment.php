@@ -67,7 +67,7 @@ class PullDeployment
     private function assertPullable(Deployment $deployment): void
     {
         if (! $deployment->is_active) {
-            throw new PullRefused('This deployment is paused. Turn it on first.');
+            throw new PullRefused('This deployment is inactive. Turn it on first.');
         }
 
         if ($deployment->do_not_pull_before?->isFuture()) {

@@ -5,7 +5,7 @@ import type { DeploymentState } from '@/types';
 const badges = {
     live: { variant: 'success', label: 'Live' },
     unavailable: { variant: 'danger', label: 'Unavailable' },
-    paused: { variant: 'neutral', label: 'Paused' },
+    paused: { variant: 'neutral', label: 'Inactive' },
 } as const;
 
 export function statusBadge(state: DeploymentState) {

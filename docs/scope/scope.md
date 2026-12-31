@@ -217,7 +217,7 @@ An admin adds staff logins with a password they type, edits a name or email, set
 - [x] Test it: `/test manage staff logins`
 Spec [0013](../specs/0013-manage-staff-logins.md) - code in `app/Http/Controllers/StaffController.php`, `app/Actions/Staff/`, `resources/js/pages/staff/`
 
-### 14. Deployments list page
+### 14. Deployments list page · done
 A Deployments page in the sidebar lists every deployment in a table with its status and the actions Edit, Pause or Resume and Remove. Add deployment moves to a button on that page.
 **Done when:** the sidebar shows Deployments instead of Add deployment, the page lists all deployments with status, and each row can be edited, paused, resumed or removed without opening the deployment first.
 - [x] Design it (spec): `/architect deployments list page`

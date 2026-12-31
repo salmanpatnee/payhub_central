@@ -20,7 +20,7 @@ The Laravel side of the dashboard: the models that hold deployments and saved pu
 | `Actions/Pulls/DispatchDuePulls.php` | Every 5 minutes: queues one `PullDeploymentJob` for each active, present deployment that is not waiting, then writes the heartbeat as the last step (spec 0008) |
 | `Jobs/PullDeploymentJob.php` | One scheduled pull for one deployment id. Unique per deployment, 20 second limit, one try (the next run is the retry). Refused pulls only log a fixed line (spec 0008) |
 | `Actions/Scheduler/SchedulerHealth.php` | The heartbeat in the cache and `isStale()` (no beat for 10 minutes, an old waiting job, or a recent failed job). Feeds the `scheduler` prop that shows the banner (spec 0008) |
-| `Actions/Home/BuildDeploymentCards.php` | The Home page cards: one plain array per deployment (domain host only, state, reason, three periods). Selects only safe columns, so the token and raw reply never load. Fixed query count (spec 0007) |
+| `Actions/Home/BuildDeploymentCards.php` | The Home page cards: one plain array per active deployment (domain host only, state, reason, three periods). Selects only safe columns, so the token and raw reply never load. Fixed query count (spec 0007) |
 | `Http/Controllers/HomeController.php` | The Home page (the `dashboard` route). Passes the card arrays from `BuildDeploymentCards` to the Dashboard page, never a model (spec 0007) |
 | `Console/Commands/PullDeploymentCommand.php` | `php artisan pulls:run {key}`. Prints one line and exits 1 on a failed pull or refusal (spec 0006) |
 | `Actions/Deployments/BuildDeploymentDetail.php`, `DeploymentStatus.php` | The Deployment page: one safe array with all four windows (`windows` is null when there is no good pull), and the state, reason and domain rules that Home and the page share (spec 0009) |
@@ -57,6 +57,7 @@ php artisan pulls:run payhub1   # Pull one deployment's summary by hand (needs t
 
 ## Gotchas
 
+- Inactive means `is_active` is false, and the status state is still named `paused` in code. Inactive deployments are not pulled and have no dashboard card, but stay on the Deployments list and their own page.
 - `Deployment` lowercases the slug when it is set. Validation must still refuse capital letters rather than rely on this, because the slug has to match the reply's `deployment.key` exactly.
 - A deployment is soft deleted, and the `pulls` foreign key is `restrict`, so `forceDelete()` on a deployment that has pulls throws on purpose. The slug stays reserved forever, so unique rules must not use `withoutTrashed()`.
 - `Pull::deployment()` includes removed deployments (`withTrashed()`), so old pulls still resolve their deployment.

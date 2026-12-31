@@ -101,7 +101,7 @@ it('makes no request and saves nothing when the deployment was paused after queu
 
     Http::assertNothingSent();
     expect(Pull::query()->count())->toBe(0);
-    $log->shouldHaveReceived('info')->with('Scheduled pull skipped: deployment paused.', ['deployment_id' => $deployment->id])->once();
+    $log->shouldHaveReceived('info')->with('Scheduled pull skipped: deployment inactive.', ['deployment_id' => $deployment->id])->once();
 });
 
 // covers: AC-3, AC-6

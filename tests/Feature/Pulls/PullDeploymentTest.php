@@ -439,7 +439,7 @@ it('does not call or save when the deployment is paused', function () {
 
     [$exit, $output] = runPull();
 
-    expect($exit)->toBe(1)->and($output)->toStartWith('Not pulled: ')->and($output)->toContain('paused')
+    expect($exit)->toBe(1)->and($output)->toStartWith('Not pulled: ')->and($output)->toContain('inactive')
         ->and(Pull::query()->count())->toBe(0);
     Http::assertNothingSent();
 });

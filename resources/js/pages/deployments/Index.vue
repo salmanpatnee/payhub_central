@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
-import { Inbox, Pause, Pencil, Play, Trash2 } from '@lucide/vue';
+import { Inbox, Pencil, Trash2 } from '@lucide/vue';
 import { nextTick, ref } from 'vue';
 import EmptyState from '@/components/EmptyState.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import RemoveDeploymentDialog from '@/components/RemoveDeploymentDialog.vue';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { Switch } from '@/components/ui/switch';
 import {
     Table,
     TableBody,
@@ -50,10 +50,10 @@ function refresh(): void {
 }
 
 // Sends the wanted state, not a flip, and stays on the list with its scroll.
-function toggleActive(row: DeploymentRow): void {
+function setActive(row: DeploymentRow, active: boolean): void {
     router.patch(
         row.activeHref,
-        { is_active: row.state === 'paused' },
+        { is_active: active },
         {
             preserveState: true,
             preserveScroll: true,
@@ -124,6 +124,9 @@ function focusTitle(): void {
                             <TableHead scope="col" class="px-4">
                                 Status
                             </TableHead>
+                            <TableHead scope="col" class="px-4">
+                                Active
+                            </TableHead>
                             <TableHead scope="col" class="px-4 text-right">
                                 Actions
                             </TableHead>
@@ -161,6 +164,25 @@ function focusTitle(): void {
                                 </span>
                             </TableCell>
                             <TableCell class="px-4 py-3">
+                                <div class="flex items-center gap-2">
+                                    <Switch
+                                        :model-value="row.state !== 'paused'"
+                                        :disabled="togglingId === row.id"
+                                        :aria-label="`${row.name} active`"
+                                        @update:model-value="
+                                            setActive(row, $event)
+                                        "
+                                    />
+                                    <span class="text-sm text-muted-foreground">
+                                        {{
+                                            row.state === 'paused'
+                                                ? 'Inactive'
+                                                : 'Active'
+                                        }}
+                                    </span>
+                                </div>
+                            </TableCell>
+                            <TableCell class="px-4 py-3">
                                 <div
                                     class="flex items-center justify-end gap-2"
                                 >
@@ -176,24 +198,6 @@ function focusTitle(): void {
                                         >
                                             <Pencil />
                                         </Link>
-                                    </Button>
-                                    <Button
-                                        variant="outline"
-                                        size="icon-sm"
-                                        :disabled="togglingId === row.id"
-                                        :aria-label="`${row.state === 'paused' ? 'Resume' : 'Pause'} ${row.name}`"
-                                        :title="
-                                            row.state === 'paused'
-                                                ? 'Resume'
-                                                : 'Pause'
-                                        "
-                                        @click="toggleActive(row)"
-                                    >
-                                        <Spinner v-if="togglingId === row.id" />
-                                        <Play
-                                            v-else-if="row.state === 'paused'"
-                                        />
-                                        <Pause v-else />
                                     </Button>
                                     <Button
                                         variant="outline"
